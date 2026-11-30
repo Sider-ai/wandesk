@@ -52,7 +52,7 @@ export function Table({ pk }: { pk: PokerState }) {
           <div className="pk-center">
             <div className="pk-center-emblem" aria-hidden>♠</div>
             <div className="pk-center-title">Zhajinhua</div>
-            <div className="pk-center-sub">1 on 1 heads-up · a real AI decision-maker</div>
+            <div className="pk-center-sub">1 on 1 heads-up</div>
             <button className="pk-deal" onClick={() => void pk.deal()} disabled={busyBank}>Deal</button>
             <div className="pk-center-tip">Peeking doubles your bet, staying blind plays it safe — feeling lucky?</div>
           </div>

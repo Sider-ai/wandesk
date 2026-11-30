@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { agent } from './wandesk/agent';
+import { agent, aiAvailable } from './wandesk/agent';
 import { Backdrop } from './components/Backdrop';
 import { Altar } from './components/Altar';
 import { ReadingScroll } from './components/ReadingScroll';
@@ -30,7 +30,7 @@ export default function Fortune({ appId }: { appId: string }) {
   useEffect(() => {
     try {
       const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (c && c.reading && Array.isArray(c.yaos)) {
+      if (c && Array.isArray(c.yaos)) {
         askedRef.current = c.question || '';
         setHexName(c.hexName || '');
         setYaos(c.yaos);
@@ -79,12 +79,15 @@ export default function Fortune({ appId }: { appId: string }) {
     setHexName(name);
     await sleep(620);
 
-    setPhase('reading');
-    const yaoDesc = all.map((y, i) => `${['Initial', '2nd', '3rd', '4th', '5th', 'Top'][i]} line: ${y ? 'Yang' : 'Yin'}`).join(', ');
-    const prompt = `Querent's question: ${q}\nHexagram drawn: ${name}\nSix lines (initial to top): ${yaoDesc}\n\nPlease interpret only this hexagram "${name}" for them, and output the JSON as required.`;
+    let rd: Reading | null = null;
+    if (aiAvailable) {
+      setPhase('reading');
+      const yaoDesc = all.map((y, i) => `${['Initial', '2nd', '3rd', '4th', '5th', 'Top'][i]} line: ${y ? 'Yang' : 'Yin'}`).join(', ');
+      const prompt = `Querent's question: ${q}\nHexagram drawn: ${name}\nSix lines (initial to top): ${yaoDesc}\n\nPlease interpret only this hexagram "${name}" for them, and output the JSON as required.`;
 
-    const r = await agent(appId, prompt, { system: DIVINER });
-    const rd: Reading = parseReading(r.ok ? r.result || '' : '');
+      const r = await agent(appId, prompt, { system: DIVINER });
+      rd = parseReading(r.ok ? r.result || '' : '');
+    }
     setReading(rd);
     setPhase('done');
 

@@ -1,5 +1,6 @@
 // Right page: an open sheet of paper (title + date + body) + AI command bar at the bottom. Presentational only, logic lives in the hook.
 import { type RefObject } from 'react';
+import { aiAvailable } from '../wandesk/agent';
 import { dateStamp, paperOf, type Page } from '../lib/paper';
 
 export function Sheet({
@@ -62,7 +63,7 @@ export function Sheet({
           </div>
 
           {/* Footer: a single instruction → AI rewrites this page directly */}
-          <div className="nb-cmdbar">
+          {aiAvailable && <div className="nb-cmdbar">
             {cmdErr && <span className="nb-cmd-err">{cmdErr}</span>}
             <div className="nb-cmd-wrap">
               <input
@@ -77,7 +78,7 @@ export function Sheet({
                 {busy ? '…' : '✦'}
               </button>
             </div>
-          </div>
+          </div>}
         </>
       )}
     </section>

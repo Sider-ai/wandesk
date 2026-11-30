@@ -3,7 +3,7 @@
 // Decoupled from state: all state is read/written through the refs/setters on ctx;
 // usePoker assembles ctx and triggers this on the AI's turn.
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
-import { agent } from '../wandesk/agent';
+import { agent, aiAvailable } from '../wandesk/agent';
 import { TYPE_NAME, cardText, compare, strength } from './cards';
 import {
   AI_SYSTEM, BOT, DECISION_SCHEMA, MAX_RAISES,
@@ -51,10 +51,12 @@ export async function runAiTurn(ctx: PokerCtx) {
     `Weigh your hand strength, the pot, and your opponent's action, then make your decision (raise/allin/compare/fold) and say one line.`;
 
   let decision: AiDecision | null = null;
-  try {
-    const r = await agent(ctx.appId, prompt, { system: AI_SYSTEM, schema: DECISION_SCHEMA });
-    decision = extractDecision(r);
-  } catch { decision = null; }
+  if (aiAvailable) {
+    try {
+      const r = await agent(ctx.appId, prompt, { system: AI_SYSTEM, schema: DECISION_SCHEMA });
+      decision = extractDecision(r);
+    } catch { decision = null; }
+  }
   if (!decision) decision = fallbackDecide(me, opp, curStake, ctx.raisesRef.current);
 
   // sanity-clamp the decision against the rules

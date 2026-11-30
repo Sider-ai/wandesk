@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { proxy } from './wandesk/http';
-import { agent } from './wandesk/agent';
+import { agent, aiAvailable } from './wandesk/agent';
 import { Md } from './md';
 import * as data from './db';
 import type { Hit, HistoryRow } from './db';
@@ -116,9 +116,9 @@ export default function HackerNews({ appId }: { appId: string }) {
               <span>{h.author}</span>
               {h.created_at && <span>{ago(h.created_at)}</span>}
               <span className="hn-cmt" onClick={() => open(HN_ITEM(h.objectID))}>💬 {h.num_comments}</span>
-              <button className={`hn-ai${done ? ' done' : ''}`} disabled={busy || done} onClick={() => analyzeStory(h)}>
+              {aiAvailable && <button className={`hn-ai${done ? ' done' : ''}`} disabled={busy || done} onClick={() => analyzeStory(h)}>
                 {busy ? '⟳ Analyzing…' : done ? '✓ Analyzed' : '✦ AI Analyze'}
-              </button>
+              </button>}
             </div>
           </div>
           <button className={`hn-fav${fav ? ' on' : ''}`} title={fav ? 'Remove from favorites' : 'Favorite'} onClick={() => toggleFav(h)}>{fav ? '★' : '☆'}</button>
@@ -137,7 +137,7 @@ export default function HackerNews({ appId }: { appId: string }) {
         <div className="hn-seg">
           <button className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>Top</button>
           <button className={view === 'fav' ? 'on' : ''} onClick={() => setView('fav')}>Favorites</button>
-          <button className={view === 'history' ? 'on' : ''} onClick={() => setView('history')}>Analysis History</button>
+          {aiAvailable && <button className={view === 'history' ? 'on' : ''} onClick={() => setView('history')}>Analysis History</button>}
         </div>
       </header>
 

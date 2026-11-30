@@ -22,3 +22,5 @@ export async function agent(_appId: string, prompt: string, opts: AgentOpts = {}
   });
   return r.json();
 }
+
+export const aiAvailable = (window as Window & { wandesk?: { aiAvailable: boolean } }).wandesk?.aiAvailable !== false;

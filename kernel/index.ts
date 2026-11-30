@@ -13,7 +13,6 @@ import { db } from "./data/db.js";
 import { seedPresetApps } from "./apps/preinstall.js";
 import { watchApps } from "./apps/watch.js";
 import { startRuntime } from "../runtime/supervisor.js";
-import { spaceHost } from "./host/config.js";
 import { startHostedDesktop } from "./host/server.js";
 import { workspace } from "./paths.js";
 
@@ -42,7 +41,7 @@ process.on("unhandledRejection", (reason) => console.error("[kernel] Unhandled p
 
 server.listen(KERNEL_PORT, "127.0.0.1", async () => {
   db();                 // Create the database / apply missing tables
-  if (!spaceHost) seedPresetApps();     // Land the preinstalled apps in the workspace
+  seedPresetApps();     // Land the preinstalled apps in the workspace
   watchApps();          // apps/ directory changes → notify the shell to reload
   console.log(`[kernel] Workspace: ${workspace()}`);
   console.log(`[kernel] Ready: http://127.0.0.1:${KERNEL_PORT}`);

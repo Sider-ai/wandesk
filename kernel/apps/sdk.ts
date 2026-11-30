@@ -47,6 +47,7 @@ export const sdkSource = (): string => {
   window.wandesk = {
     /** Current UI language ("zh" | "en") — assembled fresh by the kernel on every request, never a stale cached value. */
     lang: ${JSON.stringify(lang)},
+    aiAvailable: ${!spaceHost},
     /** This instance's context: appId, mount point, current route. */
     context: () => call("context", {}),
     ui: {
