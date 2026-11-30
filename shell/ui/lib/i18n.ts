@@ -54,6 +54,8 @@ const dict: Record<Lang, Record<string, string>> = {
     "ctx.settings": "Settings…",
     "ctx.about": "About",
     "about.tagline": "An AI desktop. Describe an app and the built-in agent writes it into your workspace; the desktop grows an icon on the spot.",
+    "about.hosted.tagline": "Your personal desktop and apps, hosted in your Space.",
+    "about.hosted.apps": "Each app runs in your Space with its own database. Install an app by adding its directory.",
     "about.version": "Version {v}",
     "about.website": "Website",
     "about.source": "Source code on GitHub",
@@ -69,8 +71,6 @@ const dict: Record<Lang, Record<string, string>> = {
     "win.close": "Close",
 
     "appframe.notReady": "App runtime not ready",
-    "appframe.checkRuntime": "Make sure workerd is up (see [runtime] in the kernel log)",
-    "appframe.starting": "Starting…",
 
     "wallpaper.scan.gen": "Generating…",
     "wallpaper.scan.draw": "Painting…",

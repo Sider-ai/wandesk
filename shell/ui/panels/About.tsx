@@ -9,7 +9,7 @@ const LINKS = [
   { key: "about.discord", url: "https://discord.gg/As5XWheDu", icon: "💬" },
 ];
 
-export function About() {
+export function About({ hosted }: { hosted: boolean }) {
   return (
     <div className="set-wrap about">
       <div className="about-head">
@@ -19,7 +19,7 @@ export function About() {
           <p className="about-version">{t("about.version", { v: VERSION })}</p>
         </div>
       </div>
-      <p className="about-tagline">{t("about.tagline")}</p>
+      <p className="about-tagline">{t(hosted ? "about.hosted.tagline" : "about.tagline")}</p>
 
       <div className="about-links">
         {LINKS.map((link) => (
@@ -34,8 +34,8 @@ export function About() {
       </div>
 
       <h3 className="about-sub">{t("about.what")}</h3>
-      <p className="set-hint">{t("about.what.p1")}</p>
-      <p className="set-hint">{t("about.what.p2")}</p>
+      <p className="set-hint">{t(hosted ? "about.hosted.apps" : "about.what.p1")}</p>
+      {!hosted && <p className="set-hint">{t("about.what.p2")}</p>}
 
       <h3 className="about-sub">{t("about.license.title")}</h3>
       <p className="set-hint">{t("about.license")}</p>

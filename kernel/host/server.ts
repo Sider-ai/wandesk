@@ -2,16 +2,14 @@ import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { pipeline } from "node:stream";
 import { json, readJson } from "../api/http.js";
-import { listApps } from "../apps/scan.js";
-import { appIdForToken } from "../apps/token.js";
 import { runtimeOrigin } from "../../runtime/supervisor.js";
 import { handleUpgrade } from "../realtime.js";
 import { spaceHost } from "./config.js";
 
-const cookieName = "__Secure-wandesk_desktop";
+const cookieName = "__Host-wandesk_desktop";
 const maxAge = 60 * 60;
 const safeMethods = new Set(["GET", "HEAD"]);
-const shellRoutes = new Set(["/api/apps", "/api/apps/url", "/api/settings"]);
+const shellRoutes = new Set(["/api/apps", "/api/settings"]);
 const signingKey = randomBytes(32);
 const sign = (value: string) => createHmac("sha256", signingKey).update(value).digest("base64url");
 const cookies = (req: IncomingMessage) => (req.headers.cookie || "").split(";").map((value) => value.trim());
@@ -23,12 +21,6 @@ function signedIn(req: IncomingMessage) {
   if (!/^\d{10}$/.test(expiry ?? "") || Number(expiry) <= Date.now() / 1000 ||
       !/^[\w-]{24}$/.test(nonce ?? "") || !/^[\w-]{43}$/.test(proof ?? "")) return false;
   return timingSafeEqual(Buffer.from(proof), Buffer.from(sign(expiry + "." + nonce)));
-}
-
-function tokenForHost(host: string, domain: string) {
-  const suffix = "." + domain;
-  const label = host.endsWith(suffix) ? host.slice(0, -suffix.length) : "";
-  return /^[a-f0-9]{32}$/.test(label) ? label : null;
 }
 
 function loginPage(res: ServerResponse, platform: string) {
@@ -103,39 +95,32 @@ export async function startHostedDesktop(kernelPort: number) {
     try {
       if (!req.url?.startsWith("/") || req.url.startsWith("//")) return json(res, 400, {});
       const url = new URL(req.url, space.origin);
-      const host = req.headers.host || "";
+      if (req.headers.host !== space.hostname) return json(res, 404, {});
       const method = req.method || "GET";
-      if (host === "127.0.0.1:" + space.port && url.pathname === "/_desktop/tls" && method === "GET") {
-        const token = tokenForHost(url.searchParams.get("domain") || "", space.hostname);
-        return json(res, token && appIdForToken(token, listApps().map(({ id }) => id)) ? 200 : 404, {});
-      }
-      const desktop = host === space.hostname;
-      const app = tokenForHost(host, space.hostname);
-      if (!desktop && !app) return json(res, 404, {});
-      res.setHeader("content-security-policy", "frame-ancestors " + (desktop ? space.platform : space.platform + " " + space.origin));
-      if (desktop && url.pathname === "/health" && method === "GET") {
+      const pathname = url.pathname;
+      const app = pathname.startsWith("/apps/");
+      res.setHeader("content-security-policy", "frame-ancestors " + (app ? space.platform + " " + space.origin : space.platform));
+      if (pathname === "/health" && method === "GET") {
         return json(res, runtimeOrigin() ? 200 : 503, { ok: !!runtimeOrigin() });
       }
-      if (!safeMethods.has(method) && req.headers.origin !== "https://" + host) return json(res, 403, {});
-      if (desktop && url.pathname === "/_desktop/session" && method === "POST") {
+      if (!safeMethods.has(method) && req.headers.origin !== space.origin) return json(res, 403, {});
+      if (pathname === "/_desktop/session" && method === "POST") {
         const { ticket } = await readJson(req, 4096);
         await verifyAccess(ticket, space);
         const value = String(Math.floor(Date.now() / 1000) + maxAge) + "." + randomBytes(18).toString("base64url");
         res.setHeader("set-cookie", cookieName + "=" + value + "." + sign(value) +
-          "; Domain=" + space.hostname + "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=" + maxAge);
+          "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=" + maxAge);
         return json(res, 200, { ok: true });
       }
       if (!signedIn(req)) {
-        if (desktop && method === "GET" && url.pathname === "/") return loginPage(res, space.platform);
+        if (method === "GET" && pathname === "/") return loginPage(res, space.platform);
         return json(res, 401, { error: "请重新打开空间" });
       }
       if (app) {
-        if (url.pathname.startsWith("/_wd/") && url.pathname !== "/_wd/sdk.js") return json(res, 404, {});
         const runtime = runtimeOrigin();
         if (!runtime) return json(res, 503, { error: "应用暂时不可用" });
         return proxy(req, res, runtime, true);
       }
-      const pathname = url.pathname;
       const shellApi = shellRoutes.has(pathname) &&
         (method === "GET" || (method === "POST" && pathname === "/api/settings"));
       const shellAsset = safeMethods.has(method) &&

@@ -6,7 +6,7 @@ export async function proxy(
   url: string,
   opts: { method?: string; headers?: Record<string, string>; body?: string } = {},
 ): Promise<HttpResult> {
-  const r = await fetch("/api/http", {
+  const r = await fetch("./api/http", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ url, method: opts.method || "GET", headers: opts.headers, body: opts.body }),

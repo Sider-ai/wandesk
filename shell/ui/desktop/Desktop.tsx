@@ -2,7 +2,7 @@ import {
   useCallback, useEffect, useRef, useState,
   type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent,
 } from "react";
-import { fetchApps, post, type AppMeta } from "../lib/http";
+import { appWindowUrl, fetchApps, post, type AppMeta } from "../lib/http";
 import { startRealtime, on, EV } from "../lib/realtime";
 import { initI18n, useLang, t } from "../lib/i18n";
 import {
@@ -363,12 +363,14 @@ export function Desktop() {
           {w.kind === "shell"
             ? (w.appId === "__wallpaper"
                 ? <Wallpaper hosted={hosted} current={wallpaper} onPick={pickWallpaper} />
-                : w.appId === "__about" ? <About />
+                : w.appId === "__about" ? <About hosted={hosted} />
                 : <Settings />)
             : (
               <AppFrame
                 key={langTick}
                 appId={w.appId}
+                url={appWindowUrl(apps.find((app) => app.id === w.appId), w.route)}
+                hosted={hosted}
                 mount="window"
                 onOpenApp={(id, route) => openById(id, route)}
                 onCompose={platform && parent !== window ? (text) => {

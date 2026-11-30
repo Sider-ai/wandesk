@@ -29,10 +29,10 @@ fs.writeFileSync(path.join(pub, "index.html"), `<!doctype html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${manifest.name || manifest.id}</title>
-<link rel="stylesheet" href="/app.css" />
-<script src="/_wd/sdk.js"></script>
+<link rel="stylesheet" href="./app.css" />
+<script src="./_wd/sdk.js"></script>
 <div id="root"></div>
-<script type="module" src="/app.js"></script>
+<script type="module" src="./app.js"></script>
 `);
 
 const size = fs.readdirSync(pub).reduce((n, f) => n + fs.statSync(path.join(pub, f)).size, 0);

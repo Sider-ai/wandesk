@@ -1,8 +1,3 @@
-{
-    on_demand_tls {
-        ask http://127.0.0.1:8650/_desktop/tls
-    }
-}
 @SPACE_HOST@ {
     encode zstd gzip
     header {
@@ -10,19 +5,4 @@
         -Server
     }
     reverse_proxy 127.0.0.1:8650
-}
-https:// {
-    tls {
-        on_demand
-    }
-    @app host *.@SPACE_HOST@
-    handle @app {
-        encode zstd gzip
-        header {
-            Strict-Transport-Security "max-age=31536000"
-            -Server
-        }
-        reverse_proxy 127.0.0.1:8650
-    }
-    respond 404
 }

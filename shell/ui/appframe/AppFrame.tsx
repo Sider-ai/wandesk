@@ -1,19 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import { appUrl } from "../lib/http";
+import { useEffect, useRef } from "react";
 import { t } from "../lib/i18n";
 import { publish, subscribe } from "./bus";
 import { WebSurface, webAvailable } from "./web";
 
-// The host for an app. This is the full extent of what the shell knows about an app:
-// one iframe, one postMessage channel. The shell doesn't know whether it's notes or a ledger inside.
-//
-// Each app has its own origin (`<token>.localhost:<port>`), hence allow-same-origin —
-// so an app gets localStorage / IndexedDB, naturally isolated from every other app, no data crosses over.
-// The token is derived from the install key and stays stable across restarts, so what an app has stored in the browser doesn't vanish on restart.
-// The shell is on a different origin, so the iframe can't touch the shell's DOM; the two sides can only postMessage.
-
+// One iframe and one message channel. Hosted apps share the Space origin;
+// the installed desktop still uses a local origin for each app.
 type Props = {
   appId: string;
+  url: string | null;
+  hosted: boolean;
   mount?: "window" | "panel";
   /** The shell hands its own actions back: an app requesting to open another app, change its title, close itself. */
   onOpenApp?: (appId: string, route: string) => void;
@@ -23,31 +18,13 @@ type Props = {
   onToast?: (text: string, kind: string) => void;
 };
 
-export function AppFrame({ appId, mount = "window", onOpenApp, onCompose, onTitle, onClose, onToast }: Props) {
-  const [url, setUrl] = useState<string | null>(null);
-  const [error, setError] = useState("");
+export function AppFrame({ appId, url, hosted, mount = "window", onOpenApp, onCompose, onTitle, onClose, onToast }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const surface = useRef<WebSurface | null>(null);
   // The shell hands these in fresh on every render; keeping them in a ref is what lets the bridge below
   // be set up once per app instead of being torn down — and the app's pages destroyed — on every repaint.
   const handlers = useRef({ onOpenApp, onCompose, onTitle, onClose, onToast });
   handlers.current = { onOpenApp, onCompose, onTitle, onClose, onToast };
-
-  useEffect(() => {
-    let cancelled = false;
-    setUrl(null); setError("");
-    (async () => {
-      // The runtime might not be up yet (workerd takes a moment to start), retry a few times before reporting an error
-      for (let i = 0; i < 20 && !cancelled; i++) {
-        const href = await appUrl(appId, mount).catch(() => null);
-        if (cancelled) return;
-        if (href) { setUrl(href); return; }
-        await new Promise((r) => setTimeout(r, 400));
-      }
-      if (!cancelled) setError(t("appframe.notReady"));
-    })();
-    return () => { cancelled = true; };
-  }, [appId, mount]);
 
   // ── postMessage bridge: the app frontend's window.wandesk.* lands here ──
   useEffect(() => {
@@ -101,15 +78,14 @@ export function AppFrame({ appId, mount = "window", onOpenApp, onCompose, onTitl
     };
   }, [appId, mount, url]);
 
-  if (error) return <div className="appframe-msg">{error}<br /><span>{t("appframe.checkRuntime")}</span></div>;
-  if (!url) return <div className="appframe-msg">{t("appframe.starting")}</div>;
+  if (!url) return <div className="appframe-msg">{t("appframe.notReady")}</div>;
 
   return (
     <iframe
       ref={frame}
       className="appframe"
       src={url}
-      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+      sandbox={hosted ? undefined : "allow-scripts allow-same-origin allow-forms allow-popups allow-modals"}
       title={appId}
     />
   );

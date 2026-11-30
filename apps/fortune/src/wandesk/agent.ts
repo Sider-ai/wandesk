@@ -15,7 +15,7 @@ export type AgentOpts = {
 };
 
 export async function agent(_appId: string, prompt: string, opts: AgentOpts = {}): Promise<AgentResult> {
-  const r = await fetch("/api/agent", {
+  const r = await fetch("./api/agent", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ prompt, data: opts.data, system: opts.system, schema: opts.schema }),

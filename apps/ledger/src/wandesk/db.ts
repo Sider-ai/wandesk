@@ -8,7 +8,7 @@ export type DbResult = {
 };
 
 export async function db(_appId: string, sql: string, params: any[] = []): Promise<DbResult> {
-  const r = await fetch("/api/db", {
+  const r = await fetch("./api/db", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ sql, params }),

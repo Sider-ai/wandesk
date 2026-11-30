@@ -15,16 +15,19 @@ export type AppMeta = {
   name: string;
   icon: string;
   description?: string;
+  baseUrl: string;
   mounts: { window?: string; panel?: string };
 };
 
 export const fetchApps = async (): Promise<AppMeta[]> => {
   const j = await api<{ apps?: AppMeta[] }>("/api/apps");
-  return j.apps || [];
+  return (j.apps || []).filter((app) => app.baseUrl);
 };
 
-/** Gets the iframe URL for one mount point of an app — assembled by the kernel (only it knows which port workerd is on). */
-export const appUrl = async (id: string, mount: "window" | "panel" = "window"): Promise<string | null> => {
-  const j = await api<{ url?: string }>(`/api/apps/url?id=${encodeURIComponent(id)}&mount=${mount}`);
-  return j.url || null;
-};
+export function appWindowUrl(app: AppMeta | undefined, entry: string): string | null {
+  if (!app) return null;
+  const base = new URL(app.baseUrl, window.location.href);
+  const route = entry === "/" ? (app.mounts.window || app.mounts.panel || "/") : entry;
+  const target = new URL(route.startsWith("/") ? "." + route : "./" + route, base);
+  return target.origin === base.origin && target.pathname.startsWith(base.pathname) ? target.href : base.href;
+}

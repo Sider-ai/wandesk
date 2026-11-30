@@ -117,7 +117,7 @@ export default {
 };
 ```
 
-**The frontend shares an origin with its own backend** — `fetch("/api/…")` directly,
+**The frontend shares an origin with its own backend** — `fetch("./api/…")` directly,
 no SDK needed.
 **Outbound network access is a plain `fetch()`** — no allowlist, no proxying.
 
@@ -209,13 +209,9 @@ and handing back a snapshot for the app to paint in its place. An app that opens
 own calls `place(id, null)` for the same effect. Outside the desktop app there is no such surface and
 `wandesk.web.available()` is `false`.
 
-## 5. One origin per app
+## 5. App addresses
 
-Apps are mounted at **`http://<token>.localhost:<port>/`** — standing at the root of
-their own site. This isn't a detail, it's the premise the whole contract rests on:
-absolute paths like `/style.css` and `fetch("/api/…")` have to just work.
-(Earlier, apps were mounted under a `/app/<token>/` path prefix, which broke every
-absolute path out of the app's own root — the contract couldn't hold on that basis.)
+The installed desktop opens an app at **`http://<token>.localhost:<port>/`**.
 
 - **The token is stable across restarts**: derived by HMAC from the install key plus
   the app id. Otherwise the origin would change on every startup, and the app's
@@ -226,6 +222,12 @@ absolute path out of the app's own root — the contract couldn't hold on that b
 - `*.localhost` resolves directly to 127.0.0.1 in the browser (native support in
   Chromium / Firefox). The desktop shell is Electron, so the production path is
   stable; Safari doesn't support `*.localhost`, so use Chrome in browser mode.
+
+Hosted Spaces open trusted apps on the Space origin at **`/apps/<id>/`**. App
+frontends use paths relative to the app root for resources and requests.
+The Worker receives request paths starting at its own root in both environments.
+Hosted apps share browser storage, so prefix storage keys with the app ID. Each app
+still has its own server database.
 
 ## 6. Current trade-offs: full capability access
 

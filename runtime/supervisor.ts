@@ -3,7 +3,7 @@
 //   Kernel (Node) ──spawn──▶ workerd (entry worker = overseer + AppStore DO)
 //     ▲   NODE external-service binding (loops back to 127.0.0.1:<kernelPort>, the execution endpoint for syscalls)
 //     │   The kernel in turn calls workerd's /_wd/* (the internal route for app data), authenticated with the WD_INTERNAL token
-//     └── The shell's iframe points at http://<token>.localhost:<appPort>/ —— each app gets a real origin of its own
+//     └── The shell opens apps through the hosted desktop gateway or the local app port
 //
 // App data (env.DB) lives in workerd's own SQLite: <workspace>/.wandesk/store/<STORE_KEY>/<objectId>.sqlite.
 // If it fails to start, it doesn't take the kernel down with it —— apps just become unavailable, and the shell keeps
@@ -70,7 +70,7 @@ const config :Workerd.Config = (
           ( name = "LOADER", workerLoader = ( id = "apps" ) ),
           ( name = "NODE", service = "node" ),
           ( name = "STORE", durableObjectNamespace = "AppStore" ),
-          ( name = "WD_APP_DOMAIN", text = ${JSON.stringify(spaceHost?.hostname || "localhost")} ),
+          ( name = "WD_HOSTED", text = "${spaceHost ? "1" : "0"}" ),
           ( name = "WD_INTERNAL", text = "${token}" ),
         ],
       )

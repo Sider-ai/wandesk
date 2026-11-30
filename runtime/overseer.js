@@ -1,6 +1,6 @@
 // App runtime overseer —— runs inside workerd and does exactly four things:
 //
-//   1. **Routing**: <token>.localhost/* → that app's own fetch handler (the token is the routing key, see apps/token.ts);
+//   1. **Routing**: /apps/<id>/ in hosted Spaces, <token>.localhost in the local desktop → the app Worker;
 //   2. **Loading**: on demand (starts on the first request), keyed by a version hash of server.js content (a change means a new version on the next request);
 //   3. **Binding injection**: hand the app a Cloudflare-shaped env —— DB / ASSETS / AI / PROC / FS / UI;
 //   4. **Data storage**: env.DB lives here in the AppStore (Durable Object + workerd's built-in SQLite), never back in the kernel.
@@ -337,6 +337,7 @@ export class HostGate extends WorkerEntrypoint {
 
 const loadApp = async (env, ctx, appId) => {
   const res = await env.NODE.fetch(`http://node/api/app/server-code?id=${encodeURIComponent(appId)}`);
+  if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Failed to fetch app code: ${appId} (${res.status})`);
   const { code, version } = await res.json();
   return env.LOADER.get(`${appId}@${version}`, () => ({
@@ -349,7 +350,7 @@ const loadApp = async (env, ctx, appId) => {
     },
     env: {
       __WD_HOST: ctx.exports.HostGate({ props: { appId } }),
-      __WD_HOSTED: env.WD_APP_DOMAIN !== "localhost",
+      __WD_HOSTED: env.WD_HOSTED === "1",
     },
     // Full capabilities: an app can fetch() straight out to the network (see the "current tradeoffs" section of CONTRACT.md)
   }));
@@ -403,45 +404,45 @@ const internal = async (req, env, url) => {
   }
 };
 
-// One origin per app: `http://<token>.localhost:<port>/`.
-// Why not a `/app/<token>/` path prefix —— because then the app wouldn't be standing at the root of its
-// own site: `/style.css` and the `fetch("/api/…")` the contract specifies would escape the app's root, and
-// the contract wouldn't hold. `*.localhost` is resolved straight to 127.0.0.1 by the browser (Chromium /
-// Firefox support this natively, and the desktop shell is Electron, so this stays solid in production).
+async function serveApp(req, env, ctx, appId) {
+  const { pathname } = new URL(req.url);
+  if (pathname === "/_wd/sdk.js") {
+    const sdk = await env.NODE.fetch("http://node/api/apps/sdk.js");
+    return new Response(await sdk.text(), {
+      headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  if (pathname.startsWith("/_wd/")) return new Response("Not found", { status: 404 });
+
+  try {
+    const worker = await loadApp(env, ctx, appId);
+    return worker ? await worker.getEntrypoint().fetch(req) : new Response("App not found", { status: 404 });
+  } catch (error) {
+    return new Response(`App failed to start: ${error?.message || error}`, {
+      status: 500, headers: { "content-type": "text/plain; charset=utf-8" },
+    });
+  }
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    const suffix = "." + env.WD_APP_DOMAIN;
-    const label = url.hostname.endsWith(suffix) ? url.hostname.slice(0, -suffix.length) : "";
-    const token = /^[a-f0-9]{32}$/.test(label) ? label : null;
-
-    if (!token) {
-      // No subdomain = not aimed at any particular app. Health checks and the kernel's internal calls go through here.
-      if (url.pathname === "/health") return new Response("ok");
-      if (url.pathname.startsWith("/_wd/")) return internal(req, env, url);
-      return new Response("App not found", { status: 404 });
+    if (env.WD_HOSTED === "1") {
+      const app = /^\/apps\/([a-z0-9][a-z0-9-]{0,63})(\/.*)$/.exec(url.pathname);
+      if (app) {
+        url.pathname = app[2];
+        return serveApp(new Request(url, req), env, ctx, app[1]);
+      }
+    } else {
+      const token = /^([a-f0-9]{32})\.localhost$/.exec(url.hostname)?.[1];
+      if (token) {
+        const appId = await resolveApp(env, token);
+        return appId ? serveApp(req, env, ctx, appId) : new Response("Forbidden", { status: 403 });
+      }
     }
 
-    const appId = await resolveApp(env, token);
-    if (!appId) return new Response("forbidden", { status: 403 });
-
-    // The shell's SDK: apps pull it in with <script src="/_wd/sdk.js">
-    if (url.pathname === "/_wd/sdk.js") {
-      // The kernel assembles this on the fly based on the current language; it must not be cached here either,
-      // or an app would keep getting the old SDK after a language switch.
-      const sdk = await env.NODE.fetch("http://node/api/apps/sdk.js");
-      return new Response(await sdk.text(), {
-        headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" },
-      });
-    }
-
-    try {
-      const worker = await loadApp(env, ctx, appId);
-      return await worker.getEntrypoint().fetch(req);
-    } catch (e) {
-      return new Response(`App failed to start: ${e?.message || e}`, {
-        status: 500, headers: { "content-type": "text/plain; charset=utf-8" },
-      });
-    }
+    if (url.pathname === "/health") return new Response("ok");
+    if (url.pathname.startsWith("/_wd/")) return internal(req, env, url);
+    return new Response("App not found", { status: 404 });
   },
 };

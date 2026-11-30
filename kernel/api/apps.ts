@@ -8,13 +8,10 @@ import { execAppSql, batchAppSql, appStoreFile } from "../syscall/db.js";
 import { spaceHost } from "../host/config.js";
 import { runtimeOrigin, runtimePort } from "../../runtime/supervisor.js";
 
-/** Each app gets a real origin of its own: `http://<token>.localhost:<port>`.
- *  That means the app stands at the root of its own site, so absolute paths (/style.css, /api/…) all just work. */
-const withUrl = (id: string, route: string) => {
+const appBaseUrl = (id: string) => {
   const port = runtimePort();
   if (!port) return null;
-  const token = appToken(id);
-  return spaceHost ? `https://${token}.${spaceHost.hostname}${route}` : `http://${token}.localhost:${port}${route}`;
+  return spaceHost ? `/apps/${id}/` : `http://${appToken(id)}.localhost:${port}/`;
 };
 
 export const handleAppsApi = async (req: IncomingMessage, res: ServerResponse, rest: string): Promise<boolean> => {
@@ -22,20 +19,9 @@ export const handleAppsApi = async (req: IncomingMessage, res: ServerResponse, r
 
   if (rest === "" || rest === "/") {
     const apps = listApps().map((a) => ({
-      id: a.id, name: a.name, icon: a.icon, description: a.description, mounts: a.mounts,
+      id: a.id, name: a.name, icon: a.icon, description: a.description, mounts: a.mounts, baseUrl: appBaseUrl(a.id),
     }));
     return json(res, 200, { apps, runtime: runtimeOrigin() });
-  }
-
-  // The shell wants to open a particular mount point of an app → resolve it to a usable iframe URL
-  if (rest === "/url") {
-    const id = url.searchParams.get("id") || "";
-    const mount = (url.searchParams.get("mount") || "window") as "window" | "panel";
-    const app = getApp(id);
-    if (!app) return json(res, 404, { error: "App does not exist" });
-    const route = app.mounts[mount] || app.mounts.window || app.mounts.panel || "/";
-    const href = withUrl(app.id, route);
-    return href ? json(res, 200, { url: href }) : json(res, 503, { error: "App runtime is not ready" });
   }
 
   // overseer: token → appId
