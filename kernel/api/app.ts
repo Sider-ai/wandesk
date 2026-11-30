@@ -11,6 +11,7 @@ import { aiAsk, aiRun, aiStream, aiTasks } from "../syscall/ai.js";
 import { procSpawn, procList, procLog, procKill, procExec } from "../syscall/proc.js";
 import { fsList, fsRead, fsReadBase64, fsWrite, fsWriteBase64, fsMkdir, fsDelete } from "../syscall/fs.js";
 import { uiToast, uiOpenApp, uiOpenExternal } from "../syscall/ui.js";
+import { spaceHost } from "../host/config.js";
 import { installedApps, installApp, removeApp, publishApp, storeFetch } from "../apps/store.js";
 
 type Body = Record<string, any>;
@@ -71,6 +72,9 @@ export const handleAppApi = async (req: IncomingMessage, res: ServerResponse, ac
     return code ? json(res, 200, code) : json(res, 404, { error: "App does not exist" });
   }
 
+  if (spaceHost && !["asset", "db-opened", "log", "ui-toast", "ui-open-app", "ui-open-external"].includes(action)) {
+    return json(res, 404, { error: "This capability is unavailable in a hosted Space" });
+  }
   if (!(action in HANDLERS) && action !== "ai-stream") return false;
 
   const body = (await readJson(req)) as Body;

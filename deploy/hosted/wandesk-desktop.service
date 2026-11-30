@@ -1,0 +1,25 @@
+[Unit]
+Description=Wandesk hosted desktop
+After=network-online.target
+
+[Service]
+Type=simple
+User=space
+Group=space
+WorkingDirectory=/opt/wandesk-desktop/current
+Environment=NODE_ENV=production
+Environment=WANDESK_WORKSPACE=/home/space/wandesk
+Environment=WANDESK_SPACE_CONFIG=/home/space/.wandesk/space.json
+Environment=WANDESK_SPACE_ACCESS_MODULE=/opt/wandesk-desktop/current/platform-access.mjs
+Environment=WANDESK_WORKERD=/opt/wandesk-desktop/current/runtime/bin/workerd
+ExecStart=/opt/wandesk-node/bin/node --disable-warning=ExperimentalWarning dist/kernel/index.js
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/home/space/wandesk
+InaccessiblePaths=-/home/space/.secrets -/home/space/.ssh -/home/space/.wandesk/executor.json
+
+[Install]
+WantedBy=multi-user.target

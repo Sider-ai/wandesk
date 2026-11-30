@@ -14,12 +14,12 @@ export const text = (res: ServerResponse, status: number, body: string, type = "
   return true;
 };
 
-export const readJson = async (req: IncomingMessage): Promise<Record<string, unknown>> => {
+export const readJson = async (req: IncomingMessage, maxBytes = 32 * 1024 * 1024): Promise<Record<string, unknown>> => {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
     size += (chunk as Buffer).length;
-    if (size > 32 * 1024 * 1024) throw new Error("Request body too large");
+    if (size > maxBytes) throw new Error("Request body too large");
     chunks.push(chunk as Buffer);
   }
   if (!chunks.length) return {};

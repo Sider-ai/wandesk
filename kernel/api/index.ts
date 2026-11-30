@@ -6,6 +6,7 @@ import { handleAppApi } from "./app.js";
 import { handleSettingsApi, handleSettingsTest } from "./settings.js";
 import { handleAccountApi } from "./account.js";
 import { handleWallpaperApi } from "./wallpaper.js";
+import { spaceHost } from "../host/config.js";
 import { convApi } from "../conv/index.js";
 import { runtimeOrigin } from "../../runtime/supervisor.js";
 
@@ -18,7 +19,7 @@ export const handleApi = async (req: IncomingMessage, res: ServerResponse): Prom
   // The prefix is deliberately not /api/conv: the app-side paths already carry /api/, so nesting
   // under /api/ would produce a double prefix like /api/conv/api/meta. Stripping just /conv restores
   // exactly the /api/meta path it expects.
-  if (path.startsWith("/conv/")) {
+  if (!spaceHost && path.startsWith("/conv/")) {
     const inner = new URL(req.url || "/", "http://x");
     inner.pathname = path.slice("/conv".length);
     return convApi()(req, res, inner);

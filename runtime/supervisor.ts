@@ -13,6 +13,7 @@ import { randomBytes } from "crypto";
 import fs from "fs";
 import net from "net";
 import path from "path";
+import { spaceHost } from "../kernel/host/config.js";
 import { HOME, kernelDir } from "../kernel/paths.js";
 
 let child: ChildProcess | null = null;
@@ -69,6 +70,7 @@ const config :Workerd.Config = (
           ( name = "LOADER", workerLoader = ( id = "apps" ) ),
           ( name = "NODE", service = "node" ),
           ( name = "STORE", durableObjectNamespace = "AppStore" ),
+          ( name = "WD_APP_DOMAIN", text = ${JSON.stringify(spaceHost?.hostname || "localhost")} ),
           ( name = "WD_INTERNAL", text = "${token}" ),
         ],
       )

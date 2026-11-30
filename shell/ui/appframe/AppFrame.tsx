@@ -17,20 +17,21 @@ type Props = {
   mount?: "window" | "panel";
   /** The shell hands its own actions back: an app requesting to open another app, change its title, close itself. */
   onOpenApp?: (appId: string, route: string) => void;
+  onCompose?: (text: string) => void;
   onTitle?: (title: string) => void;
   onClose?: () => void;
   onToast?: (text: string, kind: string) => void;
 };
 
-export function AppFrame({ appId, mount = "window", onOpenApp, onTitle, onClose, onToast }: Props) {
+export function AppFrame({ appId, mount = "window", onOpenApp, onCompose, onTitle, onClose, onToast }: Props) {
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState("");
   const frame = useRef<HTMLIFrameElement>(null);
   const surface = useRef<WebSurface | null>(null);
   // The shell hands these in fresh on every render; keeping them in a ref is what lets the bridge below
   // be set up once per app instead of being torn down — and the app's pages destroyed — on every repaint.
-  const handlers = useRef({ onOpenApp, onTitle, onClose, onToast });
-  handlers.current = { onOpenApp, onTitle, onClose, onToast };
+  const handlers = useRef({ onOpenApp, onCompose, onTitle, onClose, onToast });
+  handlers.current = { onOpenApp, onCompose, onTitle, onClose, onToast };
 
   useEffect(() => {
     let cancelled = false;
@@ -50,7 +51,9 @@ export function AppFrame({ appId, mount = "window", onOpenApp, onTitle, onClose,
 
   // ── postMessage bridge: the app frontend's window.wandesk.* lands here ──
   useEffect(() => {
-    const post = (msg: unknown) => frame.current?.contentWindow?.postMessage(msg, "*");
+    if (!url) return;
+    const origin = new URL(url).origin;
+    const post = (msg: unknown) => frame.current?.contentWindow?.postMessage(msg, origin);
 
     // Events from other instances of the same app, forwarded into this iframe
     const listener = (event: string, payload: unknown) => post({ __wandesk: true, event, payload });
@@ -62,7 +65,7 @@ export function AppFrame({ appId, mount = "window", onOpenApp, onTitle, onClose,
     const onMessage = (e: MessageEvent) => {
       const msg = e.data;
       if (!msg || msg.__wandesk !== true || !msg.method) return;
-      if (e.source !== frame.current?.contentWindow) return; // only accept messages from this exact iframe
+      if (e.origin !== origin || e.source !== frame.current?.contentWindow) return; // only accept messages from this exact iframe
       const reply = (result: unknown, err?: string) =>
         post({ __wandesk: true, id: msg.id, result, error: err });
       const p = msg.params || {};
@@ -74,6 +77,7 @@ export function AppFrame({ appId, mount = "window", onOpenApp, onTitle, onClose,
           case "title": handlers.current.onTitle?.(String(p.text || "")); reply({ ok: true }); break;
           case "openApp": handlers.current.onOpenApp?.(String(p.appId || ""), String(p.route || "/")); reply({ ok: true }); break;
           case "openExternal": window.open(String(p.url || ""), "_blank", "noopener"); reply({ ok: true }); break;
+          case "compose": handlers.current.onCompose?.(String(p.text || "")); reply({ ok: true }); break;
           case "copyText": void navigator.clipboard?.writeText(String(p.text || "")); reply({ ok: true }); break;
           case "close": handlers.current.onClose?.(); reply({ ok: true }); break;
           case "emit": publish(appId, String(p.event || ""), p.payload, listener); reply({ ok: true }); break;
@@ -95,7 +99,7 @@ export function AppFrame({ appId, mount = "window", onOpenApp, onTitle, onClose,
       surface.current?.dispose();
       surface.current = null;
     };
-  }, [appId, mount]);
+  }, [appId, mount, url]);
 
   if (error) return <div className="appframe-msg">{error}<br /><span>{t("appframe.checkRuntime")}</span></div>;
   if (!url) return <div className="appframe-msg">{t("appframe.starting")}</div>;

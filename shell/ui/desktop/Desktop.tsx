@@ -52,6 +52,8 @@ export function Desktop() {
   const [ctx, setCtx] = useState({ open: false, x: 0, y: 0 });
   const [startOpen, setStartOpen] = useState(false);
   const [toast, setToast] = useState<{ icon: string; text: string } | null>(null);
+  const [hosted, setHosted] = useState(false);
+  const [platform, setPlatform] = useState("");
   const [setupNeeded, setSetupNeeded] = useState<boolean | null>(null); // null = not known yet
   const [langTick, setLangTick] = useState(0); // bumped +1 on each language switch, forcing every AppFrame to remount (reload its iframe)
   useLang(); // subscribe to language changes — re-renders this whole tree so the shell's own copy switches language immediately
@@ -145,7 +147,9 @@ export function Desktop() {
               if (d.wallpaper) setWallpaper(normalizeWallpaperId(d.wallpaper));
             }
             // No model connection yet → the out-of-box setup screen, and no desktop until a model answers
-            setSetupNeeded(!j?.connected);
+            setHosted(Boolean(j?.hosted));
+            if (j?.hosted) setPlatform(j.platform);
+            setSetupNeeded(!j?.hosted && !j?.connected);
           } catch { /* fall back to the cache if the kernel read fails */ }
           if (cancelled) return;
           setApps(list);
@@ -308,7 +312,7 @@ export function Desktop() {
   // (the wizard shows its Finish step, the settings panel refreshes in place), so only sign-out is re-checked here.
   useEffect(() => on(EV.ACCOUNT_CHANGED, (p) => {
     if (p?.signedIn) return;
-    void fetch("/api/settings").then((r) => r.json()).then((j) => setSetupNeeded(!j?.connected)).catch(() => { /* keep the current screen */ });
+    void fetch("/api/settings").then((r) => r.json()).then((j) => setSetupNeeded(!j?.hosted && !j?.connected)).catch(() => { /* keep the current screen */ });
   }), []);
 
   // First boot: the setup wizard is the whole screen — no desktop, no taskbar, until a model answers.
@@ -343,7 +347,7 @@ export function Desktop() {
         ))}
       </div>
 
-      {ctx.open && <ContextMenu x={ctx.x} y={ctx.y} onSelect={onMenu} />}
+      {ctx.open && <ContextMenu hosted={hosted} x={ctx.x} y={ctx.y} onSelect={onMenu} />}
 
       {wins.map((w) => (
         <Window
@@ -358,7 +362,7 @@ export function Desktop() {
         >
           {w.kind === "shell"
             ? (w.appId === "__wallpaper"
-                ? <Wallpaper current={wallpaper} onPick={pickWallpaper} />
+                ? <Wallpaper hosted={hosted} current={wallpaper} onPick={pickWallpaper} />
                 : w.appId === "__about" ? <About />
                 : <Settings />)
             : (
@@ -367,6 +371,9 @@ export function Desktop() {
                 appId={w.appId}
                 mount="window"
                 onOpenApp={(id, route) => openById(id, route)}
+                onCompose={platform && parent !== window ? (text) => {
+                  parent.postMessage({ type: "wandesk:fill", text: text.slice(0, 4000) }, platform);
+                } : undefined}
                 onTitle={(title) => setTitle(w.id, title || w.name)}
                 onClose={() => close(w.id)}
                 onToast={(text) => showToast("✦", text)}
@@ -399,7 +406,7 @@ export function Desktop() {
           ))}
         </div>
         {/* Who's calling AI — a status indicator owned by the shell, not an app. Apps calling env.AI must include a summary, exactly so this is visible */}
-        <button className="tb-assistant" onClick={() => openById("assistant")} title={t("taskbar.assistant")}>✦</button>
+        {!hosted && <button className="tb-assistant" onClick={() => openById("assistant")} title={t("taskbar.assistant")}>✦</button>}
       </div>
 
       {startOpen && (
@@ -412,7 +419,7 @@ export function Desktop() {
                   <span className="sm-name">{a.name}</span>
                 </button>
               ))}
-              {Object.entries(SHELL_PANELS).map(([id, p]) => (
+              {Object.entries(SHELL_PANELS).filter(([id]) => !hosted || id !== "__settings").map(([id, p]) => (
                 <button key={id} className="sm-app" onClick={() => { openById(id); setStartOpen(false); }}>
                   <span className="sm-icon">{p.icon}</span>
                   <span className="sm-name">{t(p.nameKey)}</span>

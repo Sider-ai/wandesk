@@ -9,6 +9,7 @@
 // window.wandesk.lang, and document.documentElement.lang is set to zh-CN / en.
 // Callers (kernel/api/apps.ts, runtime/overseer.js) must send cache-control: no-store,
 // otherwise after a language switch the app page can still get a stale cached SDK.
+import { spaceHost } from "../host/config.js";
 import { currentLanguage } from "../data/settings.js";
 
 export const sdkSource = (): string => {
@@ -16,13 +17,14 @@ export const sdkSource = (): string => {
   const htmlLang = lang === "en" ? "en" : "zh-CN";
   return `(() => {
   try { document.documentElement.lang = ${JSON.stringify(htmlLang)}; } catch {}
+  const parentOrigin = ${JSON.stringify(spaceHost?.origin || "*")};
   const pending = new Map();
   let seq = 0;
 
   const call = (method, params) => new Promise((resolve, reject) => {
     const id = ++seq;
     pending.set(id, { resolve, reject });
-    parent.postMessage({ __wandesk: true, id, method, params }, "*");
+    parent.postMessage({ __wandesk: true, id, method, params }, parentOrigin);
     setTimeout(() => {
       if (pending.has(id)) { pending.delete(id); reject(new Error("Shell did not respond: " + method)); }
     }, 15000);
@@ -30,7 +32,7 @@ export const sdkSource = (): string => {
 
   window.addEventListener("message", (e) => {
     const msg = e.data;
-    if (!msg || msg.__wandesk !== true) return;
+    if (e.source !== parent || (parentOrigin !== "*" && e.origin !== parentOrigin) || !msg || msg.__wandesk !== true) return;
     if (msg.id && pending.has(msg.id)) {
       const { resolve, reject } = pending.get(msg.id);
       pending.delete(msg.id);
@@ -53,6 +55,7 @@ export const sdkSource = (): string => {
       title: (text) => call("title", { text }),
       openApp: (appId, route) => call("openApp", { appId, route }),
       openExternal: (url) => call("openExternal", { url }),
+      compose: (text) => call("compose", { text }),
       copyText: (text) => call("copyText", { text }),
       close: () => call("close", {}),
     },

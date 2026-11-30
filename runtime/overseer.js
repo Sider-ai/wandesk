@@ -143,13 +143,14 @@ class UiBinding {
 export const makeEnv = (raw) => {
   const host = raw.__WD_HOST;
   return {
-    ...raw,
     DB: new D1Database(host),
     ASSETS: new AssetsBinding(host),
-    AI: new AiBinding(host),
-    APPS: new AppsBinding(host),
-    PROC: new ProcBinding(host),
-    FS: new FsBinding(host),
+    ...(!raw.__WD_HOSTED && {
+      AI: new AiBinding(host),
+      APPS: new AppsBinding(host),
+      PROC: new ProcBinding(host),
+      FS: new FsBinding(host),
+    }),
     UI: new UiBinding(host),
     log: (...m) => host.log(...m),
   };
@@ -221,10 +222,10 @@ export class AppStore extends DurableObject {
     const values = (Array.isArray(params) ? params : []).map((v) => (v === undefined ? null : v));
     if (isRead(text)) return { rows: this.#sql.exec(text, ...values).toArray() };
     // Parameter-less multi-statement text (table-creation scripts) executes as a whole
-    if (!values.length && /;\s*\S/.test(text)) { this.#sql.exec(text); return {}; }
-    this.#sql.exec(text, ...values);
+    if (!values.length && /;\s*\S/.test(text)) { this.#sql.exec(text).toArray(); return {}; }
+    const rows = this.#sql.exec(text, ...values).toArray();
     const m = this.#sql.exec("SELECT changes() AS c, last_insert_rowid() AS id").one();
-    return { changes: Number(m.c), lastInsertRowid: Number(m.id) };
+    return { rows, changes: Number(m.c), lastInsertRowid: Number(m.id) };
   }
 
   /** D1's single-statement call: SELECT returns rows, writes return changes / lastInsertRowid. */
@@ -346,7 +347,10 @@ const loadApp = async (env, ctx, appId) => {
       "wd-runtime.js": RUNTIME_MODULE,
       "app-server.js": String(code),
     },
-    env: { __WD_HOST: ctx.exports.HostGate({ props: { appId } }) },
+    env: {
+      __WD_HOST: ctx.exports.HostGate({ props: { appId } }),
+      __WD_HOSTED: env.WD_APP_DOMAIN !== "localhost",
+    },
     // Full capabilities: an app can fetch() straight out to the network (see the "current tradeoffs" section of CONTRACT.md)
   }));
 };
@@ -407,13 +411,15 @@ const internal = async (req, env, url) => {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    const token = /^([a-f0-9]{16,64})\.localhost$/.exec(url.hostname)?.[1];
+    const suffix = "." + env.WD_APP_DOMAIN;
+    const label = url.hostname.endsWith(suffix) ? url.hostname.slice(0, -suffix.length) : "";
+    const token = /^[a-f0-9]{32}$/.test(label) ? label : null;
 
     if (!token) {
       // No subdomain = not aimed at any particular app. Health checks and the kernel's internal calls go through here.
       if (url.pathname === "/health") return new Response("ok");
       if (url.pathname.startsWith("/_wd/")) return internal(req, env, url);
-      return new Response("Access apps via <token>.localhost", { status: 404 });
+      return new Response("App not found", { status: 404 });
     }
 
     const appId = await resolveApp(env, token);

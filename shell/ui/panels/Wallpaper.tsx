@@ -9,9 +9,11 @@ const SCAN_WORD_KEYS = ["wallpaper.scan.gen", "wallpaper.scan.draw", "wallpaper.
 
 export function Wallpaper({
   current,
+  hosted = false,
   onPick,
 }: {
   current: string;
+  hosted?: boolean;
   onPick: (id: string) => void;
 }) {
   const [list, setList] = useState<Wallpaper[]>(() => allWallpapers());
@@ -72,7 +74,7 @@ export function Wallpaper({
           </div>
         </div>
 
-        <div className="wpk-bay">
+        {!hosted && <div className="wpk-bay">
           {busy ? (
             <div className="wpk-scan">
               <div className="wpk-grid2" />
@@ -92,7 +94,7 @@ export function Wallpaper({
               <button className="wpk-genbtn" onClick={create} disabled={!prompt.trim()}>{t("wallpaper.generate")}</button>
             </div>
           )}
-        </div>
+        </div>}
 
         {error && <div className="wpk-err">{error}</div>}
     </div>

@@ -5,13 +5,16 @@ import { listApps, getApp } from "../apps/scan.js";
 import { appToken, appIdForToken } from "../apps/token.js";
 import { sdkSource } from "../apps/sdk.js";
 import { execAppSql, batchAppSql, appStoreFile } from "../syscall/db.js";
+import { spaceHost } from "../host/config.js";
 import { runtimeOrigin, runtimePort } from "../../runtime/supervisor.js";
 
 /** Each app gets a real origin of its own: `http://<token>.localhost:<port>`.
  *  That means the app stands at the root of its own site, so absolute paths (/style.css, /api/…) all just work. */
 const withUrl = (id: string, route: string) => {
   const port = runtimePort();
-  return port ? `http://${appToken(id)}.localhost:${port}${route === "/" ? "/" : route}` : null;
+  if (!port) return null;
+  const token = appToken(id);
+  return spaceHost ? `https://${token}.${spaceHost.hostname}${route}` : `http://${token}.localhost:${port}${route}`;
 };
 
 export const handleAppsApi = async (req: IncomingMessage, res: ServerResponse, rest: string): Promise<boolean> => {

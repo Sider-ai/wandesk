@@ -6,6 +6,7 @@ import { broadcast } from "../realtime.js";
 import { EV } from "../shared/events.js";
 import { complete } from "../ai/index.js";
 import { modelConfig } from "../data/settings.js";
+import { spaceHost } from "../host/config.js";
 import { AGENT_LIMITS } from "../config.js";
 
 /** One real request, so the welcome / settings panels can say "connected" honestly.
@@ -37,6 +38,7 @@ export const handleSettingsApi = async (req: IncomingMessage, res: ServerRespons
     const before = readSettings().language;
     const patch: Record<string, string> = {};
     for (const [k, v] of Object.entries(body)) {
+      if (spaceHost && k !== "desktop" && k !== "language") continue;
       if (typeof v !== "string") continue;
       if (SECRET_KEYS.has(k) && v === "********") continue; // Placeholder sent back unchanged = leave it alone
       patch[k] = v;
@@ -49,6 +51,7 @@ export const handleSettingsApi = async (req: IncomingMessage, res: ServerRespons
     return json(res, 200, { ok: true });
   }
   const settings = readSettings();
+  if (spaceHost) return json(res, 200, { hosted: true, platform: spaceHost.platform, settings: { desktop: settings.desktop, language: settings.language } });
   for (const k of SECRET_KEYS) if (settings[k]) settings[k] = "********";
   return json(res, 200, { settings, source: modelSource(settings), connected: isConnected() });
 };
