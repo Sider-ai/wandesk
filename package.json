@@ -79,6 +79,7 @@
     },
     "npmRebuild": false,
     "dmg": {
+      "icon": "build/dmg-icon.icns",
       "sign": false,
       "artifactName": "${productName}_${version}_${arch}.${ext}"
     },
