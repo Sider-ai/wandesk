@@ -123,6 +123,7 @@
       "dist/**/*",
       "apps/**/*",
       "!apps/**/node_modules/**",
+      "!node_modules/@napi-rs/**",
       "package.json"
     ],
     "mac": {
