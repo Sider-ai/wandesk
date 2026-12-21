@@ -1,0 +1,17 @@
+{
+  "additional": "其他",
+  "compatibility": "相容性",
+  "cube": "多維資料集",
+  "database": "資料庫",
+  "dateTime": "日期和時間",
+  "engineering": "工程",
+  "financial": "財務",
+  "functionsOf": "“{category}”類別中的函式",
+  "information": "資訊",
+  "logical": "邏輯",
+  "lookupReference": "查詢與引用",
+  "mathTrig": "數學和三角函式",
+  "statistical": "統計",
+  "text": "文字",
+  "web": "Web"
+}

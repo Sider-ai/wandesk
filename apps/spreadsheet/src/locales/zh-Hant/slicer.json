@@ -1,0 +1,13 @@
+{
+  "blank": "（空白）",
+  "cacheUnavailable": "連結的資料透視表快取不可用。",
+  "clearFilter": "清除篩選",
+  "columnUnavailable": "連結的表格列不可用。",
+  "couldNotUpdate": "無法更新交叉分析篩選器。",
+  "filterValues": "篩選值",
+  "itemOf": "第 {n} 項，共 {total} 項",
+  "itemOfNoData": "第 {n} 項，共 {total} 項。在其他篩選條件下沒有匹配的資料",
+  "multiSelect": "多選",
+  "noItems": "沒有專案",
+  "slicer": "交叉分析篩選器"
+}

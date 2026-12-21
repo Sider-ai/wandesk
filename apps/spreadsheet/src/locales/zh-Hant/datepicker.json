@@ -1,0 +1,18 @@
+{
+  "calendar": "日曆",
+  "dayLabel": "{year}年{month}{day}日",
+  "invalid": "此日期不符合該儲存格的資料驗證規則。",
+  "nextMonth": "下個月",
+  "pickADate": "選擇日期",
+  "previousMonth": "上個月",
+  "protected": "{cell} 受保護。請撤消保護後再選擇日期",
+  "today": "今天",
+  "undoPick": "選擇日期",
+  "weekdayFri": "五",
+  "weekdayMon": "一",
+  "weekdaySat": "六",
+  "weekdaySun": "日",
+  "weekdayThu": "四",
+  "weekdayTue": "二",
+  "weekdayWed": "三"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "spreadsheet",
+  "iconUrl": "/icons/spreadsheet.webp",
+  "name": {
+    "zh": "电子表格",
+    "en": "Spreadsheet",
+    "de": "Tabellen",
+    "es": "Hoja de cálculo",
+    "fr": "Tableur",
+    "ja": "スプレッドシート",
+    "ko": "스프레드시트",
+    "pt": "Folha de Cálculo",
+    "ru": "Таблицы",
+    "zh-TW": "試算表"
+  },
+  "sub": {
+    "zh": "表格与公式 · .xlsx",
+    "en": "Spreadsheets & formulas · .xlsx",
+    "de": "Tabellenkalkulation und Formeln · .xlsx",
+    "es": "Hojas de cálculo y fórmulas · .xlsx",
+    "fr": "Feuilles de calcul et formules · .xlsx",
+    "ja": "表計算と数式 · .xlsx",
+    "ko": "스프레드시트 및 수식 · .xlsx",
+    "pt": "Folhas de cálculo e fórmulas · .xlsx",
+    "ru": "Электронные таблицы и формулы · .xlsx",
+    "zh-TW": "試算表與公式 · .xlsx"
+  },
+  "category": "office",
+  "extensions": [
+    ".xlsx",
+    ".xls",
+    ".csv"
+  ],
+  "personal": true,
+  "source": "puter",
+  "license": "AGPL-3.0",
+  "database": false
+}

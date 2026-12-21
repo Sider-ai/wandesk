@@ -1,0 +1,16 @@
+{
+  "current": "{name}（當前）",
+  "detail": "在檢視中設定的篩選只保留在該檢視中；其他人看到的預設檢視保持不變。",
+  "duplicate": "此工作表已有同名檢視。",
+  "duplicateView": "建立副本",
+  "empty": "此工作表沒有已儲存的檢視。在“檢視 ▸ 工作表檢視”中選擇“新建”即可建立一個。",
+  "rename": "重新命名…",
+  "renameTitle": "重新命名檢視",
+  "sheetViews": "工作表檢視",
+  "switchTo": "切換到",
+  "title": "工作表檢視選項",
+  "tooLong": "檢視名稱最多 {max} 個字元。",
+  "typeName": "請輸入檢視名稱。",
+  "viewsOf": "{name} 的檢視",
+  "viewsOfThisSheet": "此工作表的檢視"
+}

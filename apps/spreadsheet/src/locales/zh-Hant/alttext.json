@@ -1,0 +1,11 @@
+{
+  "decorativeHelp": "裝飾性物件可增加視覺趣味，但不傳達資訊（例如樣式邊框）。使用螢幕閱讀器的人會聽到這些物件是裝飾性的。",
+  "descriptionLabel": "替代文字說明",
+  "markDecorative": "標記為裝飾性",
+  "placeholder": "為看不到它的人描述此內容",
+  "prompt": "你會如何向盲人或低視力人士描述此物件及其上下文？",
+  "readFromText": "如果留空，將朗讀圖形中的文字。",
+  "title": "替代文字",
+  "undoEdit": "編輯替代文字",
+  "useDiagramText": "使用圖示中的文字"
+}

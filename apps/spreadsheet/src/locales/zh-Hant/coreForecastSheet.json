@@ -1,0 +1,13 @@
+{
+  "errors.cannotForecast": "無法預測這些值：日程表的步長必須固定",
+  "errors.constantStep": "日程表上各點之間的步長必須固定",
+  "errors.endAfterStart": "預測結束必須晚於預測開始",
+  "errors.endPastLast": "預測結束必須比最後一個點至少晚一個步長",
+  "errors.noNewSheet": "活頁簿無法再新增新工作表",
+  "errors.selectColumns": "請選擇一個日程表列及其旁邊的一個值列",
+  "errors.startAfterHistory": "預測必須在至少三個歷史點之後開始",
+  "errors.threePoints": "預測的日程表上至少需要三個點",
+  "errors.timelineDates": "日程表中必須是日期或數字",
+  "errors.valuesNumbers": "值中必須包含數字",
+  "undo.create": "建立預測工作表"
+}

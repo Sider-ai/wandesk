@@ -1,0 +1,35 @@
+{
+  "id": "vector-studio",
+  "iconUrl": "/icons/vector-studio.webp",
+  "name": {
+    "zh": "矢量工作室",
+    "en": "Vector Studio",
+    "de": "Vektorstudio",
+    "es": "Estudio vectorial",
+    "fr": "Studio vectoriel",
+    "ja": "ベクタースタジオ",
+    "ko": "벡터 스튜디오",
+    "pt": "Estúdio Vetorial",
+    "ru": "Векторная студия",
+    "zh-TW": "向量工作室"
+  },
+  "sub": {
+    "zh": "SVG 矢量图形设计",
+    "en": "SVG vector graphics design",
+    "de": "SVG-Vektorgrafiken gestalten",
+    "es": "Diseño de gráficos vectoriales SVG",
+    "fr": "Création de graphiques vectoriels SVG",
+    "ja": "SVGベクターグラフィックデザイン",
+    "ko": "SVG 벡터 그래픽 디자인",
+    "pt": "Design de gráficos vetoriais SVG",
+    "ru": "Создание векторной графики SVG",
+    "zh-TW": "SVG 向量圖形設計"
+  },
+  "category": "creative",
+  "extensions": [
+    ".svg"
+  ],
+  "source": "puter",
+  "license": "AGPL-3.0",
+  "database": false
+}

@@ -1,0 +1,9 @@
+{
+  "chooseValue": "選擇一個值",
+  "next": "下一頁選項",
+  "noMatches": "沒有匹配的選項",
+  "previous": "上一頁選項",
+  "range": "第 {from}–{to} 項，共 {count} 項",
+  "searchLabel": "搜尋列表選項",
+  "searchPlaceholder": "搜尋選項"
+}

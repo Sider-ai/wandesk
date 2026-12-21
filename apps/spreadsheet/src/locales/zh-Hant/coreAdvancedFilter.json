@@ -1,0 +1,12 @@
+{
+  "clearUndo": "清除篩選",
+  "copyToColumns": "“複製到”區域必須是列表中的列，或者是單個儲存格",
+  "copyToSmall": "“複製到”區域太小，放不下匹配的記錄",
+  "criteriaTooShort": "條件區域需要一個標題行和至少一行條件",
+  "listTooShort": "列表區域需要一個標題行和至少一條記錄",
+  "overlapsCriteria": "“複製到”區域與條件區域重疊。請選擇條件區域以外的位置",
+  "overlapsList": "“複製到”區域與列表區域重疊。請選擇列表以外的位置",
+  "protected": "“複製到”區域受保護。請選擇其他位置，或先撤消保護",
+  "undo": "高階篩選",
+  "unknownHeader": "條件標題“{header}”不是列表中的列"
+}

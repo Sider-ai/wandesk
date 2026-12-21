@@ -1,0 +1,28 @@
+{
+  "name": "project-management",
+  "version": "1.0.0",
+  "description": "Lightweight project management — kanban boards, timelines, milestones, comments, and attachments on WanDesk",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "icons": "bash scripts/build-icons.sh",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sider-ai/wandesk-apps.git"
+  },
+  "homepage": "https://github.com/Sider-ai/wandesk-apps/tree/main/apps/projects",
+  "devDependencies": {
+    "vite": "^8.2.0",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "lucide": "^1.28.0"
+  }
+}

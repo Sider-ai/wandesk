@@ -1,0 +1,6 @@
+{
+  "choice": "{menu}：{choice}",
+  "ribbon": "功能區",
+  "ribbonGroup": "{tab} ▸ {group}（功能區）",
+  "ribbonTab": "{tab}（功能區）"
+}

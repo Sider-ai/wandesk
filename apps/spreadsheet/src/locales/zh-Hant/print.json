@@ -1,0 +1,19 @@
+{
+  "checked": "已選取",
+  "defaultFooter": "第 &[Page] 頁，共 &[Pages] 頁",
+  "margins.narrow": "窄",
+  "margins.normal": "常規",
+  "margins.wide": "寬",
+  "paper.a3": "A3",
+  "paper.a4": "A4",
+  "paper.a5": "A5",
+  "paper.b4": "B4",
+  "paper.b5": "B5",
+  "paper.executive": "行政用紙",
+  "paper.folio": "對開紙",
+  "paper.legal": "法律專用紙",
+  "paper.letter": "信紙",
+  "paper.statement": "報表紙",
+  "paper.tabloid": "小報",
+  "unchecked": "未選取"
+}

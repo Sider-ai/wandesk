@@ -1,0 +1,37 @@
+{
+  "id": "whiteboard",
+  "iconUrl": "/icons/whiteboard.webp",
+  "name": {
+    "zh": "白板",
+    "en": "Whiteboard",
+    "de": "Whiteboard",
+    "es": "Pizarra",
+    "fr": "Tableau blanc",
+    "ja": "ホワイトボード",
+    "ko": "화이트보드",
+    "pt": "Quadro Branco",
+    "ru": "Доска",
+    "zh-TW": "白板"
+  },
+  "sub": {
+    "zh": "无限画布与图表",
+    "en": "Infinite canvas & diagrams",
+    "de": "Unendliche Arbeitsfläche und Diagramme",
+    "es": "Lienzo infinito y diagramas",
+    "fr": "Canevas infini et diagrammes",
+    "ja": "無限キャンバスとダイアグラム",
+    "ko": "무한 캔버스 및 다이어그램",
+    "pt": "Tela infinita e diagramas",
+    "ru": "Бесконечный холст и диаграммы",
+    "zh-TW": "無限畫布與圖表"
+  },
+  "category": "office",
+  "extensions": [
+    ".excalidraw",
+    ".wb"
+  ],
+  "personal": true,
+  "source": "puter",
+  "license": "AGPL-3.0",
+  "database": false
+}

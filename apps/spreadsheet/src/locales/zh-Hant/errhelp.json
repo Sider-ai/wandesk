@@ -1,0 +1,10 @@
+{
+  "calcBareFunction": "#CALC!：{text} 是一個函式，需要加上括號來呼叫，例如 {name}(…)。",
+  "nameNoFunction": "#NAME?：沒有名為 {name} 的函式。",
+  "nameNoFunctionGuess": "#NAME?：沒有名為 {name} 的函式。你是不是指 {guess}？",
+  "nameNotRangeFunction": "#NAME?：{name} 不是命名區域。你是不是指函式 {fn}()？",
+  "nameUnknownGuess": "#NAME?：{name} 不是命名區域、表格或函式。你是不是指 {guess}？",
+  "nameUnknownText": "#NAME?：{name} 不是命名區域、表格或函式。文字需要加引號：\"…\"。",
+  "refDeletedSheet": "#REF!：{ref} 引用了已刪除的工作表。",
+  "refNoSheet": "#REF!：沒有名為“{sheet}”的工作表。它可能已被重新命名或刪除。"
+}

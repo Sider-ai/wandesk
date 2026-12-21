@@ -1,0 +1,20 @@
+{
+  "addFooter": "新增頁尾",
+  "addHeader": "新增頁首",
+  "element.currentDate": "當前日期",
+  "element.currentTime": "當前時間",
+  "element.fileName": "檔名",
+  "element.filePath": "檔案路徑",
+  "element.numberOfPages": "頁數",
+  "element.pageNumber": "頁碼",
+  "element.sheetName": "工作表名",
+  "goToFooter": "轉至頁尾",
+  "goToHeader": "轉至頁首",
+  "headerAndFooter": "頁首和頁尾",
+  "option.alignWithMargins": "與頁邊距對齊",
+  "option.differentFirst": "首頁不同",
+  "option.differentOddEven": "奇偶頁不同",
+  "option.scaleWithDoc": "隨文件自動縮放",
+  "sectionLabel": "{kind, select, footer {頁尾} firstHeader {首頁頁首} firstFooter {首頁頁尾} evenHeader {偶數頁頁首} evenFooter {偶數頁頁尾} other {頁首}}，{side, select, left {左側} center {中間} other {右側}}部分",
+  "sectionTitle": "{kind, select, footer {頁尾} firstHeader {首頁頁首} firstFooter {首頁頁尾} evenHeader {偶數頁頁首} evenFooter {偶數頁頁尾} other {頁首}}：{side, select, left {左側} center {中間} other {右側}}部分"
+}

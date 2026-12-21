@@ -1,0 +1,16 @@
+{
+  "allPeriods": "所有期間",
+  "errors.noDateField": "選擇資料透視表的一個日期欄位。",
+  "errors.notWorksheet": "資料透視表不在工作表上。",
+  "errors.protected": "撤消工作表保護後才能插入日程表。",
+  "errors.sourceGone": "此日程表篩選的資料透視表或日期欄位已不存在。",
+  "level.days": "日",
+  "level.months": "月",
+  "level.quarters": "季度",
+  "level.years": "年",
+  "quarter": "{year} 年第 {q} 季度",
+  "quarterRange": "{year} 年第 {from} - {to} 季度",
+  "quarterTile": "Q{q}",
+  "range": "{from} - {to}",
+  "rangeInYear": "{year} 年 {from} - {to}"
+}

@@ -1,0 +1,12 @@
+{
+  "menuLabel": "藝術字",
+  "style.accentOutline": "帶輪廓的強調色",
+  "style.deepShadow": "加粗，帶深色陰影",
+  "style.glow": "發光強調色",
+  "style.hollow": "空心強調色",
+  "style.inkShadow": "帶陰影的墨色",
+  "style.paperShadow": "強調色上的紙色，帶陰影",
+  "style.plainAccent": "純強調色",
+  "style.softGlow": "帶柔和發光的文字",
+  "styles": "藝術字樣式"
+}

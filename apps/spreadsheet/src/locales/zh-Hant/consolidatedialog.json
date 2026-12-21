@@ -1,0 +1,23 @@
+{
+  "allReferences": "所有引用位置",
+  "errors.addReference": "請至少新增一個要合併計算的引用位置",
+  "errors.enterRange": "請輸入區域，如 Sheet1!A1:C10",
+  "errors.resultInside": "結果將寫入所選儲存格，而該儲存格位於 {ref} 內。請先選擇引用位置以外的儲存格",
+  "fn.average": "平均值",
+  "fn.count": "計數",
+  "fn.countNums": "數值計數",
+  "fn.max": "最大值",
+  "fn.min": "最小值",
+  "fn.product": "乘積",
+  "fn.stdev": "標準偏差",
+  "fn.stdevp": "總體標準偏差",
+  "fn.sum": "求和",
+  "fn.var": "方差",
+  "fn.varp": "總體方差",
+  "function": "函式",
+  "leftColumn": "最左列",
+  "reference": "引用位置",
+  "title": "合併計算",
+  "topRow": "首行",
+  "useLabelsIn": "標籤位置"
+}

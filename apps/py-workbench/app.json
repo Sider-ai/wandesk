@@ -1,0 +1,19 @@
+{
+  "id": "py-workbench",
+  "name": {
+    "en": "Python Workbench",
+    "zh": "Python 工作台"
+  },
+  "extensions": [],
+  "server": {
+    "command": [
+      "python3",
+      "main.py"
+    ],
+    "cwd": "server",
+    "mode": "api",
+    "healthcheck": "/api/health",
+    "idleTimeoutSec": 180
+  },
+  "description": "Persist notes locally, log activity and ask the configured model to summarize text."
+}

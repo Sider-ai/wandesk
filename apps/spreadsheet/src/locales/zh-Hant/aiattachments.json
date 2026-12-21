@@ -1,0 +1,8 @@
+{
+  "couldNotRead": "無法讀取此檔案",
+  "empty": "{name} 是空的。",
+  "file": "檔案",
+  "notAnImage": "無法將 {name} 作為圖片讀取。請嘗試 PNG 或 JPEG 格式。",
+  "pastedImage": "貼上的圖片",
+  "tooManyPages": "{name} 大約有 {pages} 頁；助手最多讀取 {max} 頁。請將所需頁面另存新檔較短的 PDF 後再附加。"
+}

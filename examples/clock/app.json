@@ -1,0 +1,9 @@
+{
+  "id": "clock",
+  "name": {
+    "en": "Clock",
+    "zh": "时钟"
+  },
+  "extensions": [],
+  "description": "Local time, date and stopwatch."
+}

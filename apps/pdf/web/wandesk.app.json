@@ -1,0 +1,35 @@
+{
+  "id": "pdf",
+  "iconUrl": "/icons/pdf.webp",
+  "name": {
+    "zh": "PDF",
+    "en": "PDF",
+    "de": "PDF",
+    "es": "PDF",
+    "fr": "PDF",
+    "ja": "PDF",
+    "ko": "PDF",
+    "pt": "PDF",
+    "ru": "PDF",
+    "zh-TW": "PDF"
+  },
+  "sub": {
+    "zh": "阅读、批注和签署 PDF",
+    "en": "Read, annotate & sign PDFs",
+    "de": "PDFs lesen, kommentieren und signieren",
+    "es": "Lee, anota y firma archivos PDF",
+    "fr": "Lire, annoter et signer des PDF",
+    "ja": "PDFの閲覧・注釈・署名",
+    "ko": "PDF 읽기, 주석 및 서명",
+    "pt": "Ler, anotar e assinar PDFs",
+    "ru": "Чтение, заметки и подписи в PDF",
+    "zh-TW": "閱讀、註解及簽署 PDF"
+  },
+  "category": "office",
+  "extensions": [
+    ".pdf"
+  ],
+  "source": "puter",
+  "license": "AGPL-3.0",
+  "database": false
+}

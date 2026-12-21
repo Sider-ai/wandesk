@@ -3,7 +3,7 @@
 import fs from "fs";
 import path from "path";
 
-const ASSETS = ["kernel/data/schema.sql", "shell/desktop/preload.cjs"];
+const ASSETS = ["shell/desktop/preload.cjs"];
 
 for (const rel of ASSETS) {
   const to = path.join("dist", rel);

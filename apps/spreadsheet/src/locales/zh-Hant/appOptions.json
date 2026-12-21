@@ -1,0 +1,19 @@
+{
+  "commentIndicators.hover": "顯示識別符號，懸停時顯示註釋",
+  "commentIndicators.indicator": "僅顯示識別符號，單擊時顯示批註和註釋",
+  "commentIndicators.none": "無識別符號，也不彈出",
+  "draftDelay.fiveMinutes": "5 分鐘後",
+  "draftDelay.fiveSeconds": "5 秒後",
+  "draftDelay.minute": "1 分鐘後",
+  "draftDelay.second": "每次更改後約 1 秒",
+  "draftDelay.thirtySeconds": "30 秒後",
+  "enterDirection.down": "向下",
+  "enterDirection.left": "向左",
+  "enterDirection.right": "向右",
+  "enterDirection.up": "向上",
+  "newCalcMode.automatic": "自動",
+  "newCalcMode.manual": "手動",
+  "newView.normal": "普通",
+  "newView.pageBreak": "分頁預覽",
+  "newView.pageLayout": "頁面佈局"
+}

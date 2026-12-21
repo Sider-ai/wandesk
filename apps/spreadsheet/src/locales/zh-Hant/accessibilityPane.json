@@ -1,0 +1,13 @@
+{
+  "additionalInfo": "其他資訊",
+  "close": "關閉輔助功能",
+  "errors": "錯誤（{count}）",
+  "howToFix": "修復方法：",
+  "noIssues": "未發現輔助功能問題。殘障人士閱讀此活頁簿應該不會有困難。",
+  "results": "檢查結果",
+  "ruleCount": "{label}（{count}）",
+  "tips": "提示（{count}）",
+  "title": "輔助功能",
+  "warnings": "警告（{count}）",
+  "whyFix": "修復原因："
+}

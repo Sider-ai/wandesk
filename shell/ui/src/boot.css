@@ -1,0 +1,46 @@
+/* 最小启动壳样式（仅用于首次鉴权前过渡，避免与落地页或桌面样式互相污染） */
+html, body, #app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+
+.boot-shell {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #eef2f0;
+  color: #5b5f68;
+  font: 13.5px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+}
+
+.boot-orb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #8b5cff, #4f8bff, #2fc6ff, #7be3c4, #ffb36b, #ff6fa8, #8b5cff);
+  -webkit-mask: radial-gradient(closest-side, transparent 64%, #000 67%, #000 98%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 64%, #000 67%, #000 98%, transparent 100%);
+  animation: boot-turn 3s linear infinite;
+}
+
+@keyframes boot-turn {
+  to { transform: rotate(360deg); }
+}
+
+.boot-btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 1px solid rgba(23, 24, 28, 0.14);
+  background: #fff;
+  color: #17181c;
+  font-size: 13px;
+  cursor: pointer;
+}

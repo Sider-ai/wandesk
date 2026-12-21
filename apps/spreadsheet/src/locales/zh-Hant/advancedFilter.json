@@ -1,0 +1,15 @@
+{
+  "action": "方式",
+  "badCopyTo": "輸入要將記錄複製到的位置，例如 $J$1",
+  "badCriteria": "輸入條件區域，例如 $F$1:$G$3",
+  "badList": "輸入此工作表上的列表區域，例如 $A$1:$D$40",
+  "copied": "已複製 {count, plural, other {{count} 條記錄}}",
+  "copy": "將篩選結果複製到其他位置",
+  "copyTo": "複製到：",
+  "criteriaRange": "條件區域：",
+  "inPlace": "在原有區域顯示篩選結果",
+  "listRange": "列表區域：",
+  "shown": "顯示了 {total} 條記錄中的 {shown} 條",
+  "title": "高階篩選",
+  "unique": "選擇不重複的記錄"
+}

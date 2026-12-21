@@ -1,11 +1,34 @@
 {
   "id": "tasks",
-  "name": "Tasks",
-  "icon": "📋",
-  "description": "Tasks: every AI call made by any app — what was asked, what came back, tools, tokens and timing — plus the conversations running right now.",
-  "version": "1.0.0",
-  "author": "Sider",
-  "mounts": {
-    "window": "/"
-  }
+  "database": true,
+  "iconUrl": "/icons/tasks.webp",
+  "name": {
+    "zh": "待办",
+    "en": "Tasks",
+    "de": "Aufgaben",
+    "es": "Tareas",
+    "fr": "Tâches",
+    "ja": "タスク",
+    "ko": "할 일",
+    "pt": "Tarefas",
+    "ru": "Задачи",
+    "zh-TW": "待辦事項"
+  },
+  "sub": {
+    "zh": "待办清单与核对清单",
+    "en": "To-do lists & checklists",
+    "de": "Aufgabenlisten und Checklisten",
+    "es": "Tareas y listas de verificación",
+    "fr": "Listes de tâches et checklists",
+    "ja": "ToDoリストとチェックリスト",
+    "ko": "할 일 목록 및 체크리스트",
+    "pt": "Listas de tarefas e verificação",
+    "ru": "Списки дел и чек-листы",
+    "zh-TW": "待辦清單與核對清單"
+  },
+  "category": "productivity",
+  "extensions": [],
+  "personal": true,
+  "source": "puter",
+  "license": "MIT"
 }

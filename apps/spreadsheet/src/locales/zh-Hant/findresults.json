@@ -1,0 +1,15 @@
+{
+  "cell": "儲存格",
+  "cellLabel": "{sheet} {address}",
+  "enterTerm": "輸入搜尋詞",
+  "findResults": "查詢結果",
+  "formula": "公式",
+  "matchingCells": "匹配的儲存格",
+  "next": "下一頁",
+  "nextPage": "下一頁結果",
+  "noMatches": "無匹配項",
+  "previous": "上一頁",
+  "previousPage": "上一頁結果",
+  "sheet": "工作表",
+  "summary": "第 {first}–{last} 個結果，共 {total} 個"
+}

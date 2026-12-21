@@ -6,7 +6,7 @@ export function NowCard({ forecast, cond, loading }: { forecast: Forecast; cond:
     <section className={`wx-now ${loading ? 'is-loading' : ''}`}>
       <div className="wx-now-temp">
         <span className="wx-now-temp-num">{forecast.now.temp}</span>
-        <span className="wx-deg">°</span>
+        <span className="wx-deg">°C</span>
       </div>
       <div className="wx-now-cond">{cond?.label}</div>
 

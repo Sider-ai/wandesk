@@ -1,15 +1,29 @@
 {
-  "name": "wandesk-app-notes",
-  "private": true,
+  "name": "notes",
+  "version": "1.0.0",
+  "description": "Notes: a free-form digital notebook on WanDesk. Notebooks, sections, pages, tags, ink and search, stored in your own cloud.",
   "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
   "scripts": {
-    "build": "node build.mjs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:licenses": "node tools/check-licenses.mjs",
+    "prebuild": "npm run check:licenses"
   },
   "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "lucide": "1.47.0",
+    "pdfjs-dist": "6.3.289",
+    "perfect-freehand": "1.2.3",
+    "temml": "0.13.5"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "axe-core": "4.10.3",
+    "jsdom": "30.0.1",
+    "vite": "8.3.0",
+    "vitest": "5.0.1"
   }
 }

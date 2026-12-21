@@ -1,0 +1,15 @@
+{
+  "name.cellLike": "該名稱類似儲存格引用",
+  "name.characters": "名稱須以字母或下劃線開頭，且只能包含字母、數字、下劃線和句點",
+  "name.empty": "請輸入名稱",
+  "name.taken": "該名稱已被使用",
+  "name.tooLong": "名稱過長",
+  "style.blue": "藍色",
+  "style.gray": "灰色",
+  "style.green": "綠色",
+  "style.light": "淺色",
+  "style.none": "無",
+  "style.orange": "橙色",
+  "style.purple": "紫色",
+  "style.red": "紅色"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "expense",
+  "database": true,
+  "iconUrl": "/icons/expense.webp",
+  "name": {
+    "zh": "费用报销",
+    "en": "Expenses",
+    "de": "Ausgaben",
+    "es": "Gastos",
+    "fr": "Dépenses",
+    "ja": "経費",
+    "ko": "경비",
+    "pt": "Despesas",
+    "ru": "Расходы",
+    "zh-TW": "費用"
+  },
+  "sub": {
+    "zh": "差旅与费用报销单",
+    "en": "Travel & expense reports",
+    "de": "Reisekosten und Spesenabrechnungen",
+    "es": "Viajes e informes de gastos",
+    "fr": "Déplacements et notes de frais",
+    "ja": "出張・経費精算",
+    "ko": "출장 및 경비 보고서",
+    "pt": "Viagens e relatórios de despesas",
+    "ru": "Командировки и отчёты о расходах",
+    "zh-TW": "差旅與費用報表"
+  },
+  "category": "business",
+  "extensions": [],
+  "source": "puter",
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "columnInput": "輸入引用列的儲存格",
+  "columnInputLabel": "輸入引用列的儲存格：",
+  "invalidRef": "輸入儲存格引用無效",
+  "rowInput": "輸入引用行的儲存格",
+  "rowInputLabel": "輸入引用行的儲存格：",
+  "title": "模擬運算表"
+}

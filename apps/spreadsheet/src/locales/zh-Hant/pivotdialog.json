@@ -1,0 +1,22 @@
+{
+  "added": "已在 {sheet} 上新增資料透視表",
+  "agg.average": "平均值",
+  "agg.count": "計數",
+  "agg.max": "最大值",
+  "agg.min": "最小值",
+  "agg.sum": "求和",
+  "columns": "列",
+  "dataRange": "資料區域（第一行為欄位名）",
+  "errors.filterField": "篩選欄位必須不同於行欄位和列欄位",
+  "errors.sameField": "行和列必須是不同的欄位",
+  "filterBy": "篩選依據",
+  "insert": "插入到新工作表",
+  "rows": "行",
+  "sameSheet": "源資料必須位於此工作表上",
+  "showing": "顯示",
+  "sourceRange": "源區域",
+  "summarizeBy": "彙總方式",
+  "summary": "{shape, select, grid {{rows} 行 × {cols} 列} other {{rows} 行}}，{agg, select, sum {求和} count {計數} average {平均值} max {最大值} other {最小值}}：{field}{filtered, select, yes {，按 {filterField} 篩選（在表格上方的下拉選單中選擇值）} other {}}。表格將以隨資料更新的公式寫入新工作表。",
+  "title": "資料透視表",
+  "values": "值"
+}

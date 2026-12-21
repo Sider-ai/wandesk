@@ -1,0 +1,1 @@
+self.onmessage=async({data:{id:e,source:a}})=>{if(typeof FontFace>"u"){self.postMessage({id:e,found:null});return}let s=!1;try{await new FontFace("Documents local font probe",a).load(),s=!0}catch{}self.postMessage({id:e,found:s})};self.postMessage({ready:!0});

@@ -1,0 +1,36 @@
+{
+  "id": "music-studio",
+  "iconUrl": "/icons/music-studio.webp",
+  "name": {
+    "zh": "音乐工作室",
+    "en": "Music Studio",
+    "de": "Musikstudio",
+    "es": "Estudio de música",
+    "fr": "Studio musical",
+    "ja": "ミュージックスタジオ",
+    "ko": "뮤직 스튜디오",
+    "pt": "Estúdio de Música",
+    "ru": "Музыкальная студия",
+    "zh-TW": "音樂工作室"
+  },
+  "sub": {
+    "zh": "MIDI 作曲与合成器 DAW",
+    "en": "MIDI composer & synth DAW",
+    "de": "MIDI-Komposition und Synth-DAW",
+    "es": "Compositor MIDI y DAW con sintetizadores",
+    "fr": "Composition MIDI, synthés et DAW",
+    "ja": "MIDI作曲・シンセDAW",
+    "ko": "MIDI 작곡 및 신스 DAW",
+    "pt": "Compositor MIDI e DAW de síntese",
+    "ru": "MIDI, синтезаторы и DAW",
+    "zh-TW": "MIDI 作曲與合成器 DAW"
+  },
+  "category": "creative",
+  "extensions": [
+    ".mid",
+    ".midi"
+  ],
+  "source": "puter",
+  "license": "MIT",
+  "database": false
+}

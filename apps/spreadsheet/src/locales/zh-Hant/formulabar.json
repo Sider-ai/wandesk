@@ -1,0 +1,22 @@
+{
+  "applyEdit": "應用編輯",
+  "applyEditTitle": "應用編輯並保留所選內容",
+  "cancelEdit": "取消編輯",
+  "cancelEditTitle": "取消編輯（Esc）",
+  "cellReference": "儲存格引用",
+  "collapse": "摺疊資料編輯列",
+  "expand": "展開資料編輯列",
+  "formulaBar": "資料編輯列",
+  "formulaOrValue": "公式或值",
+  "goToCell": "定位到儲存格或區域",
+  "insertFunction": "插入函式",
+  "linkedPicture": "連結的圖片",
+  "manageNamedRanges": "管理命名區域…",
+  "nameDefined": "已定義命名區域 {name}",
+  "namedRanges": "命名區域",
+  "noNamedRanges": "尚無命名區域。在框中鍵入名稱即可為所選內容命名。",
+  "notFound": "找不到 {name}",
+  "pendingEdit": "待處理的編輯",
+  "selectOneRange": "選擇一個區域以為其命名",
+  "tables": "表格"
+}

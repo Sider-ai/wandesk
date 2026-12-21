@@ -1,0 +1,21 @@
+{
+  "aspect": "{kind, select, square {{ratio}} landscape {{ratio} 橫向} other {{ratio} 縱向}}",
+  "aspectRatio": "縱橫比",
+  "crop": "裁剪",
+  "frame": "保留的圖片部分",
+  "free": "自由",
+  "handle.bottom": "裁剪下邊緣（方向鍵）",
+  "handle.bottomLeft": "裁剪左下邊緣（方向鍵）",
+  "handle.bottomRight": "裁剪右下邊緣（方向鍵）",
+  "handle.left": "裁剪左邊緣（方向鍵）",
+  "handle.right": "裁剪右邊緣（方向鍵）",
+  "handle.top": "裁剪上邊緣（方向鍵）",
+  "handle.topLeft": "裁剪左上邊緣（方向鍵）",
+  "handle.topRight": "裁剪右上邊緣（方向鍵）",
+  "move": "移動裁剪區域（方向鍵）",
+  "moveTip": "拖動以移動裁剪區域",
+  "original": "原始",
+  "readout": "保留：工作表上 {w} × {h} 畫素（圖片的 {percent}%）",
+  "showAll": "全部顯示",
+  "title": "裁剪圖片"
+}

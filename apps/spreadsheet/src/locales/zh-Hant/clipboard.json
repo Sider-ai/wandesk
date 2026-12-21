@@ -1,0 +1,7 @@
+{
+  "invalidExternalLinks": "複製的外部活頁簿連結無效。請重新複製這些儲存格。",
+  "mergeDimensions": "複製的儲存格與合併區域的尺寸不同。",
+  "missingExternalLinks": "複製的儲存格缺少其外部活頁簿連結。請重新複製這些儲存格。",
+  "overlappingMerges": "此表格包含重疊的合併儲存格。",
+  "tooLarge": "此表格太大，無法貼上。最多可複製 200,000 個儲存格。"
+}

@@ -1,4 +1,4 @@
-// Packages the macOS app: build → bundle the workerd binary → electron-builder produces the .app
+// Packages the macOS app: build → electron-builder produces the .app
 // (release mode also signs, notarizes, and produces a dmg).
 //
 //   npm run dist:mac            For personal use: dir target, signs opportunistically if this machine has a Developer ID, no notarization
@@ -30,15 +30,7 @@ if (release) {
 
 run("npm run build");
 
-// workerd ships with the package: supervisor looks in runtime/bin/ first, falling back to node_modules only in dev mode
-const src = "node_modules/@cloudflare/workerd-darwin-arm64/bin/workerd";
-if (!fs.existsSync(src)) throw new Error(`workerd not found: ${src}`);
-fs.mkdirSync("runtime/bin", { recursive: true });
-fs.copyFileSync(src, "runtime/bin/workerd");
-fs.chmodSync("runtime/bin/workerd", 0o755);
-console.log(`\nworkerd is in place: ${(fs.statSync("runtime/bin/workerd").size / 1024 / 1024).toFixed(0)}MB`);
-
-// electron-builder signs every Mach-O in the bundle (including workerd); with APPLE_KEYCHAIN_PROFILE set it also notarizes + staples
+// electron-builder signs every Mach-O in the bundle; with APPLE_KEYCHAIN_PROFILE set it also notarizes + staples
 run(`electron-builder --mac ${release ? "dir dmg" : "dir"} --arm64`, signEnv);
 
 const app = "release/mac-arm64/Wandesk.app";

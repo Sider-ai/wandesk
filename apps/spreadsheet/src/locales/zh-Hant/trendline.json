@@ -1,0 +1,17 @@
+{
+  "name": "{kind, select, linear {線性（{series}）} exp {指數（{series}）} log {對數（{series}）} poly {多項式（{series}）} power {乘冪（{series}）} other {{series}}}",
+  "nameMovingAvg": "{period} 週期移動平均（{series}）",
+  "problemExpIntercept": "指數趨勢線只能設定為在零以上與縱座標軸相交。",
+  "problemExpValues": "指數趨勢線要求所有值都大於零。",
+  "problemLogX": "對數趨勢線要求所有 x 值都大於零。",
+  "problemMovingAvg": "{period} 個點的移動平均至少需要 {period} 個資料點。",
+  "problemPoints": "此趨勢線至少需要 {need} 個 x 值互不相同的點。",
+  "problemPowerValues": "乘冪趨勢線要求所有值都大於零。",
+  "problemPowerX": "乘冪趨勢線要求所有 x 值都大於零。",
+  "typeExp": "指數",
+  "typeLinear": "線性",
+  "typeLog": "對數",
+  "typeMovingAvg": "移動平均",
+  "typePoly": "多項式",
+  "typePower": "乘冪"
+}

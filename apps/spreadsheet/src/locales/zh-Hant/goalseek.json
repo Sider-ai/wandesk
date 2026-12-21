@@ -1,0 +1,14 @@
+{
+  "byChangingCell": "可變儲存格",
+  "done": "{cell} 已設為 {value}；{target} 現在為 {result}",
+  "errors.noChangingCell": "輸入要更改的儲存格，例如 B2",
+  "errors.noSetCell": "輸入要設定的儲存格，例如 C12",
+  "errors.noValue": "輸入要達到的值",
+  "example": "例如 B2",
+  "intro": "查詢使公式達到某個值的輸入。可一步撤消。",
+  "seek": "求解",
+  "setCell": "目標儲存格",
+  "title": "單變數求解",
+  "toValue": "目標值",
+  "wantedResult": "想要的結果"
+}

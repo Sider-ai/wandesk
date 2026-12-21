@@ -1,12 +1,17 @@
 // Weather — state, data fetching, city management, and search all live in this
 // hook; index only assembles the layout.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { proxy } from '../wandesk/http';
 import * as data from '../db';
 import { DEFAULT_CITY, FORECAST_URL, GEO_URL, SKY_GRADIENT, describe, parseForecast, parseGeo } from './weather';
 import type { Candidate, City, Forecast, SkyKind } from './types';
 
-export function useWeather(appId: string) {
+async function fetchForecast(lat: number, lon: number) {
+  const res = await fetch(FORECAST_URL(lat, lon));
+  if (!res.ok) throw new Error(`Request failed (HTTP ${res.status})`);
+  return parseForecast(await res.text());
+}
+
+export function useWeather(appId: string, lang: string) {
   const [cities, setCities] = useState<City[]>([]);
   const [activeId, setActiveId] = useState<number | null>(null);
   const [forecast, setForecast] = useState<Forecast | null>(null);
@@ -38,50 +43,74 @@ export function useWeather(appId: string) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ── fetch forecast whenever the active city changes ──
+  const forecastSeq = useRef(0);
   useEffect(() => {
-    if (active) loadForecast(active.lat, active.lon);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setForecast(null);
+    if (active) void loadForecast(active.lat, active.lon).catch(() => {});
   }, [activeId]);
 
   async function loadForecast(lat: number, lon: number) {
+    const seq = ++forecastSeq.current;
     setLoading(true);
     setError('');
-    const res = await proxy(appId, FORECAST_URL(lat, lon));
-    if (!res.ok || res.status === undefined || res.status >= 400 || !res.body) {
-      setError(res.error || (res.status ? `Request failed (HTTP ${res.status})` : 'The network seems unreliable right now'));
-      setLoading(false);
-      return;
-    }
     try {
-      setForecast(parseForecast(res.body));
-      setMorphKey((k) => k + 1);
+      const next = await fetchForecast(lat, lon);
+      if (seq === forecastSeq.current) {
+        setForecast(next);
+        setMorphKey((k) => k + 1);
+      }
+      return next;
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Error parsing weather data');
+      if (seq === forecastSeq.current) {
+        setError(e instanceof SyntaxError ? 'The weather service returned an error'
+          : e instanceof TypeError ? 'Failed to fetch'
+          : e instanceof Error ? e.message : 'The network seems unreliable right now');
+      }
+      throw e;
     } finally {
-      setLoading(false);
+      if (seq === forecastSeq.current) setLoading(false);
     }
   }
 
-  const retry = () => { if (active) loadForecast(active.lat, active.lon); };
+  const retry = () => { if (active) void loadForecast(active.lat, active.lon).catch(() => {}); };
 
   // ── city search (geocoding) ──
+  async function searchCities(term: string) {
+    const searchLang = /[\u4e00-\u9fff]/.test(term)
+      ? 'zh'
+      : /[\u3040-\u30ff]/.test(term)
+        ? 'ja'
+        : /[\uac00-\ud7af]/.test(term)
+          ? 'ko'
+          : lang;
+    const res = await fetch(GEO_URL(term, searchLang));
+    if (!res.ok) throw new Error('Search failed, try again later');
+    let items = parseGeo(await res.text());
+    if (items.length === 0 && searchLang.split('-')[0] !== 'en') {
+      const fb = await fetch(GEO_URL(term, 'en'));
+      if (fb.ok) items = parseGeo(await fb.text());
+    }
+    return items;
+  }
+
   async function runSearch(q: string) {
     const term = q.trim();
     if (!term) { setResults([]); setSearchErr(''); setSearching(false); return; }
     const seq = ++searchSeq.current;
     setSearching(true);
     setSearchErr('');
-    const res = await proxy(appId, GEO_URL(term));
-    if (seq !== searchSeq.current) return; // a newer search superseded us
-    if (!res.ok || res.status === undefined || res.status >= 400 || !res.body) {
-      setSearchErr(res.error || 'Search failed, try again later');
-      setResults([]); setSearching(false);
-      return;
+    try {
+      const items = await searchCities(term);
+      if (seq !== searchSeq.current) return;
+      setResults(items);
+    } catch {
+      if (seq === searchSeq.current) {
+        setSearchErr("Couldn't understand the search results");
+        setResults([]);
+      }
+    } finally {
+      if (seq === searchSeq.current) setSearching(false);
     }
-    try { setResults(parseGeo(res.body)); }
-    catch { setSearchErr("Couldn't understand the search results"); setResults([]); }
-    finally { if (seq === searchSeq.current) setSearching(false); }
   }
 
   useEffect(() => {
@@ -89,18 +118,19 @@ export function useWeather(appId: string) {
     const id = setTimeout(() => runSearch(query), 350); // debounce
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, searchOpen]);
+  }, [query, searchOpen, lang]);
 
   function closeSearch() { setSearchOpen(false); setQuery(''); setResults([]); setSearchErr(''); }
 
   async function addCity(c: Candidate) {
     const dup = cities.find((x) => Math.abs(x.lat - c.lat) < 0.01 && Math.abs(x.lon - c.lon) < 0.01);
-    if (dup) { setActiveId(dup.id); closeSearch(); return; }
+    if (dup) { setActiveId(dup.id); closeSearch(); return dup.id; }
     const nextSort = cities.reduce((m, x) => Math.max(m, x.sort), 0) + 1;
     const id = await data.insertCity(appId, c.name, c.lat, c.lon, 0, nextSort);
     setCities((s) => [...s, { id, name: c.name, lat: c.lat, lon: c.lon, is_default: 0, sort: nextSort }]);
     setActiveId(id);
     closeSearch();
+    return id;
   }
 
   async function removeCity(id: number) {
@@ -146,7 +176,7 @@ export function useWeather(appId: string) {
     cities, activeId, active, forecast, loading, error, morphKey,
     searchOpen, setSearchOpen, query, setQuery, results, searching, searchErr,
     cond, sky, isDay, bg, frac,
-    retry, addCity, removeCity, makeDefault, switchCity, closeSearch,
+    fetchForecast, searchCities, loadForecast, retry, addCity, removeCity, makeDefault, switchCity, closeSearch,
   };
 }
 

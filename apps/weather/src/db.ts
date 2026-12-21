@@ -1,20 +1,36 @@
-// Weather — client-side data layer (CRUD for saved cities).
-import { db } from './wandesk/db';
+// Weather — native WanDesk KV storage for saved cities.
 import type { City } from './lib/types';
 
-export async function loadCities(appId: string): Promise<City[]> {
-  const r = await db(appId, 'SELECT id, name, lat, lon, is_default, sort FROM app_weather_cities ORDER BY sort ASC, id ASC');
-  return (r.rows as City[]) || [];
+const kv = () => (window as any).wandesk?.kv;
+
+export async function loadCities(_appId: string): Promise<City[]> {
+  try {
+    const raw = await kv()?.get('cities');
+    const list = Array.isArray(raw) ? raw : typeof raw === 'string' ? JSON.parse(raw) : [];
+    return (list as City[]).sort((a, b) => a.sort - b.sort || a.id - b.id);
+  } catch {
+    return [];
+  }
 }
 
-export async function insertCity(appId: string, name: string, lat: number, lon: number, isDefault: number, sort: number): Promise<number> {
-  const ins = await db(appId, 'INSERT INTO app_weather_cities (name, lat, lon, is_default, sort) VALUES (?, ?, ?, ?, ?)', [name, lat, lon, isDefault, sort]);
-  return Number(ins.lastInsertRowid) || Date.now();
+async function saveCities(list: City[]) {
+  await kv()?.set('cities', list);
 }
 
-export const deleteCity = (appId: string, id: number) =>
-  db(appId, 'DELETE FROM app_weather_cities WHERE id = ?', [id]);
+export async function insertCity(_appId: string, name: string, lat: number, lon: number, isDefault: number, sort: number): Promise<number> {
+  const list = await loadCities(_appId);
+  const id = Date.now() + Math.floor(Math.random() * 1000);
+  list.push({ id, name, lat, lon, is_default: isDefault, sort });
+  await saveCities(list);
+  return id;
+}
 
-// mark exactly one city as default (is_default = 1 where id matches, else 0)
-export const setDefaultCity = (appId: string, id: number) =>
-  db(appId, 'UPDATE app_weather_cities SET is_default = (id = ?)', [id]);
+export async function deleteCity(_appId: string, id: number) {
+  const list = await loadCities(_appId);
+  await saveCities(list.filter((c) => c.id !== id));
+}
+
+export async function setDefaultCity(_appId: string, id: number) {
+  const list = await loadCities(_appId);
+  await saveCities(list.map((c) => ({ ...c, is_default: c.id === id ? 1 : 0 })));
+}

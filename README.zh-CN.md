@@ -1,145 +1,36 @@
-<div align="center">
+# Wandesk 2.0 开源本地版
 
-# Wandesk
+[English](README.md) · [应用与接口契约](CONTRACT.md)
 
-**一个壳,一个知道一切的 AI 内核,一个 workerd。剩下的全是应用。**
+桌面使用 Electron 和 React，内核使用 Node.js 与内置的 `node:sqlite`。打开即可进入桌面，无需登录。支持十种界面语言、右下角极光胶囊和事项流、窗口 AI 侧边栏、图片压缩与活动管理器。
 
-一个开源的 AI 桌面。说一句话,内置 agent 把应用写进你的工作区,桌面当场长出图标。每个应用都是标准的 Cloudflare Worker 网站,有自己的 origin 和自己的 SQLite。自带模型,全部本地,无需注册。
+## 启动
 
-[官网](https://wandesk.cn) · [English](README.md) · [应用契约](CONTRACT.md) · [Discord](https://discord.gg/VUfTzCvz)
+使用 Node.js 22.13 或更新版本和 npm。Python 工作台和集成测试还需要能通过 `python3` 启动的 Python 3。
 
-</div>
-
----
-
-## 跑起来
-
-> 需要 Node.js 22+。用 Chrome 或桌面壳 —— Safari 不解析 `*.localhost`。
-
-```bash
-git clone https://github.com/Sider-ai/wandesk.git
-cd wandesk
-npm install
-npm run build:overseer   # 编 overseer(workerd 里的那层监理)
-npm run dev              # 内核 9600 + 壳 5180
+```sh
+npm ci
+npm run app
 ```
 
-打开 <http://localhost:5180>,右键桌面 →「个性化」旁边的「设置」填模型(任何
-Responses 或 Chat Completions 兼容接口),然后打开助理,说一句话让它造个应用。
+仅启动本地 HTTP 版时，依次运行 `npm run build` 和 `npm start`，访问 http://127.0.0.1:9600。可通过 `WANDESK_PORT` 更改独立服务端口。Electron 会自动分配端口，启动日志会显示实际地址。
 
-生产态单端口:
+在设置的 BYOK 页面填写服务地址、模型 ID 和 API Key，测试连接后保存。密钥以明文保存在本机 SQLite。调用模型时，选中的文件、截图或应用源码可能发送给配置的服务商。天气等应用也可能访问网络。仅运行可信的后端程序。
 
-```bash
-npm run build && npm start   # http://localhost:9600
+## 修改应用
+
+首次运行把缺失的应用目录复制到 `~/.wandesk/apps/`。已有目录完全保留，用户删除的文件也不会自动补回。启动前设置 `WANDESK_HOME` 可切换整个用户目录。
+
+随附 16 款来自 [wandesk-apps](https://github.com/Sider-ai/wandesk-apps) 的前端应用，另有计算器、代码编辑器、Markdown、画板和 Python 工作台。时钟示例保留在 `examples/clock`。各应用同时提供源码和可直接打开的网页。可让内置助手用 `app_source` 修改，也可用 Codex 或 Claude Code 打开对应目录。修改 `src/`、根目录的 HTML 入口或 `server/` 后，先保存应用内的工作，再执行以下命令。使用 Electron 时请替换实际端口。
+
+```sh
+curl -X POST http://127.0.0.1:9600/api/desktop/apps/calendar/rebuild
 ```
 
-桌面应用(Electron):
+编译成功会替换该应用的 `web/` 并刷新其窗口。编译失败保留上一版本。无需进入应用目录安装依赖。轻量应用直接使用 esbuild，大型编辑器还使用内置 Vite 处理 Worker 与资源，可能需要数秒。重置、后端协议和目录说明见 [CONTRACT.md](CONTRACT.md)。
 
-```bash
-npm run app                  # 构建并打开桌面壳
-npm run dist:mac             # macOS .app(钥匙串里有 Developer ID 就顺手签)
-npm run dist:mac:release     # 签名 + 公证的 .dmg,见 build/README.md
-npm run dist:win             # Windows 安装包,要在 Windows 上跑
-```
+## 验收与打包
 
-> 只想用?到 **[wandesk.cn](https://wandesk.cn)** 下载打包好的 macOS / Windows 版本。
+依次运行 `npm run typecheck`、`npm run build`、`npm test`。图形环境下可运行 `npm run test:vision` 验证 Electron 原生视觉，运行 `npm run test:desktop` 验证桌面启动、日历加载和重建刷新。分别在目标系统执行 `npm run dist:mac` 或 `npm run dist:win`。打包使用仓库内已有产物，更新随包应用时需同步已验证的源码和重建后的网页目录。
 
-## 它是怎么搭的
-
-```text
-shell/          🖥 壳:只管画
-  ui/           React —— 桌面、窗口、任务栏、AppFrame(应用的 iframe 宿主)
-  desktop/      Electron:拉起内核,窗口指向它
-kernel/         🧠 内核:知道一切
-  ai/ agent/    AI 内核(与 AGENT 仓库双向同步,纯 JS 零依赖)
-  syscall/      一个文件一个 binding:ai / db / assets / proc / fs / ui
-  apps/         应用生命周期:扫描 / token / 预装落地 / 目录监听
-  data/         内核自己的 SQLite:conversations / messages / compactions / settings / tasks
-runtime/        ⚙️ workerd:应用的用户态
-  overseer.js   路由 <token>.localhost + 注入 binding 垫片 + AppStore(env.DB 的 SQLite 就在这)
-  supervisor.ts 起停 workerd
-apps/           📦 预装应用 —— 每个都是完整的 Worker 网站
-```
-
-## 一个应用长什么样
-
-```text
-apps/notes/
-├── app.json     { id, name, icon, mounts }   ← 四个字段,没了
-├── server.js    export default { async fetch(req, env) {…} }
-└── public/      index.html + style.css
-```
-
-**「安装」= 目录存在,「移除」= 删目录。** AI 用 `write` 造应用,宿主零改动、不重启 ——
-新目录一落地,桌面立刻长出图标。
-
-完整契约见 **[CONTRACT.md](CONTRACT.md)**。
-
-## 每个应用一个 origin
-
-应用挂在 `http://<token>.localhost:<port>/` —— 站在自己网站的根上,
-所以 `/style.css`、`fetch("/api/…")` 这些绝对路径都成立,`localStorage` 也彼此隔开。
-token 由装机密钥推导、跨重启稳定。
-
-## 没有原生应用
-
-桌面上的一切都是应用,**包括助理、文件、任务和 Ramify**。它们和你自己造的应用拿一样的
-binding、跑在同一个 workerd 里、数据落在自己的库里(`apps/<id>/data.db` 能直接撬)。
-
-壳里唯一不是应用的是「设置」和「个性化」—— 它们配置的是框架本身。
-凡是「配置框架」的属于壳,凡是「做事」的一律是应用。
-
-## env.AI:唯一的智能面
-
-> 应用之间不共享数据,应用共享的是同一个知道一切的 agent。
-
-应用不需要知道系统里有什么,它只说一句话:
-
-```js
-return env.AI.stream({ summary: "助理:回答用户", prompt: text });
-```
-
-上下文、工具的汇聚发生在内核。内核因此不必长出任何领域概念 ——
-它永远不知道「笔记」是什么,这是 AI 能无限造应用的前提。
-
-## 预装应用
-
-| | | |
-|---|---|---|
-| 💬 Assistant | 🗂 Files | 📔 Notebook |
-| 👛 Ledger | 📖 Reader | ⛅ Weather |
-| 🗞️ Hacker News | 🌿 Ramify | 🔮 I Ching |
-| 💕 Love House | 📱 Phone | 🃏 Three-Card Poker |
-| 🎱 Pool | 🏎️ Dusk Racer | 🚀 Aircraft |
-| 📋 Tasks | 🛍️ Store | 🌐 Browser |
-
-随包发,首次启动落地到工作区;之后与你自己造的应用再无区别,可改可删。每个应用的源码都在 `apps/<id>/src` 里,改完在应用目录里 `npm install && npm run build` 即可重新构建。
-
-## 数据在哪
-
-| | 位置 |
-|---|---|
-| 工作区 | `~/wandesk`(`WANDESK_WORKSPACE` 可改) |
-| 内核库 | `<workspace>/.wandesk/kernel.db` |
-| 应用库 | `<workspace>/.wandesk/store/…/*.sqlite`(`apps/<id>/data.db` 是指向它的链接) |
-| 你的文件 | `<workspace>/` |
-
-## 几句实话
-
-- `env.AI.run` 背后的 agent 手里有**无沙箱 bash**,能力也是全开的 —— 只在你信任的机器上用。
-- 代码库现在是纯英文的:提示词与注释均为英文。
-- workerd 单平台约 150MB,发行包要带。
-
-## 社区
-
-- 官网:<https://wandesk.cn> · 国际站:<https://wandesk.ai>
-- Discord:<https://discord.gg/VUfTzCvz>
-- Issues:<https://github.com/Sider-ai/wandesk/issues>
-
-欢迎 PR、bug 报告和应用点子。比小修复大的改动,先开 issue 聊一下。
-
-找上一代(Tauri 壳、每应用一个 React 模块)?保留在 [`v1`](https://github.com/Sider-ai/wandesk/tree/v1) 分支。
-
-## 协议
-
-[ISC](LICENSE)
+各应用许可见应用目录及[第三方声明](THIRD_PARTY_NOTICES.md)。

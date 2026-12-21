@@ -1,0 +1,39 @@
+{
+  "id": "photo-studio",
+  "iconUrl": "/icons/photo-studio.webp?v=188a68e23d20",
+  "name": {
+    "zh": "照片工作室",
+    "en": "Photo Studio",
+    "de": "Fotostudio",
+    "es": "Estudio fotográfico",
+    "fr": "Studio photo",
+    "ja": "フォトスタジオ",
+    "ko": "포토 스튜디오",
+    "pt": "Estúdio Fotográfico",
+    "ru": "Фотостудия",
+    "zh-TW": "相片工作室"
+  },
+  "sub": {
+    "zh": "图层、蒙版与 PSD 编辑",
+    "en": "Layers, masks & PSD editor",
+    "de": "Ebenen, Masken und PSD-Bearbeitung",
+    "es": "Editor de capas, máscaras y PSD",
+    "fr": "Calques, masques et éditeur PSD",
+    "ja": "レイヤー・マスク・PSD編集",
+    "ko": "레이어, 마스크 및 PSD 편집기",
+    "pt": "Editor de camadas, máscaras e PSD",
+    "ru": "Слои, маски и редактор PSD",
+    "zh-TW": "圖層、遮色片與 PSD 編輯器"
+  },
+  "category": "creative",
+  "extensions": [
+    ".psd",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp"
+  ],
+  "source": "puter",
+  "license": "AGPL-3.0",
+  "database": false
+}

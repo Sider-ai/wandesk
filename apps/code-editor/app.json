@@ -1,0 +1,16 @@
+{
+  "id": "code-editor",
+  "name": {
+    "en": "Code Editor",
+    "zh": "代码编辑器"
+  },
+  "extensions": [
+    ".js",
+    ".ts",
+    ".py",
+    ".html",
+    ".css",
+    ".json"
+  ],
+  "description": "Open and save source files. Tab indents with two spaces."
+}

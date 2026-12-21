@@ -1,0 +1,36 @@
+{
+  "id": "calendar",
+  "database": true,
+  "iconUrl": "/icons/calendar.webp",
+  "name": {
+    "zh": "日历",
+    "en": "Calendar",
+    "de": "Kalender",
+    "es": "Calendario",
+    "fr": "Calendrier",
+    "ja": "カレンダー",
+    "ko": "캘린더",
+    "pt": "Calendário",
+    "ru": "Календарь",
+    "zh-TW": "行事曆"
+  },
+  "sub": {
+    "zh": "日程与事件提醒",
+    "en": "Schedule & event reminders",
+    "de": "Terminplanung und Erinnerungen",
+    "es": "Agenda y recordatorios de eventos",
+    "fr": "Agenda et rappels d’événements",
+    "ja": "予定管理とイベントのリマインダー",
+    "ko": "일정 및 이벤트 알림",
+    "pt": "Agenda e lembretes de eventos",
+    "ru": "Расписание и напоминания о событиях",
+    "zh-TW": "日程與活動提醒"
+  },
+  "category": "productivity",
+  "extensions": [
+    ".ics"
+  ],
+  "personal": true,
+  "source": "puter",
+  "license": "MIT"
+}

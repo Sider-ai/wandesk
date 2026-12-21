@@ -1,0 +1,16 @@
+{
+  "approval.always": "每次更改前詢問",
+  "approval.destructive": "取代或刪除資料前詢問",
+  "approval.never": "直接更改，不詢問",
+  "nothingToAdd": "我沒有要補充的內容。",
+  "stepCut": "回覆在寫入此步驟時達到長度上限，因此未執行此步驟。",
+  "stoppedAfter": "我在執行 {count} 步後停了下來。如需繼續，請說“繼續”。",
+  "suggest.budget": "建立一個包含收入、支出和合計的月度預算",
+  "suggest.chart": "為這些資料推薦一個圖表",
+  "suggest.explainFormulas": "解釋此工作表中的公式如何運作",
+  "suggest.loan": "建立一個帶還款計劃的貸款計算機",
+  "suggest.summarize": "彙總這些資料",
+  "suggest.totalsRow": "用公式新增彙總行",
+  "suggest.tracker": "建立一個包含負責人、截止日期和狀態的專案跟蹤表",
+  "suggest.trends": "有哪些突出的趨勢或異常值？"
+}

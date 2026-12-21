@@ -1,0 +1,36 @@
+{
+  "id": "contacts",
+  "database": true,
+  "iconUrl": "/icons/contacts.webp",
+  "name": {
+    "zh": "通讯录",
+    "en": "Contacts",
+    "de": "Kontakte",
+    "es": "Contactos",
+    "fr": "Contacts",
+    "ja": "連絡先",
+    "ko": "연락처",
+    "pt": "Contactos",
+    "ru": "Контакты",
+    "zh-TW": "聯絡人"
+  },
+  "sub": {
+    "zh": "地址簿与联系人",
+    "en": "Address book & contacts",
+    "de": "Adressbuch und Kontakte",
+    "es": "Agenda y contactos",
+    "fr": "Carnet d’adresses et contacts",
+    "ja": "アドレス帳・連絡先管理",
+    "ko": "주소록 및 연락처",
+    "pt": "Livro de endereços e contactos",
+    "ru": "Адресная книга и контакты",
+    "zh-TW": "通訊錄與聯絡人"
+  },
+  "category": "productivity",
+  "extensions": [
+    ".vcf"
+  ],
+  "personal": true,
+  "source": "puter",
+  "license": "MIT"
+}

@@ -1,0 +1,17 @@
+{
+  "caption": "標題",
+  "choose": "選擇資料透視表 {name} 中要用日程表篩選的日期欄位。",
+  "couldNotInsert": "無法插入日程表。",
+  "dateFields": "日期欄位",
+  "filters": "按 {field} 篩選資料透視表 {name}。",
+  "inserted": "已插入日程表。單擊一個期間，或拖動選擇多個期間，即可篩選資料透視表",
+  "noDates": "資料透視表 {name} 中沒有可用於建立日程表的日期欄位",
+  "settingsTitle": "日程表設定",
+  "show.header": "標頭",
+  "show.lockPosition": "鎖定位置",
+  "show.print": "列印日程表",
+  "show.scrollbar": "捲軸",
+  "show.selectionLabel": "選擇標籤",
+  "show.timeLevel": "時間級別",
+  "title": "插入日程表"
+}

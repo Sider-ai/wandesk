@@ -1,0 +1,38 @@
+{
+  "id": "documents",
+  "iconUrl": "/icons/documents.webp",
+  "name": {
+    "zh": "文档",
+    "en": "Documents",
+    "de": "Dokumente",
+    "es": "Documentos",
+    "fr": "Documents",
+    "ja": "ドキュメント",
+    "ko": "문서",
+    "pt": "Documentos",
+    "ru": "Документы",
+    "zh-TW": "文件"
+  },
+  "sub": {
+    "zh": "文字处理 · .docx",
+    "en": "Word processor · .docx",
+    "de": "Textverarbeitung · .docx",
+    "es": "Procesador de textos · .docx",
+    "fr": "Traitement de texte · .docx",
+    "ja": "文書作成 · .docx",
+    "ko": "워드 프로세서 · .docx",
+    "pt": "Processador de texto · .docx",
+    "ru": "Текстовый редактор · .docx",
+    "zh-TW": "文書處理 · .docx"
+  },
+  "category": "office",
+  "extensions": [
+    ".docx",
+    ".doc",
+    ".rtf"
+  ],
+  "personal": true,
+  "source": "puter",
+  "license": "MIT",
+  "database": false
+}

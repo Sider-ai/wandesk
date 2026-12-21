@@ -3,4 +3,8 @@
 import { createRoot } from "react-dom/client";
 import "./wandesk/base.css";
 import App from "./index";
-createRoot(document.getElementById("root")!).render(<App appId="weather" />);
+const root = createRoot(document.getElementById("root")!);
+const i18n = (window as any).wandesk?.i18n;
+const render = (lang: string) => root.render(<App appId="weather" lang={lang} />);
+render(i18n?.getLang() ?? 'en');
+i18n?.onLangChange(render);

@@ -1,0 +1,37 @@
+{
+  "id": "notes",
+  "database": true,
+  "iconUrl": "/icons/notes.webp",
+  "name": {
+    "zh": "笔记",
+    "en": "Notes",
+    "de": "Notizen",
+    "es": "Notas",
+    "fr": "Notes",
+    "ja": "ノート",
+    "ko": "메모",
+    "pt": "Notas",
+    "ru": "Заметки",
+    "zh-TW": "筆記"
+  },
+  "sub": {
+    "zh": "富文本笔记本与 Markdown",
+    "en": "Rich notebooks & Markdown",
+    "de": "Formatierte Notizen und Markdown",
+    "es": "Cuadernos con formato y Markdown",
+    "fr": "Carnets enrichis et Markdown",
+    "ja": "多機能ノートとMarkdown",
+    "ko": "서식 있는 노트 및 Markdown",
+    "pt": "Cadernos digitais e Markdown",
+    "ru": "Блокноты и Markdown",
+    "zh-TW": "格式化筆記本與 Markdown"
+  },
+  "category": "office",
+  "extensions": [
+    ".md",
+    ".txt"
+  ],
+  "personal": true,
+  "source": "puter",
+  "license": "AGPL-3.0"
+}

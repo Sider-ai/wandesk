@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;margin:6%;color:#124153;background:#f7fafc}textarea{width:100%;height:140px;border:1px solid #acc;border-radius:10px}button{padding:10px 20px;background:#124153;color:white;border:0;border-radius:8px;margin:10px 8px 0 0}pre{white-space:pre-wrap}</style>
+<h1>Python Workbench</h1><textarea placeholder="Write a note"></textarea><br><button onclick="send('notes')">Save</button><button onclick="send('summarize')">Summarize with AI</button><pre></pre><ol></ol>
+<script>
+async function load(){const {items}=await (await fetch('/api/notes')).json();document.querySelector('ol').replaceChildren(...items.map(text=>Object.assign(document.createElement('li'),{textContent:text})))}
+async function send(action){const text=document.querySelector('textarea').value;const r=await(await fetch('/api/'+action,{method:'POST',body:JSON.stringify({text})})).json();document.querySelector('pre').textContent=r.error||r.text;await load()}
+load()
+</script>

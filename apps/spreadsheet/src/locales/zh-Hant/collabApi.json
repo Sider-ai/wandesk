@@ -1,0 +1,12 @@
+{
+  "accountChanged": "你的 WanDesk 賬戶已更改。請重試。",
+  "bundleInvalid": "協作伺服器程式包無效。",
+  "bundleNotLoaded": "無法載入協作伺服器程式包。",
+  "couldNotSync": "無法同步此活頁簿。",
+  "needsWandesk": "共同編輯需要 WanDesk。請從 WanDesk 開啟此試算表或檢查網路連線，然後重試。",
+  "noAnswer": "共享活頁簿沒有響應。請稍後重試。",
+  "preparingServer": "正在準備協作伺服器…",
+  "startingServer": "正在啟動協作伺服器…",
+  "stillStarting": "協作伺服器仍在啟動。請稍後重試。",
+  "unreachable": "無法連線到共享活頁簿。請檢查網路連線；你的更改已保留，連線恢復後會傳送。"
+}

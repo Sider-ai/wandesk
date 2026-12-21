@@ -1,0 +1,12 @@
+{
+  "arrayRowsWidth": "陣列各行的寬度必須相同",
+  "badReference": "引用無效",
+  "emptyArray": "陣列為空",
+  "expected": "此處應為 {what}",
+  "expectedIntersectingReference": "此處應為相交的引用",
+  "expectedReferenceAfterColon": "“:”後應為引用",
+  "onlyCellSpills": "只有單個儲存格可以帶 # 表示其溢位區域",
+  "spanCannotSpill": "三維引用不能帶 #",
+  "unexpectedEnd": "公式意外結束",
+  "unexpectedToken": "意外的標記"
+}

@@ -1,0 +1,12 @@
+{
+  "caption": "標題",
+  "columns": "列數",
+  "errors.columns": "輸入 1 到 20,000 之間的整數列數。",
+  "errors.height": "輸入 0 畫素或以上的專案高度。",
+  "hideNoData": "隱藏沒有資料的項",
+  "itemHeight": "專案高度（畫素）",
+  "lockPosition": "鎖定位置",
+  "print": "列印交叉分析篩選器",
+  "showCaption": "顯示標題",
+  "title": "編輯交叉分析篩選器"
+}

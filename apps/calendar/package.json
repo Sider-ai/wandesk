@@ -1,0 +1,27 @@
+{
+  "name": "calendar-wandesk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A modern, minimal calendar app for the web, powered by WanDesk SDK.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "calendar",
+    "wandesk",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.10",
+    "jsdom": "^29.1.1",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "copyFailed": "無法儲存副本",
+  "draftGone": "該未儲存的試算表已不再可用",
+  "draftUnreadable": "無法讀取該未儲存的試算表",
+  "enterName": "輸入名稱",
+  "nameTaken": "已存在同名檔案",
+  "ownerRenames": "此共享活頁簿是其所有者的檔案：只有所有者可以重新命名它",
+  "renameFailed": "無法重新命名檔案",
+  "restoreChanged": "準備還原時試算表發生了更改。你的編輯內容完好無損，請再次嘗試還原。",
+  "saveFailed": "無法儲存",
+  "sharedFile": "此試算表已共享以供共同編輯，但無法連線到共享活頁簿：共享活頁簿會寫入此檔案，並會覆蓋在此處儲存的更改。連線後重新開啟此試算表，或使用“檔案 > 儲存副本”保留你的更改",
+  "signInToSave": "登入 WanDesk 以儲存此試算表",
+  "status.changedElsewhere": "此檔案已在別處被更改",
+  "status.movedOrDeleted": "此檔案已被移動或刪除",
+  "status.notChecked": "無法檢查此檔案是否已在別處被更改",
+  "untitled": "未命名試算表",
+  "viewOnly": "你可以檢視此試算表，但不能更改它。使用“檔案 > 儲存副本”保留你的更改",
+  "waitingToSend": "你的更改正在等待傳送。在連線恢復之前，它們會保留在此裝置上。"
+}

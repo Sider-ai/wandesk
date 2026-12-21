@@ -1,0 +1,8 @@
+{
+  "invalidSheetSpan": "工作表範圍無效",
+  "numberOutOfRange": "數字超出範圍",
+  "unclosedBracket": "“[”缺少對應的“]”",
+  "unexpectedCharacter": "意外的字元“{ch}”",
+  "unknownErrorLiteral": "未知的錯誤值",
+  "unterminatedString": "文字缺少右引號"
+}

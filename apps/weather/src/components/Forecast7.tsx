@@ -2,8 +2,9 @@
 import type { Forecast } from '../lib/types';
 import { describe, dayMonth, weekday } from '../lib/weather';
 
-export function Forecast7({ forecast, frac }: { forecast: Forecast; frac: (t: number) => number }) {
+export function Forecast7({ forecast, frac, lang }: { lang: string; forecast: Forecast; frac: (t: number) => number }) {
   if (forecast.days.length === 0) return null;
+  const format = new Intl.DateTimeFormat(lang, { month: 'numeric', day: 'numeric' });
   return (
     <section className="wx-forecast">
       <div className="wx-forecast-title">Next 7 Days</div>
@@ -16,7 +17,7 @@ export function Forecast7({ forecast, frac }: { forecast: Forecast; frac: (t: nu
             <div key={d.date} className={`wx-fc-row ${i === 0 ? 'today' : ''}`}>
               <div className="wx-fc-day">
                 <span className="wx-fc-name">{weekday(d.date, i)}</span>
-                <span className="wx-fc-date">{dayMonth(d.date)}</span>
+                <span className="wx-fc-date">{dayMonth(d.date, format)}</span>
               </div>
               <span className="wx-fc-icon" title={dc.label}>{dc.icon}</span>
               <span className="wx-fc-min">{d.min}°</span>

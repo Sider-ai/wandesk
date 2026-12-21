@@ -1,0 +1,26 @@
+{
+  "name": "expenses",
+  "version": "1.0.0",
+  "description": "Expenses: receipt capture with AI OCR, expense reports, and reconciliation, on WanDesk",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sider-ai/wandesk-apps.git"
+  },
+  "dependencies": {
+    "lucide": "^1.28.0"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "vite": "^8.2.0",
+    "vitest": "^3.2.0"
+  }
+}

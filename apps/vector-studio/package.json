@@ -1,0 +1,49 @@
+{
+  "name": "vector-studio",
+  "version": "1.0.0",
+  "description": "Vector Studio: a professional vector illustration editor on WanDesk. Pen, shape, brush and liquify tools, live effects, symbols, envelopes, 3D, type, artboards, collaboration, SVG and PDF export, stored in your own cloud.",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:wasm": "node tools/build-wasm.mjs",
+    "check:licenses": "node tools/check-licenses.mjs",
+    "prebuild": "npm run check:licenses"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "5.3.0",
+    "@fontsource/dancing-script": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/lato": "5.3.0",
+    "@fontsource/lobster": "5.3.0",
+    "@fontsource/lora": "5.3.0",
+    "@fontsource/merriweather": "5.3.0",
+    "@fontsource/montserrat": "5.3.0",
+    "@fontsource/open-sans": "5.3.0",
+    "@fontsource/oswald": "5.3.0",
+    "@fontsource/pacifico": "5.3.0",
+    "@fontsource/permanent-marker": "5.3.0",
+    "@fontsource/playfair-display": "5.3.0",
+    "@fontsource/poppins": "5.3.0",
+    "@fontsource/roboto": "5.3.0",
+    "@fontsource/roboto-mono": "5.3.0",
+    "@fontsource/source-code-pro": "5.3.0",
+    "@fontsource/source-serif-4": "5.3.0",
+    "lucide": "1.55.0",
+    "opentype.js": "2.0.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.0",
+    "jsdom": "30.1.2",
+    "vite": "8.3.4",
+    "vitest": "5.0.3"
+  }
+}

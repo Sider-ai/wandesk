@@ -1,0 +1,16 @@
+{
+  "range.noData": "區域需要一個標題行和至少一行資料",
+  "range.none": "選擇要彙總的資料",
+  "range.tooManyRows": "該區域包含 {rows, number} 行資料，而資料透視表最多彙總 {max, number} 行",
+  "range.twoColumns": "區域至少需要兩列",
+  "refresh.changed": "此工作表上的資料透視表在建立後已被清除或更改，因此未重新整理",
+  "refresh.fieldGone": "欄位“{field}”已不在資料透視表的源資料中",
+  "refresh.noRows": "行欄位中沒有可用於分組的值",
+  "refresh.none": "此工作表上沒有可重新整理的資料透視表",
+  "refresh.overwrite": "重新整理後的資料透視表將覆蓋旁邊含有資料的儲存格",
+  "refresh.protected": "此工作表受保護。請撤消保護後再重新整理資料透視表",
+  "refresh.sourceGone": "資料透視表的源資料已不存在",
+  "refresh.tableGone": "此工作表上的資料透視表已不存在",
+  "tooManyColumns": "此資料透視表需要 {cols} 列，而一個工作表最多支援 {max} 列。請選擇類別較少的列欄位，或選擇“無”。",
+  "tooManyRows": "此資料透視表需要 {rows} 行，而一個工作表最多支援 {max} 行。請選擇類別較少的行欄位，或較小的源區域。"
+}

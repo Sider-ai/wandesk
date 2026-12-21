@@ -1,0 +1,21 @@
+{
+  "altText.how": "右鍵單擊該物件，開啟其替代文字，寫一段簡短的說明，或將其標記為裝飾性。",
+  "altText.label": "物件沒有說明",
+  "altText.why": "看不到螢幕的人要依靠簡短的說明來了解圖片、圖表或形狀顯示的內容。",
+  "cellPicture": "{cell} 中的圖片（{sheet}）",
+  "contrast.how": "選擇更深的字型顏色或更淺的填充色，使文字的對比度至少達到 4.5:1。",
+  "contrast.label": "文字在填充色上難以看清",
+  "contrast.why": "與背景區分不明顯的文字，低視力或色盲人士很難閱讀。",
+  "merged.how": "取消儲存格合併，改為跨列居中或自動換行。",
+  "merged.label": "存在合併儲存格",
+  "merged.why": "螢幕閱讀器在合併儲存格中會數錯行和列，使工作表難以理解。",
+  "place": "{name}（{sheet}）",
+  "sheetName.how": "雙擊工作表標籤，為它起一個描述其內容的名稱。",
+  "sheetName.label": "工作表仍使用預設名稱",
+  "sheetName.why": "能說明工作表內容的名稱可以幫助大家找到所需內容，而無需逐個開啟。",
+  "status.noIssues": "輔助功能：無問題",
+  "status.reviewSuggested": "輔助功能：建議檢查",
+  "tableHeader.how": "選擇該表格，然後在“表格”選項卡上開啟其標題行。",
+  "tableHeader.label": "表格沒有標題行",
+  "tableHeader.why": "沒有標題行，使用螢幕閱讀器的人就無法分辨表格每一列的內容。"
+}

@@ -1,0 +1,13 @@
+{
+  "bringForward": "上移一層",
+  "close": "關閉選擇窗格",
+  "empty": "此工作表上沒有圖表、圖片、形狀或文字框。",
+  "hideAll": "全部隱藏",
+  "hideObject": "隱藏 {name}",
+  "objectName": "物件名稱",
+  "objects": "此工作表上的物件",
+  "sendBackward": "下移一層",
+  "showAll": "全部顯示",
+  "showObject": "顯示 {name}",
+  "title": "選擇"
+}

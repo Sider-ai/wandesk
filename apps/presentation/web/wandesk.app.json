@@ -1,0 +1,37 @@
+{
+  "id": "presentation",
+  "iconUrl": "/icons/presentation.webp",
+  "name": {
+    "zh": "演示文稿",
+    "en": "Presentation",
+    "de": "Präsentationen",
+    "es": "Presentación",
+    "fr": "Présentation",
+    "ja": "プレゼンテーション",
+    "ko": "프레젠테이션",
+    "pt": "Apresentação",
+    "ru": "Презентации",
+    "zh-TW": "簡報"
+  },
+  "sub": {
+    "zh": "幻灯片与演示 · .pptx",
+    "en": "Slides & decks · .pptx",
+    "de": "Folien und Präsentationen · .pptx",
+    "es": "Diapositivas y presentaciones · .pptx",
+    "fr": "Diapositives et présentations · .pptx",
+    "ja": "スライドとプレゼン資料 · .pptx",
+    "ko": "슬라이드 및 발표 자료 · .pptx",
+    "pt": "Diapositivos e apresentações · .pptx",
+    "ru": "Создание слайдов · .pptx",
+    "zh-TW": "投影片製作 · .pptx"
+  },
+  "category": "office",
+  "extensions": [
+    ".pptx",
+    ".ppt"
+  ],
+  "personal": true,
+  "source": "puter",
+  "license": "AGPL-3.0",
+  "database": false
+}

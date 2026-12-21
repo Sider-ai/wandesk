@@ -1,0 +1,16 @@
+.desktop-flight-login {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+}
+
+.wd-orb.desktop-flight-ring {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+}
+
+.os-root[data-unlock] #desk {
+  overflow: hidden;
+}

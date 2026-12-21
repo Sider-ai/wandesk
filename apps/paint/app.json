@@ -1,0 +1,11 @@
+{
+  "id": "paint",
+  "name": {
+    "en": "Paint",
+    "zh": "画图"
+  },
+  "extensions": [
+    ".png"
+  ],
+  "description": "Draw with a color and brush size of your choice. Open or save PNG files."
+}

@@ -1,0 +1,281 @@
+/* WanDesk 法律与声明页统一排版体系（取自 landing-sea/b.html 的黑白克制纸面美学） */
+:root {
+  --paper: #ffffff;
+  --ink: #111214;
+  --ink-2: #2a2c33;
+  --ink-3: #636773;
+  --ink-4: #9498a4;
+  --line: rgba(17, 18, 20, 0.09);
+  --line-strong: rgba(17, 18, 20, 0.22);
+  --chip-bg: #f6f7f8;
+  --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 顶部克制导航栏 */
+.doc-head {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px clamp(20px, 4vw, 40px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.doc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.doc-orb {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex: none;
+  background: conic-gradient(from 0deg, #8b5cff, #4f8bff, #2fc6ff, #7be3c4, #ffb36b, #ff6fa8, #8b5cff);
+  -webkit-mask: radial-gradient(closest-side, transparent 62%, #000 66%, #000 98%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 62%, #000 66%, #000 98%, transparent 100%);
+}
+
+.doc-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.doc-nav a {
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.18s, border-color 0.18s;
+}
+
+.doc-nav a:hover {
+  color: var(--ink);
+}
+
+.doc-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+/* 主体排布 */
+.doc-main {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(44px, 7vh, 76px) clamp(20px, 4vw, 40px) 72px;
+  flex: 1;
+}
+
+.doc-kicker {
+  display: inline-block;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 16px;
+}
+
+.doc-main h1 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.doc-lead {
+  margin-top: 18px;
+  max-width: 40em;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.doc-meta {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 12.5px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 瑞士网格双栏正文（取自 landing-sea/b.html 的 .facts 质感） */
+.doc-list {
+  margin-top: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-row {
+  display: grid;
+  grid-template-columns: 14em 1fr;
+  gap: 16px 36px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.doc-row dt {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.doc-row dt small {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 11px/1.2 var(--mono);
+  color: var(--ink-4);
+  letter-spacing: 0.04em;
+}
+
+.doc-row dd {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.doc-row dd p + p {
+  margin-top: 12px;
+}
+
+.doc-row dd strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.doc-row dd a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.18s;
+}
+
+.doc-row dd a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.doc-row dd code {
+  font: 12.5px/1.4 var(--mono);
+  color: var(--ink-2);
+  background: var(--chip-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.doc-bullets {
+  margin-top: 10px;
+  padding-left: 18px;
+}
+
+.doc-bullets li + li {
+  margin-top: 6px;
+}
+
+/* 开源应用 ID 紧凑矩阵 */
+.doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.doc-chip {
+  font: 12px/1.4 var(--mono);
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--chip-bg);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+/* 醒目但克制的预览版提示块 */
+.doc-callout {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-left: 2px solid var(--ink);
+  background: var(--chip-bg);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+/* 底部极简页脚 */
+.doc-foot {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 4vw, 40px) 38px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  font-size: 12.5px;
+  color: var(--ink-4);
+}
+
+.doc-foot a:hover {
+  color: var(--ink);
+}
+
+.doc-foot .doc-copy {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .doc-head {
+    flex-wrap: wrap;
+  }
+  .doc-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 22px 0;
+  }
+  .doc-foot .doc-copy {
+    margin-left: 0;
+    width: 100%;
+  }
+}

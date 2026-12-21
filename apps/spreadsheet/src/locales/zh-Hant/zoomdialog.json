@@ -1,0 +1,8 @@
+{
+  "custom": "自定義：",
+  "fitSelection": "恰好容納選定區域",
+  "invalid": "請輸入 10% 到 400% 之間的整數百分比。",
+  "magnification": "縮放比例",
+  "percentage": "縮放百分比",
+  "title": "縮放"
+}

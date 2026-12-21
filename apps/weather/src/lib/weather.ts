@@ -53,10 +53,16 @@ export const FORECAST_URL = (lat: number, lon: number): string =>
   `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day` +
   `&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
 
-export const GEO_URL = (q: string): string =>
-  `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=en&format=json`;
+export const GEO_URL = (q: string, lang: string): string =>
+  `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${lang.split('-')[0]}&format=json`;
 
 export const DEFAULT_CITY: Candidate = { name: 'New York', lat: 40.7128, lon: -74.006 };
+
+// Only the built-in city and missing-name label are UI strings.
+export function isPlaceName(city: Candidate): boolean {
+  return city.name !== 'Unknown Location' &&
+    !(city.name === DEFAULT_CITY.name && city.lat === DEFAULT_CITY.lat && city.lon === DEFAULT_CITY.lon);
+}
 
 const round = (n: number | undefined): number => Math.round(typeof n === 'number' && Number.isFinite(n) ? n : 0);
 
@@ -77,16 +83,15 @@ export function weekday(date: string, idx: number): string {
   return names[new Date(t).getDay()] ?? '';
 }
 
-export function dayMonth(date: string): string {
+export function dayMonth(date: string, format: Intl.DateTimeFormat): string {
   const t = Date.parse(date + 'T00:00:00');
   if (Number.isNaN(t)) return '';
-  const d = new Date(t);
-  return `${d.getMonth() + 1}/${d.getDate()}`;
+  return format.format(t);
 }
 
 export function parseForecast(body: string): Forecast {
   const data = JSON.parse(body) as ForecastResponse;
-  if (data?.error) throw new Error(data?.reason || 'The weather service returned an error');
+  if (data?.error) throw new Error('The weather service returned an error');
   const c = data?.current;
   if (!c || typeof c.temperature_2m !== 'number') throw new Error('No current weather data received');
   const now: Now = {

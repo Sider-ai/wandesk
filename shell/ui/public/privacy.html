@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy · Wandesk</title>
+  <meta name="description" content="How the Wandesk cloud desktop and AI Assistant handle account information and files, what they use for AI processing, and how to exercise your data rights." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/legal.css" />
+</head>
+<body>
+  <header class="doc-head">
+    <a class="doc-brand" href="/"><span class="doc-orb" aria-hidden="true"></span>Wandesk</a>
+    <nav class="doc-nav" aria-label="Legal navigation">
+      <a href="/privacy.html" aria-current="page">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/open-source.html">Open Source</a>
+    </nav>
+  </header>
+
+  <main class="doc-main">
+    <h1>Privacy Policy</h1>
+    <p class="doc-lead">
+      We collect only the information needed to operate the cloud desktop, personal cloud storage, and AI Assistant. You own your files. We do not sell your personal data or use the contents of your documents to serve ads.
+    </p>
+    <div class="doc-meta">
+      <span>Effective and last updated December 10, 2026</span>
+      <span>Applies to wandesk.ai · apps.wandesk.ai</span>
+    </div>
+
+    <dl class="doc-list">
+      <div class="doc-row">
+        <dt><small>01</small>Account and Sign-In Information</dt>
+        <dd>
+          <p>When you sign in with Google, we request only your Google account ID, email address, display name, and profile picture URL. We use this information to create and identify your Wandesk account.</p>
+          <p>We do not request access to your Gmail messages, Google Drive files, contacts, calendar, or other private data held by third parties.</p>
+        </dd>
+      </div>
+
+      <div class="doc-row">
+        <dt><small>02</small>Cloud Files and App Data</dt>
+        <dd>
+          <p>We store the files you upload, create, or edit in your desktop in an isolated <strong>Cloudflare R2</strong> storage space. These files include documents, spreadsheets, presentations, images, design project files, and personal mini-apps. We store file indexes, undo history, app key-value data, desktop layout, and credit transactions in <strong>Cloudflare D1</strong>. We keep each account’s data separate.</p>
+          <p>You can download an archive of all your cloud files and personal data at any time from Settings → Export personal data.</p>
+        </dd>
+      </div>
+
+      <div class="doc-row">
+        <dt><small>03</small>AI Assistant and Data Processing</dt>
+        <dd>
+          <p>We retain conversation content, tool calls, task status, and service usage to support multiple conversations, run actions across app windows, show records in Activity Manager, and calculate credit usage. We manage the associated session state in <strong>Cloudflare Durable Objects</strong>.</p>
+          <p>When you start an AI conversation, run an AI task in an app, or request an image or icon, we send text or image processing providers only the prompts, context, and portions of files you explicitly reference that are needed to fulfill the request. These providers process the data under their applicable data processing agreements.</p>
+        </dd>
+      </div>
+
+      <div class="doc-row">
+        <dt><small>04</small>Payments and Billing</dt>
+        <dd>
+          <p><strong>Stripe</strong> processes credit purchases. We do not collect or store your card number, CVV, or complete payment credentials. We record only the order number, purchase amount, credit adjustment, and payment status confirmed by Stripe for reconciliation and customer support.</p>
+        </dd>
+      </div>
+
+      <div class="doc-row">
+        <dt><small>05</small>Cookies, Local Storage, and Logs</dt>
+        <dd>
+          <p>We use essential session cookies with <code>HttpOnly</code> and <code>SameSite</code> attributes to keep you signed in. We use browser local storage for preferences such as language, light or dark theme, and wallpaper. We do not set cross-site advertising cookies.</p>
+          <p>Our edge infrastructure may briefly log request IP addresses, paths, timestamps, and operational errors solely to prevent abuse, audit security, and troubleshoot problems.</p>
+        </dd>
+      </div>
+
+      <div class="doc-row">
+        <dt><small>06</small>App Isolation and Data Retention</dt>
+        <dd>
+          <p>Hosted apps run on a separate domain (<code>apps.wandesk.ai</code>) with no access to the main site’s sign-in credentials. Through the controlled <code>window.wandesk</code> interface, apps can access only files you authorize and data in their own namespaces. Avoid putting highly sensitive credentials unrelated to your task in conversations or unencrypted files.</p>
+          <p>We retain your data for as long as you have an account. To access or correct your data, or to permanently close your account and delete its data, email <a href="mailto:care@wandesk.ai">care@wandesk.ai</a>. We will process your request promptly after verifying your identity.</p>
+        </dd>
+      </div>
+    </dl>
+  </main>
+
+  <footer class="doc-foot">
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/open-source.html">Open Source Notices</a>
+    <a href="mailto:care@wandesk.ai">care@wandesk.ai</a>
+    <span class="doc-copy">© 2026 Wandesk</span>
+  </footer>
+</body>
+</html>

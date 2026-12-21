@@ -1,0 +1,6 @@
+{
+  "daysAgo": "{count, plural, other {# 天前}}",
+  "hoursAgo": "{count, plural, other {# 小時前}}",
+  "justNow": "剛剛",
+  "minutesAgo": "{count} 分鐘前"
+}

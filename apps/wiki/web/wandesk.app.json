@@ -1,0 +1,33 @@
+{
+  "id": "wiki",
+  "database": true,
+  "iconUrl": "/icons/wiki.webp",
+  "name": {
+    "zh": "知识库",
+    "en": "Wiki",
+    "de": "Wiki",
+    "es": "Wiki",
+    "fr": "Wiki",
+    "ja": "Wiki",
+    "ko": "위키",
+    "pt": "Wiki",
+    "ru": "Вики",
+    "zh-TW": "Wiki"
+  },
+  "sub": {
+    "zh": "团队文档与知识库",
+    "en": "Team docs & knowledge base",
+    "de": "Teamdokumente und Wissensdatenbank",
+    "es": "Documentación de equipo y base de conocimientos",
+    "fr": "Documentation d’équipe et base de connaissances",
+    "ja": "チームのドキュメントとナレッジベース",
+    "ko": "팀 문서 및 지식 베이스",
+    "pt": "Documentação de equipa e base de conhecimento",
+    "ru": "Командная документация и база знаний",
+    "zh-TW": "團隊文件與知識庫"
+  },
+  "category": "office",
+  "extensions": [],
+  "source": "puter",
+  "license": "MIT"
+}

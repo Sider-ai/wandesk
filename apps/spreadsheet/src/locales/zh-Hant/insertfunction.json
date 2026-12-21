@@ -1,0 +1,20 @@
+{
+  "all": "全部",
+  "argumentRequired": "必須填寫 {name}",
+  "argumentsTitle": "函式引數",
+  "calculatedWhenEntered": "（輸入後計算）",
+  "categoryField": "或選擇類別：",
+  "categoryLabel": "或選擇類別",
+  "formulaResult": "計算結果 = {result}",
+  "go": "轉到",
+  "invalid": "無效",
+  "mostRecentlyUsed": "最近使用的函式",
+  "noDescription": "此函式沒有說明。",
+  "noMatches": "沒有匹配的函式。換個說法或選擇其他類別試試。",
+  "searchField": "搜尋函式：",
+  "searchLabel": "搜尋函式",
+  "searchPlaceholder": "輸入一條簡短說明來描述你想做什麼",
+  "selectField": "選擇函式：",
+  "selectLabel": "選擇函式",
+  "title": "插入函式"
+}

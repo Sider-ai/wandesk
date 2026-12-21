@@ -1,0 +1,8 @@
+<!doctype html><style>body{background:#eee;font:16px system-ui}canvas{display:block;background:white;margin-top:10px;width:100%;touch-action:none}button{padding:6px 12px}</style>
+<input type=color id=ink><input type=range id=size min=1 max=50 value=6><button onclick="ctx.clearRect(0,0,c.width,c.height)">Clear</button><button onclick="c.toBlob(blob=>wandesk.ui.showSaveFilePicker(blob,'Drawing.png'))">Save PNG</button><canvas width=1400 height=900 id=c></canvas>
+<script>
+const ctx=c.getContext('2d');ctx.lineCap='round'
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);ctx.strokeStyle=ink.value;ctx.lineWidth=size.value;ctx.beginPath();ctx.moveTo(e.offsetX*c.width/c.clientWidth,e.offsetY*c.height/c.clientHeight)}
+c.onpointermove=e=>{if(!e.buttons)return;ctx.lineTo(e.offsetX*c.width/c.clientWidth,e.offsetY*c.height/c.clientHeight);ctx.stroke()}
+wandesk.ui.onLaunchedWithItems(async([f])=>ctx.drawImage(await createImageBitmap(await wandesk.fs.read(f.path)),0,0))
+</script>

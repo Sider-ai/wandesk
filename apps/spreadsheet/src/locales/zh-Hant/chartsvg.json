@@ -1,0 +1,17 @@
+{
+  "andMore": "…以及其他 {count} 項",
+  "bubbleTip": "{point}，大小 {size}",
+  "bubbleTipBlank": "{point}，大小為空",
+  "chartLabel": "{type, select, column {柱形圖} bar {條形圖} line {折線圖} area {面積圖} pie {餅圖} donut {圓環圖} scatter {散點圖} combo {組合圖} histogram {直方圖} waterfall {瀑布圖} radar {雷達圖} bubble {氣泡圖} treemap {樹狀圖} sunburst {旭日圖} boxWhisker {箱形圖} funnel {漏斗圖} stock {股價圖} surface {曲面圖} other {圖表}}",
+  "dataTable": "圖表資料",
+  "histogramCount": "計數",
+  "noNonzero": "沒有可繪製成圖表的非零數字",
+  "noNumbers": "沒有可繪製成圖表的數字",
+  "other": "其他",
+  "otherSlices": "其他（{count} 個扇區）",
+  "otherSlicesValue": "其他（{count} 個扇區）：{value}",
+  "radarChart": "雷達圖",
+  "waterfallDecrease": "減少",
+  "waterfallIncrease": "增加",
+  "waterfallTotal": "彙總"
+}

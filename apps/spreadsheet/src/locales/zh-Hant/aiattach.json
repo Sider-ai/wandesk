@@ -1,0 +1,10 @@
+{
+  "empty": "{name} 是空檔案。",
+  "tooLarge": "{name} 的大小為 {size}；{kind, select, pdf {助手可接受的 PDF 檔案} image {助手可接受的圖片} other {助手可接受的 {kind} 檔案}}最大為 {max}。",
+  "tooMany": "一條訊息最多可附帶 {max} 個檔案。",
+  "tooManyPages": "這些 PDF 合計約 {pages} 頁；助手每條訊息最多讀取 {max} 頁。請將其中一些放到下一條訊息中傳送。",
+  "tooMuch": "這些檔案合計 {size}；助手每條訊息最多接受 {max}。請將其中一些放到下一條訊息中傳送。",
+  "unreadable": "助手無法讀取 {name}。請附加圖片、PDF 或文字檔案（如 CSV）。",
+  "unreadableThis": "助手無法讀取此檔案。請附加圖片、PDF 或文字檔案（如 CSV）。",
+  "useImport": "要匯入 {name}，請使用“檔案 › 匯入”。助手可讀取圖片、PDF 和文字檔案。"
+}

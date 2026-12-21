@@ -1,0 +1,8 @@
+{
+  "choosePivot": "選擇資料透視表 {name} 中要用交叉分析篩選器篩選的欄位。",
+  "chooseTable": "選擇表格 {name} 中要用交叉分析篩選器篩選的欄位。",
+  "couldNotInsert": "無法插入交叉分析篩選器。",
+  "fields": "欄位",
+  "inserted": "{count, plural, other {已插入 {count} 個交叉分析篩選器。單擊專案即可篩選；按住 {key} 單擊可選擇多項}}",
+  "title": "插入交叉分析篩選器"
+}

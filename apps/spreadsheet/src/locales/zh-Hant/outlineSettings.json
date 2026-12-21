@@ -1,0 +1,12 @@
+{
+  "applyStyles": "應用樣式",
+  "autoStyles": "自動設定樣式",
+  "autoStylesHint": "建立分級顯示時將彙總行和彙總列設為加粗。",
+  "below": "明細資料的下方",
+  "belowHint": "彙總行位於其彙總的行之後；關閉時位於其前面。",
+  "create": "建立",
+  "direction": "方向",
+  "right": "明細資料的右側",
+  "rightHint": "彙總列位於其彙總的列之後；關閉時位於其前面。",
+  "title": "設定"
+}

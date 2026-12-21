@@ -1,0 +1,15 @@
+{
+  "automatic": "自動",
+  "chartType": "型別",
+  "create": "建立",
+  "dataColumn": "資料列",
+  "dataRange": "資料範圍",
+  "dataRow": "資料行",
+  "locationRange": "位置範圍",
+  "note": "為每個資料行或資料列選擇一個目標儲存格。儲存格中的值保持不變。可在“格式”→“迷你圖設定”中更改顏色和座標軸。",
+  "perRowOrColumn": "每個迷你圖對應",
+  "title": "建立迷你圖",
+  "typeColumn": "柱形",
+  "typeLine": "折線",
+  "typeWinLoss": "盈虧"
+}

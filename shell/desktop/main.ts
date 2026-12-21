@@ -6,7 +6,6 @@ import { app, BrowserWindow, ipcMain, shell } from "electron";
 import path from "path";
 import { fileURLToPath } from "url";
 import { startKernel, stopKernel } from "./boot.js";
-import { attachWeb, call, create, destroy, place } from "./web.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Compiled output lives at dist/shell/desktop/ —— three levels up is the app root (Resources/app once packaged)
@@ -16,15 +15,19 @@ let win: BrowserWindow | null = null;
 
 const createWindow = async () => {
   win = new BrowserWindow({
-    width: 1280, height: 840, minWidth: 900, minHeight: 600,
+    width: 1280,
+    height: 840,
+    minWidth: 900,
+    minHeight: 600,
     title: "Wandesk",
     // Use the system's default title bar: the traffic-light buttons and window title are both drawn by macOS
     backgroundColor: "#f6f6f7",
-    webPreferences: { contextIsolation: true, nodeIntegration: false, preload: path.join(__dirname, "preload.cjs") },
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      preload: path.join(__dirname, "preload.cjs"),
+    },
   });
-
-  // The browser surface: apps ask for a real Chromium page through window.wandesk.web
-  attachWeb(win, (event) => { if (win && !win.isDestroyed()) win.webContents.send("web.event", event); });
 
   // A target=_blank inside an app is handed off to the system browser instead of opening a new window in the shell
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -34,21 +37,35 @@ const createWindow = async () => {
 
   try {
     const origin = await startKernel(HOME);
+    win.webContents.on("will-navigate", (e) => e.preventDefault());
+    win.webContents.on("zoom-changed", (e) => e.preventDefault());
     await win.loadURL(origin);
   } catch (e: any) {
-    await win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(
-      `<body style="font:14px -apple-system;padding:40px;color:#444">Kernel failed to start: ${e?.message || e}</body>`,
-    )}`);
+    await win.loadURL(
+      `data:text/html;charset=utf-8,${encodeURIComponent(
+        `<body style="font:14px -apple-system;padding:40px;color:#444">Kernel failed to start: ${e?.message || e}</body>`,
+      )}`,
+    );
   }
-  win.on("closed", () => { win = null; });
+  win.on("closed", () => {
+    win = null;
+  });
 };
 
-ipcMain.handle("web.create", (_e, url: string) => create(String(url || "about:blank")));
-ipcMain.handle("web.destroy", (_e, id: number) => { destroy(Number(id)); return true; });
-ipcMain.handle("web.call", (_e, id: number, method: string, args: unknown[]) => call(Number(id), String(method), (args || []) as any[]));
-ipcMain.on("web.place", (_e, id: number, rect) => place(Number(id), rect));
-
 app.whenReady().then(createWindow);
-app.on("window-all-closed", () => { stopKernel(); if (process.platform !== "darwin") app.quit(); });
-app.on("activate", () => { if (!BrowserWindow.getAllWindows().length) void createWindow(); });
+app.on("window-all-closed", () => {
+  stopKernel();
+  if (process.platform !== "darwin") app.quit();
+});
+app.on("activate", () => {
+  if (!BrowserWindow.getAllWindows().length) void createWindow();
+});
 app.on("before-quit", stopKernel);
+
+import { capture, act } from "./vision.js";
+for (const method of ["capture", "act"])
+  ipcMain.handle("vision." + method, (event, args) => {
+    if (!win || event.senderFrame !== win.webContents.mainFrame)
+      throw Error("Invalid sender");
+    return method === "capture" ? capture(win) : act(win, args);
+  });

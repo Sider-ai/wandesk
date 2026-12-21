@@ -1,0 +1,20 @@
+{
+  "aria": "錯誤：{title}",
+  "convertTo19": "將 XX 轉換為 19XX",
+  "convertTo20": "將 XX 轉換為 20XX",
+  "convertToNumber": "轉換為數字",
+  "copyFromAbove": "從上部複製公式",
+  "copyFromLeft": "從左側複製公式",
+  "editInFormulaBar": "在資料編輯列中編輯",
+  "enable": "允許後臺錯誤檢查",
+  "ignore": "忽略錯誤",
+  "lockCell": "鎖定儲存格",
+  "options": "錯誤檢查選項…",
+  "rules": "錯誤檢查規則",
+  "showSteps": "顯示計算步驟…",
+  "title": "錯誤檢查",
+  "undo.convertToNumber": "轉換為數字",
+  "undo.convertYear": "轉換年份",
+  "undo.copyFromAbove": "從上部複製公式",
+  "undo.copyFromLeft": "從左側複製公式"
+}

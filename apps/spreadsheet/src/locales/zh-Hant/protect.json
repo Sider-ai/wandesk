@@ -1,0 +1,18 @@
+{
+  "alreadyProtected": "{range} 已受保護",
+  "cancelEdit": "取消編輯",
+  "description": "說明",
+  "descriptionPlaceholder": "鎖定這些儲存格的原因（可選）",
+  "empty": "此工作表上還沒有受保護的內容。",
+  "intro": "在此處撤消保護之前，受保護區域內的編輯會被拒絕。若要鎖定整個工作表，請使用其工作表標籤選單。",
+  "protect": "保護",
+  "protected": "受保護",
+  "protectedToast": "已保護 {range}",
+  "range": "區域",
+  "rangeLike": "請輸入區域，例如 B2:D9",
+  "rangeOnSheet": "請輸入此工作表上的區域",
+  "title": "受保護的區域",
+  "unprotect": "撤消保護",
+  "unprotectRange": "撤消保護 {range}",
+  "unprotected": "已撤消保護 {range}"
+}

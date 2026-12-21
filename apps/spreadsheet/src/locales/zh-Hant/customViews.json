@@ -1,0 +1,5 @@
+{
+  "nameMissing": "鍵入檢視的名稱。",
+  "nameTaken": "已存在同名檢視。",
+  "nameTooLong": "檢視名稱最多 {max} 個字元。"
+}

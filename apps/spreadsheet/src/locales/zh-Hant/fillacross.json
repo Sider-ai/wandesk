@@ -1,0 +1,14 @@
+{
+  "all": "全部",
+  "allHint": "內容和格式",
+  "alreadyMatch": "這些儲存格在每個成組工作表上都已一致",
+  "contents": "內容",
+  "contentsHint": "值和公式；各工作表保留自己的格式",
+  "fill": "填充",
+  "filled": "{count, plural, other {已將 {ranges} 填充到 {count} 個工作表}}",
+  "formats": "格式",
+  "formatsHint": "僅格式；各工作表保留自己的值",
+  "intro": "將 {sheet} 中的 {ranges} 複製到 {sheets} 的相同儲存格。",
+  "listJoin": "{a}、{b}",
+  "title": "填充成組工作表"
+}

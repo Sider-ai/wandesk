@@ -1,0 +1,18 @@
+{
+  "nameProblem.badCharacters": "指令碼名稱不能包含 \\ / : * ? \" < > |",
+  "nameProblem.blank": "請輸入指令碼名稱",
+  "nameProblem.taken": "已存在名為“{name}”的指令碼",
+  "nameProblem.tooLong": "指令碼名稱最多包含 {max} 個字元",
+  "sample.headerRow.description": "將資料的第一行設為加粗，新增填充和下邊框，並將其凍結。",
+  "sample.headerRow.name": "設定標題行格式並凍結",
+  "sample.highlightDuplicates.description": "為所選內容中出現多次的每個值新增底紋（只選取一個儲存格時作用於整個工作表）。",
+  "sample.highlightDuplicates.name": "突出顯示重複值",
+  "sample.removeBlankRows.description": "刪除活動工作表資料中每個完全空白的行。",
+  "sample.removeBlankRows.name": "刪除空白行",
+  "sample.sumEachColumn.description": "在資料下方新增加粗的 Total 行，併為每個包含數字的列新增 SUM 公式。",
+  "sample.sumEachColumn.name": "對每列求和",
+  "sample.tableOfContents.description": "在最前面新增 Contents 工作表，列出每個工作表，每個名稱都連結到對應的工作表。",
+  "sample.tableOfContents.name": "建立目錄",
+  "sample.unhideEverything.description": "顯示活頁簿中所有隱藏的工作表、行和列。",
+  "sample.unhideEverything.name": "取消隱藏全部內容"
+}

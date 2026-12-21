@@ -1,0 +1,19 @@
+{
+  "recent": "近期使用過的符號",
+  "searchLabel": "搜尋符號",
+  "searchPlaceholder": "按名稱或程式碼搜尋",
+  "subset": "子集",
+  "subset.arrows": "箭頭",
+  "subset.currency": "貨幣符號",
+  "subset.dingbats": "裝飾符號",
+  "subset.greek": "希臘語",
+  "subset.latin1": "拉丁語-1 增補",
+  "subset.letterlike": "類似字母的符號",
+  "subset.math": "數學運算子",
+  "subset.misc": "其他符號",
+  "subset.numberForms": "數字形式",
+  "subset.punctuation": "廣義標點",
+  "subset.shapes": "幾何圖形",
+  "symbols": "符號",
+  "title": "符號"
+}

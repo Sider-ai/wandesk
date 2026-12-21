@@ -1,4 +1,5 @@
 // My cities: city chips (switch / set default / remove) + add.
+import { isPlaceName } from '../lib/weather';
 import type { WeatherState } from '../lib/useWeather';
 
 export function CityBar({ wx }: { wx: WeatherState }) {
@@ -10,7 +11,7 @@ export function CityBar({ wx }: { wx: WeatherState }) {
       <div className="wx-chips">
         {cities.map((c) => (
           <div key={c.id} className={`wx-chip ${c.id === activeId ? 'on' : ''}`} onClick={() => wx.switchCity(c.id)}>
-            <span className="wx-chip-name">{c.name}</span>
+            <span className="wx-chip-name" data-no-i18n={isPlaceName(c) || undefined}>{c.name}</span>
             {c.is_default !== 1 && (
               <button className="wx-chip-star" title="Set as default" onClick={(e) => { e.stopPropagation(); wx.makeDefault(c.id); }}>☆</button>
             )}

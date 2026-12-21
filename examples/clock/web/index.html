@@ -1,0 +1,7 @@
+<!doctype html><style>body{text-align:center;padding:8%;font:22px system-ui;font-variant-numeric:tabular-nums;color:white;background:#132032}h1{font-size:10vw}button{font:inherit;padding:8px 18px;border-radius:12px}</style><h1></h1><p></p><hr><h2></h2><button id="toggle">Start</button> <button id="reset">Reset</button>
+<script>
+let start=0,ms=0
+toggle.onclick=()=>{if(start){ms+=performance.now()-start;start=0}else start=performance.now();toggle.textContent=start?'Pause':'Start'}
+reset.onclick=()=>{ms=start=0;toggle.textContent='Start'}
+setInterval(()=>{const now=new Date;document.querySelector('h1').textContent=now.toLocaleTimeString();document.querySelector('p').textContent=now.toLocaleDateString(undefined,{dateStyle:'full'});document.querySelector('h2').textContent=((ms+(start?performance.now()-start:0))/1000).toFixed(2)+' s'},50)
+</script>

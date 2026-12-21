@@ -1,0 +1,18 @@
+{
+  "keptBy.browserCloseTab": "該組合鍵由瀏覽器保留（關閉標籤頁）",
+  "keptBy.browserCloseWindow": "該組合鍵由瀏覽器保留（關閉視窗）",
+  "keptBy.browserNewTab": "該組合鍵由瀏覽器保留（新建標籤頁）",
+  "keptBy.browserNewWindow": "該組合鍵由瀏覽器保留（新建視窗）",
+  "keptBy.browserPrivateWindow": "該組合鍵由瀏覽器保留（無痕視窗）",
+  "keptBy.browserQuit": "該組合鍵由瀏覽器保留（退出）",
+  "keptBy.browserReload": "該組合鍵由瀏覽器保留（重新載入）",
+  "keptBy.browserReopenTab": "該組合鍵由瀏覽器保留（重新開啟標籤頁）",
+  "keptBy.copy": "該組合鍵保留給“複製”",
+  "keptBy.cut": "該組合鍵保留給“剪下”",
+  "keptBy.paste": "該組合鍵保留給“貼上”",
+  "keptBy.systemCloseWindow": "該組合鍵由系統保留（關閉視窗）",
+  "keptBy.systemSwitchApps": "該組合鍵由系統保留（切換應用）",
+  "movesFocus": "{key} 用於移動焦點和關閉對話方塊，因此不能用作快捷方式",
+  "needsModifier": "將 Ctrl、⌘、Alt 或 Option 與該鍵一起使用，或使用功能鍵（F1 到 F12），以便仍能在儲存格中正常鍵入",
+  "pressCombination": "按下組合鍵"
+}

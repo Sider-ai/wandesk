@@ -1,0 +1,12 @@
+{
+  "arrowIncrement": "步長",
+  "horizontal": "水平",
+  "linkedCell": "儲存格連結",
+  "maxBelowMin": "最大值不能小於最小值。",
+  "maximum": "最大值",
+  "minimum": "最小值",
+  "pageIncrement": "頁步長",
+  "printControl": "列印物件",
+  "singleCell": "請選擇單個連結儲存格，或將連結留空。",
+  "title": "編輯捲軸"
+}

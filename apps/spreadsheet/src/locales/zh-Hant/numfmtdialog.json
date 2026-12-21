@@ -1,0 +1,9 @@
+{
+  "exampleFormats": "格式示例",
+  "examples": "示例",
+  "formatCode": "格式程式碼",
+  "hint": "各節依次為正數、負數、零和文字，以分號分隔；數字佔位符為 0、#、?，千位用逗號，另有 %、E+00；日期如 d mmm yyyy，時間如 h:mm AM/PM；文字加引號。",
+  "preview": "{value} → {text}",
+  "title": "自定義數字格式",
+  "typeToPreview": "輸入程式碼即可預覽"
+}

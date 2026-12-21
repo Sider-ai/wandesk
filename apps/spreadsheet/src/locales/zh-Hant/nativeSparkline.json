@@ -1,0 +1,5 @@
+{
+  "label": "{kind, select, winLoss {盈虧迷你圖，{count} 個值，最小值 {min}，最大值 {max}} column {柱形迷你圖，{count} 個值，最小值 {min}，最大值 {max}} other {折線迷你圖，{count} 個值，最小值 {min}，最大值 {max}}}",
+  "labelEmpty": "{kind, select, winLoss {盈虧迷你圖，沒有數值} column {柱形迷你圖，沒有數值} other {折線迷你圖，沒有數值}}",
+  "labelUnavailable": "{kind, select, winLoss {盈虧迷你圖，源資料不可用} column {柱形迷你圖，源資料不可用} other {折線迷你圖，源資料不可用}}"
+}

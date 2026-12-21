@@ -1,15 +1,21 @@
 {
-  "name": "wandesk-app-tasks",
-  "private": true,
+  "name": "tasks",
+  "version": "1.0.0",
+  "description": "Tasks — personal and shared to-do lists on WanDesk",
   "type": "module",
+  "private": true,
   "scripts": {
-    "build": "node build.mjs"
-  },
-  "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "vite": "^8.2.0",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "lucide": "^1.28.0"
   }
 }

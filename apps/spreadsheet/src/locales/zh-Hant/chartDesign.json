@@ -1,0 +1,16 @@
+{
+  "colorfulPalette": "彩色調色盤 {n}",
+  "layout": "佈局 {n}",
+  "monochromaticPalette": "單色調色盤 {n}",
+  "positionAbove": "靠上",
+  "positionBelow": "靠下",
+  "positionBestFit": "最佳匹配",
+  "positionCenter": "居中",
+  "positionInsideBase": "軸內側",
+  "positionInsideEnd": "資料標籤內",
+  "positionLeft": "靠左",
+  "positionOutsideEnd": "資料標籤外",
+  "positionRight": "靠右",
+  "positionShow": "顯示",
+  "style": "樣式 {n}"
+}

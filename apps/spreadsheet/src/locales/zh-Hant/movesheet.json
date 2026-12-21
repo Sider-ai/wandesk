@@ -1,0 +1,17 @@
+{
+  "beforeSheet": "下列選定工作表之前",
+  "changed": "工作表或目標位置已更改。請檢查所選內容，然後重試。",
+  "chooseDestination": "請選擇目標位置",
+  "copyToAnother": "複製到其他試算表…",
+  "createCopy": "建立副本",
+  "destinationGone": "請選擇其他目標位置；所選工作表已不可用。",
+  "end": "移至最後",
+  "failed": "無法移動或複製此工作表。請檢查所選內容，然後重試。",
+  "move": "移動",
+  "protected": "活頁簿結構受保護。請在“審閱 ▸ 保護活頁簿”中取消保護，然後再移動或複製工作表。",
+  "sheet": "工作表：{name}",
+  "thisSpreadsheet": "此試算表",
+  "title": "移動或複製工作表",
+  "toWorkbook": "將選定工作表移至活頁簿",
+  "unavailable": "此工作表已不可用。請關閉對話方塊並選擇一個工作表。"
+}

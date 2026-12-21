@@ -1,0 +1,8 @@
+{
+  "checkTitle": "檢查此值",
+  "defaultMessage": "此值與此儲存格定義的資料驗證限制不匹配。",
+  "editValue": "編輯值",
+  "invalidTitle": "無效值",
+  "retry": "重試",
+  "useValue": "使用此值"
+}

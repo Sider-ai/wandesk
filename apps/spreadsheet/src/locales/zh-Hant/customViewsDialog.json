@@ -1,0 +1,14 @@
+{
+  "add": "新增…",
+  "addTitle": "新增檢視",
+  "detail": "{keeps, select, both {包括列印設定以及隱藏的行、列和篩選。} print {包括列印設定。} hidden {包括隱藏的行、列和篩選。} other {僅包括各工作表的檢視。}}",
+  "detailOnSheet": "開啟時顯示 {sheet}。{keeps, select, both {包括列印設定以及隱藏的行、列和篩選。} print {包括列印設定。} hidden {包括隱藏的行、列和篩選。} other {僅包括各工作表的檢視。}}",
+  "empty": "還沒有檢視。選擇“新增”可將活頁簿的當前檢視以一個名稱儲存。",
+  "include": "檢視中包括",
+  "includeHidden": "隱藏的行和列以及篩選",
+  "includePrint": "頁面設定和列印設定",
+  "keeps": "每個檢視都會保留各工作表的縮放、所選內容、滾動位置、凍結窗格和檢視。",
+  "replaceExisting": "“{name}”已存在。再次選擇“確定”可將其取代為活頁簿的當前狀態。",
+  "title": "檢視管理器",
+  "views": "檢視"
+}

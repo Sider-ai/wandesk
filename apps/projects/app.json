@@ -1,0 +1,33 @@
+{
+  "id": "projects",
+  "database": true,
+  "iconUrl": "/icons/projects.webp",
+  "name": {
+    "zh": "项目",
+    "en": "Projects",
+    "de": "Projekte",
+    "es": "Proyectos",
+    "fr": "Projets",
+    "ja": "プロジェクト",
+    "ko": "프로젝트",
+    "pt": "Projetos",
+    "ru": "Проекты",
+    "zh-TW": "專案"
+  },
+  "sub": {
+    "zh": "看板与路线图",
+    "en": "Kanban boards & roadmaps",
+    "de": "Kanban-Boards und Roadmaps",
+    "es": "Tableros Kanban y hojas de ruta",
+    "fr": "Tableaux Kanban et feuilles de route",
+    "ja": "カンバンボードとロードマップ",
+    "ko": "칸반 보드 및 로드맵",
+    "pt": "Quadros Kanban e roadmaps",
+    "ru": "Канбан-доски и дорожные карты",
+    "zh-TW": "看板與路線圖"
+  },
+  "category": "productivity",
+  "extensions": [],
+  "source": "puter",
+  "license": "MIT"
+}

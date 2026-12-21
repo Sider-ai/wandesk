@@ -1,0 +1,14 @@
+{
+  "assign": "分配對話",
+  "delete": "刪除批註",
+  "deleteReply": "刪除回覆",
+  "deleteThread": "刪除對話",
+  "edit": "編輯批註",
+  "move": "移動批註",
+  "new": "新建批註",
+  "paste": "貼上",
+  "reopen": "重新開啟對話",
+  "reply": "回覆批註",
+  "resolve": "解決對話",
+  "unassign": "取消分配對話"
+}

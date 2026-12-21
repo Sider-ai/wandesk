@@ -1,0 +1,33 @@
+{
+  "id": "weather",
+  "iconUrl": "/icons/weather.webp",
+  "name": {
+    "zh": "天气",
+    "en": "Weather",
+    "de": "Wetter",
+    "es": "Tiempo",
+    "fr": "Météo",
+    "ja": "天気",
+    "ko": "날씨",
+    "pt": "Tempo",
+    "ru": "Погода",
+    "zh-TW": "天氣"
+  },
+  "sub": {
+    "zh": "实时全球城市预报",
+    "en": "Global live forecast",
+    "de": "Aktuelle Wettervorhersagen für Städte weltweit",
+    "es": "Previsión actualizada para ciudades de todo el mundo",
+    "fr": "Prévisions actualisées pour les villes du monde entier",
+    "ja": "世界各地の最新の天気予報",
+    "ko": "전 세계 도시의 최신 일기 예보",
+    "pt": "Previsão atualizada para cidades do mundo todo",
+    "ru": "Актуальный прогноз погоды для городов мира",
+    "zh-TW": "全球城市即時預報"
+  },
+  "category": "productivity",
+  "extensions": [],
+  "source": "wandesk",
+  "license": "MIT",
+  "database": false
+}

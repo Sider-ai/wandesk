@@ -1,0 +1,39 @@
+{
+  "name": "spreadsheet",
+  "version": "1.0.0",
+  "description": "A fast, private spreadsheet app on WanDesk: formulas, formatting, and .xlsx files in your own cloud",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "icons": "sh dev/generate-icons.sh",
+    "template:thumbnails": "node dev/generate-template-thumbnails.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "i18n:format": "node dev/i18n-format.mjs",
+    "i18n:check": "vitest run tests/i18n-catalogs.test.js tests/i18n-runtime.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sider-ai/wandesk-apps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sider-ai/wandesk-apps/issues"
+  },
+  "homepage": "https://github.com/Sider-ai/wandesk-apps/tree/main/apps/spreadsheet",
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "@xmldom/xmldom": "0.9.12",
+    "intl-messageformat": "^12.1.4",
+    "lucide": "^1.28.0"
+  },
+  "devDependencies": {
+    "@formatjs/icu-messageformat-parser": "^3.5.22",
+    "jsdom": "^27.0.0",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10"
+  }
+}

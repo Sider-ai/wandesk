@@ -1,0 +1,13 @@
+{
+  "cant": "無法刪除 {range} 中的重複值",
+  "column": "{column} 列",
+  "columnHead": "{column} · {head}",
+  "columns": "要比較的列",
+  "intro": "將刪除 {range} 中與前面某行重複的行；每組重複行中的第一行保留。",
+  "noColumns": "至少選擇一個要比較的列",
+  "none": "未找到重複行",
+  "protected": "此工作表受保護。撤消保護後才能刪除重複值",
+  "removed": "已刪除 {count, plural, other {{count} 個重複行}}",
+  "selectAll": "全選",
+  "title": "刪除重複值"
+}
