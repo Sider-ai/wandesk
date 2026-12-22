@@ -2,7 +2,7 @@
 
 # Wandesk 2.0 开源本地版
 
-**开源、本地优先的 AI 个人桌面 OS —— Electron + Node 22 + `node:sqlite`，零登录墙、21 款可改源码应用、原生视觉操控。**
+**开源、本地优先的 AI 个人桌面 OS —— Electron + Node 22 + `node:sqlite`，21 款可改源码应用与原生视觉操控。**
 
 [English](README.md) · [下载 macOS 安装包 (v2.1.0)](https://github.com/Sider-ai/wandesk/releases/tag/v2.1.0) · [云端版本 (wandesk.ai)](https://wandesk.ai) · [应用与接口契约](CONTRACT.md)
 
@@ -20,7 +20,7 @@
 
 ## 核心特性
 
-- **零登录墙、100% 本地优先**：打开即进桌面，无需注册账号；文件、应用数据库（`node:sqlite`）、对话记录与模型配置全部保存在本机 `~/.wandesk/`。
+- **100% 本地优先与数据自主**：所有文件、各应用独立的 `node:sqlite` 数据库、对话记录与模型配置均保存在本机 `~/.wandesk/`，无云端绑定。
 - **纯 Node 22 本地内核（彻底移除 `workerd`）**：单运行时轻量架构，基于 Node 22 原生 `node:sqlite` 与独立应用 Origin（`<app_id>.localhost`）隔离运行。
 - **Electron 原生视觉操控**：内置像素级 `capturePage` 截屏与内核级可信 `sendInputEvent` 键鼠注入，搭配右下角**极光胶囊与事项流**——开箱即用，无需手动开启 macOS 录屏或辅助功能权限。
 - **21 款可改源码内置应用**：随包自带即开即用的 `web/` 产物与完整 `src/` 源码，且不打包臃肿的构建期 `node_modules`（安装包瘦身至 ~311 MB）。

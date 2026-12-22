@@ -2,7 +2,7 @@
 
 # Wandesk 2.0 Local
 
-**Open-source, local-first AI desktop OS — Electron + Node 22 + `node:sqlite`, zero login wall, 21 editable apps, and native visual desktop control.**
+**Open-source, local-first AI desktop OS — Electron + Node 22 + `node:sqlite`, 21 editable apps, and native visual desktop control.**
 
 [简体中文](README.zh-CN.md) · [Download macOS (v2.1.0)](https://github.com/Sider-ai/wandesk/releases/tag/v2.1.0) · [Cloud Version (wandesk.ai)](https://wandesk.ai) · [API & App Contract](CONTRACT.md)
 
@@ -20,7 +20,7 @@
 
 ## Highlights
 
-- **Zero Login, 100% Local-First**: Starts straight into the desktop with no account required. All files, app databases (`node:sqlite`), conversations, and model settings stay on your machine under `~/.wandesk/`.
+- **100% Local-First & Private**: All files, per-app `node:sqlite` databases, conversations, and model settings stay on your machine under `~/.wandesk/`—no cloud dependency or account lock-in.
 - **Pure Node 22 Kernel (No `workerd`)**: Single-runtime local kernel using built-in `node:sqlite`, HTTP + WebSocket APIs, and isolated per-app origins (`<app_id>.localhost`).
 - **Electron Native Vision Operator**: Pixel-accurate `capturePage` + trusted `sendInputEvent` control with the floating **Aurora Capsule** and task timeline—works out of the box with no macOS Screen Recording or Accessibility permissions required.
 - **21 Editable-Source Apps**: Ships ready-to-run prebuilt apps (`web/`) alongside clean editable source code (`src/`), without bloating the installer with heavy build-time `node_modules`.
