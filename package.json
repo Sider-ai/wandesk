@@ -123,6 +123,10 @@
       "dist/**/*",
       "apps/**/*",
       "!apps/**/node_modules/**",
+      "!apps/*/public/**",
+      "!apps/*/docs/**",
+      "!apps/*/tools/**",
+      "!apps/*/package-lock.json",
       "!node_modules/@napi-rs/**",
       "package.json"
     ],

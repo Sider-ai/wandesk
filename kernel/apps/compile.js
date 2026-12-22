@@ -172,6 +172,14 @@ if (simple) {
 }
 for (const name of ["locales", "help", "APP.md", "LICENSE", "wandesk.app.json"])
   if (fs.existsSync(path.join(dir, name))) copy(path.join(dir, name), name);
+// Preserve prebuilt static assets (e.g. fonts/fixtures/icons/ocr) when packaged app omits duplicate public/.
+if (!fs.existsSync(path.join(dir, "public")) && fs.existsSync(path.join(dir, "web"))) {
+  const skip = new Set(["assets", "index.html", "app.js", "app.css", "locales", "help", "APP.md", "LICENSE", "wandesk.app.json"]);
+  for (const name of fs.readdirSync(path.join(dir, "web"))) {
+    if (skip.has(name) || fs.existsSync(path.join(out, name))) continue;
+    copy(path.join(dir, "web", name), name);
+  }
+}
 const guard =
   '<script>document.documentElement.dataset.view="app"</script><style>[data-view="home"] #home,#landing,.landing-page,.homepage-only{display:none!important}</style>';
 if (!simple)
