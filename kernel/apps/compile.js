@@ -2,21 +2,46 @@
 import os from "node:os";
 import fs from "node:fs";
 import path from "node:path";
-import { build, transform } from "esbuild";
+import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+
 const [root, dir, out] = process.argv.slice(2);
 const id = path.basename(dir);
 const src = path.join(dir, "src");
-const modules = path.join(root, "node_modules");
+const appModules = path.join(dir, "node_modules");
+const rootModules = path.join(root, "node_modules");
+const modules = fs.existsSync(appModules) ? appModules : rootModules;
+const nodePaths = [appModules, rootModules].filter((p) => fs.existsSync(p));
+
+async function loadTool(pkgName) {
+  for (const modDir of nodePaths) {
+    const pkgJson = path.join(modDir, pkgName, "package.json");
+    if (!fs.existsSync(pkgJson)) continue;
+    try {
+      const req = createRequire(path.join(modDir, "_resolve.js"));
+      const resolved = req.resolve(pkgName);
+      return await import(pathToFileURL(resolved).href);
+    } catch {
+      // Try next node_modules directory
+    }
+  }
+  return null;
+}
+
 const read = (f) => fs.readFileSync(f, "utf8");
 const copy = (from, to) =>
   fs.cpSync(from, path.join(out, to), { recursive: true, dereference: false });
 const entry = path.join(dir, "index.html");
 const simple = !fs.existsSync(entry);
 let html = read(simple ? path.join(src, "index.html") : entry);
+
 if (simple) {
   copy(src, ".");
-  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/gi))
-    await transform(js, { target: "es2022" });
+  const esbuild = await loadTool("esbuild");
+  if (esbuild) {
+    for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/gi))
+      await esbuild.transform(js, { target: "es2022" });
+  }
 } else if (
   [
     "documents",
@@ -31,7 +56,13 @@ if (simple) {
   ].includes(id)
 ) {
   // Preserve Vite's module workers, glob imports and asset URLs for these editors.
-  const { build: bundle } = await import("vite");
+  const viteMod = await loadTool("vite");
+  if (!viteMod) {
+    throw new Error(
+      `Dependencies for "${id}" are not installed. Run "npm install" inside "${dir}" and try again.`,
+    );
+  }
+  const bundle = viteMod.build;
   const project = fs.realpathSync(
     fs.mkdtempSync(path.join(os.tmpdir(), "wandesk-build-")),
   );
@@ -88,20 +119,29 @@ if (simple) {
   if (id === "pdf")
     for (const name of ["ocr", "pdfjs"])
       copy(path.join(root, "apps/pdf/web", name), name);
-  if (id === "whiteboard")
-    copy(
-      path.join(modules, "pdfjs-dist/wasm"),
-      "assets/pdfjs-" +
-        JSON.parse(read(path.join(modules, "pdfjs-dist/package.json"))).version,
-    );
+  if (id === "whiteboard") {
+    const pdfjsPkg = path.join(modules, "pdfjs-dist/package.json");
+    if (fs.existsSync(pdfjsPkg)) {
+      copy(
+        path.join(modules, "pdfjs-dist/wasm"),
+        "assets/pdfjs-" + JSON.parse(read(pdfjsPkg)).version,
+      );
+    }
+  }
 } else {
+  const esbuild = await loadTool("esbuild");
+  if (!esbuild) {
+    throw new Error(
+      `Dependencies for "${id}" are not installed. Run "npm install" inside "${dir}" and try again.`,
+    );
+  }
   const tag = html.match(
     /<script type="module" src="\.?\/(src\/[^"]+)"><\/script>/,
   );
   if (!tag) throw Error("Missing module entry");
   if (fs.existsSync(path.join(dir, "public")))
     copy(path.join(dir, "public"), ".");
-  await build({
+  await esbuild.build({
     entryPoints: [path.join(dir, tag[1])],
     bundle: true,
     format: "esm",
@@ -109,7 +149,7 @@ if (simple) {
     jsx: "automatic",
     minify: true,
     alias: { "@": src },
-    nodePaths: [modules],
+    nodePaths,
     define: {
       "import.meta.env.BASE_URL": '"/"',
       "import.meta.env.PROD": "true",
