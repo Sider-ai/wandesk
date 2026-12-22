@@ -1,36 +1,122 @@
+<div align="center">
+
 # Wandesk 2.0 开源本地版
 
-[English](README.md) · [应用与接口契约](CONTRACT.md)
+**开源、本地优先的 AI 个人桌面 OS —— Electron + Node 22 + `node:sqlite`，零登录墙、21 款可改源码应用、原生视觉操控。**
 
-桌面使用 Electron 和 React，内核使用 Node.js 与内置的 `node:sqlite`。打开即可进入桌面，无需登录。支持十种界面语言、右下角极光胶囊和事项流、窗口 AI 侧边栏、图片压缩与活动管理器。
+[English](README.md) · [下载 macOS 安装包 (v2.1.0)](https://github.com/Sider-ai/wandesk/releases/tag/v2.1.0) · [云端版本 (wandesk.ai)](https://wandesk.ai) · [应用与接口契约](CONTRACT.md)
 
-## 启动
+[![Release](https://img.shields.io/github/v/release/Sider-ai/wandesk?style=flat-square&color=4f46e5)](https://github.com/Sider-ai/wandesk/releases/tag/v2.1.0)
+[![Node](https://img.shields.io/badge/Node.js-22.13%2B-339933?style=flat-square)](https://nodejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square)](LICENSE)
 
-使用 Node.js 22.13 或更新版本和 npm。Python 工作台和集成测试还需要能通过 `python3` 启动的 Python 3。
+<br />
+
+<img src="docs/media/demo.gif" alt="Wandesk 2.0 本地版演示" width="900" />
+
+</div>
+
+---
+
+## 核心特性
+
+- **零登录墙、100% 本地优先**：打开即进桌面，无需注册账号；文件、应用数据库（`node:sqlite`）、对话记录与模型配置全部保存在本机 `~/.wandesk/`。
+- **纯 Node 22 本地内核（彻底移除 `workerd`）**：单运行时轻量架构，基于 Node 22 原生 `node:sqlite` 与独立应用 Origin（`<app_id>.localhost`）隔离运行。
+- **Electron 原生视觉操控**：内置像素级 `capturePage` 截屏与内核级可信 `sendInputEvent` 键鼠注入，搭配右下角**极光胶囊与事项流**——开箱即用，无需手动开启 macOS 录屏或辅助功能权限。
+- **21 款可改源码内置应用**：随包自带即开即用的 `web/` 产物与完整 `src/` 源码，且不打包臃肿的构建期 `node_modules`（安装包瘦身至 ~311 MB）。
+- **任意语言本地后端框架**：在 `apps/<id>/app.json` 声明 `server` 即可托管 Python / Node / Go / Rust 等任意语言后端，自动分配端口、`/api/*` 反代、崩溃隔离，并通过鉴权回调复用宿主 AI 能力。
+- **纯 BYOK 自由接入模型**：内置 OpenAI（GPT-6）、Anthropic、Gemini、DeepSeek、OpenRouter 与本地 Ollama 预设。
+
+---
+
+## 实机截图
+
+| 完整桌面（21 款内置应用 · 支持 10 种语言） | 多窗口办公与窗口级 AI 侧边栏 |
+| :---: | :---: |
+| <img src="docs/media/desktop.png" alt="Wandesk 桌面" width="440" /> | <img src="docs/media/workspace-apps.png" alt="多窗口工作区" width="440" /> |
+
+<div align="center">
+  <img src="docs/media/byok-and-vision.png" alt="极光视觉胶囊与 BYOK 引导" width="760" />
+  <br />
+  <sub>右下角极光视觉胶囊：一键试跑桌面视觉任务与本地 BYOK 模型配置。</sub>
+</div>
+
+---
+
+## 下载与快速启动
+
+### 方式一：直接下载 macOS 安装包（Apple Silicon，已 Apple 签名公证）
+前往 [GitHub Releases](https://github.com/Sider-ai/wandesk/releases/tag/v2.1.0) 下载 **`Wandesk_2.1.0_arm64.dmg`**，拖入 `/Applications` 即可使用。
+
+### 方式二：源码运行
+需要 **Node.js 22.13+** 与 `npm`（运行 Python 工作台与集成测试需 `PATH` 中有 `python3`）。
 
 ```sh
+git clone https://github.com/Sider-ai/wandesk.git
+cd wandesk
 npm ci
 npm run app
 ```
 
-仅启动本地 HTTP 版时，依次运行 `npm run build` 和 `npm start`，访问 http://127.0.0.1:9600。可通过 `WANDESK_PORT` 更改独立服务端口。Electron 会自动分配端口，启动日志会显示实际地址。
-
-在设置的 BYOK 页面填写服务地址、模型 ID 和 API Key，测试连接后保存。密钥以明文保存在本机 SQLite。调用模型时，选中的文件、截图或应用源码可能发送给配置的服务商。天气等应用也可能访问网络。仅运行可信的后端程序。
-
-## 修改应用
-
-首次运行把缺失的应用目录复制到 `~/.wandesk/apps/`。已有目录完全保留，用户删除的文件也不会自动补回。启动前设置 `WANDESK_HOME` 可切换整个用户目录。
-
-随附 16 款来自 [wandesk-apps](https://github.com/Sider-ai/wandesk-apps) 的前端应用，另有计算器、代码编辑器、Markdown、画板和 Python 工作台。时钟示例保留在 `examples/clock`。各应用同时提供源码和可直接打开的网页。可让内置助手用 `app_source` 修改，也可用 Codex 或 Claude Code 打开对应目录。修改 `src/`、根目录的 HTML 入口或 `server/` 后，先保存应用内的工作，再执行以下命令。使用 Electron 时请替换实际端口。
+如需仅启动独立本地 HTTP 内核（不启 Electron）：
 
 ```sh
-curl -X POST http://127.0.0.1:9600/api/desktop/apps/calendar/rebuild
+npm run build
+npm start
+# 浏览器打开 http://127.0.0.1:9600（可用 WANDESK_PORT 改端口、WANDESK_HOME 切换数据目录）
 ```
 
-编译成功会替换该应用的 `web/` 并刷新其窗口。编译失败保留上一版本。无需进入应用目录安装依赖。轻量应用直接使用 esbuild，大型编辑器还使用内置 Vite 处理 Worker 与资源，可能需要数秒。重置、后端协议和目录说明见 [CONTRACT.md](CONTRACT.md)。
+### 配置模型（BYOK）
+打开 **设置 → BYOK**，选择预设（OpenAI / Anthropic / Gemini / DeepSeek / OpenRouter / Ollama）或填写自定义服务地址、模型 ID 与 API Key，测试通过后保存即可。
 
-## 验收与打包
+> **安全说明**：API Key 保存在本机 SQLite 中，请求直连你配置的服务商，可能包含选中的文件、截图或应用源码；仅启用你信任的模型服务商与本地后端应用。
 
-依次运行 `npm run typecheck`、`npm run build`、`npm test`。图形环境下可运行 `npm run test:vision` 验证 Electron 原生视觉，运行 `npm run test:desktop` 验证桌面启动、日历加载和重建刷新。分别在目标系统执行 `npm run dist:mac` 或 `npm run dist:win`。打包使用仓库内已有产物，更新随包应用时需同步已验证的源码和重建后的网页目录。
+---
 
-各应用许可见应用目录及[第三方声明](THIRD_PARTY_NOTICES.md)。
+## 内置 21 款应用一览
+
+| 分类 | 应用列表 |
+|---|---|
+| **办公与效率** | 文档（Documents）、表格（Spreadsheet）、演示（Presentation）、PDF、笔记（Notes）、待办（Tasks）、日历（Calendar）、通讯录（Contacts）、记账（Expenses）、项目看板（Projects）、知识库（Wiki）、天气（Weather） |
+| **创意与媒体** | 照片工作室（Photo Studio）、矢量工作室（Vector Studio）、白板（Whiteboard）、画板（Paint）、音乐工作室（Music Studio） |
+| **开发与本地后端** | 代码编辑器（Code Editor）、Markdown、计算器（Calculator）、**Python 工作台**（`apps/py-workbench/` 全栈 Python 后端示例） |
+| **系统内置** | 独立对话（Chat）、窗口 AI 侧边栏、文件管理（Files）、应用商店（App Store）、任务管理器（Task Manager）、设置（Settings） |
+
+---
+
+## 修改与重编译任意应用
+
+首次启动会将内置应用复制到 `~/.wandesk/apps/<app_id>/`（已有目录和用户修改不会被覆盖）。每个应用同时包含可直接运行的 `web/` 产物与干净的 `src/` 源码。
+
+1. 用 **Codex**、**Claude Code** 或任意编辑器打开 `~/.wandesk/apps/<app_id>/` 修改代码，或让内置 AI 助手通过 `app_source` 工具直接修改。
+2. 若在打包版 `.app` 中首次修改需要 Vite / esbuild 编译的复杂应用，先在该应用目录安装依赖：
+   ```sh
+   cd ~/.wandesk/apps/<app_id>
+   npm install
+   ```
+3. 触发重编译并自动热刷新已打开的应用窗口（端口替换为当前内核端口）：
+   ```sh
+   curl -X POST http://127.0.0.1:9600/api/desktop/apps/calendar/rebuild
+   ```
+   编译成功会原子替换 `web/` 并刷新窗口；编译失败则保留上一可用版本。应用重置与自定义后端协议详见 [CONTRACT.md](CONTRACT.md)。
+
+---
+
+## 开发、验收与打包
+
+```sh
+npm run typecheck      # 内核与前端类型检查
+npm run build          # 校验应用、构建前端与内核
+npm test               # 运行内核、应用重编译与 Python 后端测试
+npm run test:desktop   # 实机 Electron 桌面启动与重建刷新测试
+npm run test:vision    # 实机 Electron 原生截屏与键鼠输入测试
+npm run dist:mac       # 打包本地 macOS .app（正式签名公证 DMG 用 dist:mac:release）
+npm run dist:win       # 在 Windows 上打包 NSIS 安装包
+```
+
+---
+
+## 致谢与许可
+
+- 内置 Web 应用源自 [Sider-ai/wandesk-apps](https://github.com/Sider-ai/wandesk-apps)。
+- 主仓采用 [MIT](LICENSE) 许可，第三方声明与各应用独立许可详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 及各应用目录 `LICENSE`。
