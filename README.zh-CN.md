@@ -31,14 +31,18 @@
 
 ## 实机截图
 
-| 完整桌面（16 款内置应用 · 支持 10 种语言） | 窗口级 AI 侧边栏实机调用应用 |
-| :---: | :---: |
-| <img src="docs/media/desktop.png" alt="Wandesk 桌面" width="440" /> | <img src="docs/media/workspace-apps.png" alt="窗口 AI 侧边栏实机操作" width="440" /> |
-
 <div align="center">
-  <img src="docs/media/byok-and-vision.png" alt="极光视觉胶囊实机操控" width="760" />
+  <img src="docs/media/desktop.png" alt="完整本地桌面与纯 BYOK 模型接入" width="880" />
+  <p><sub><b>完整本地桌面与纯 BYOK 接入</b> —— 16 款可改源码应用与系统工具（支持 10 种语言），内置 OpenAI、Anthropic、Gemini、DeepSeek、OpenRouter 与本地 Ollama 预设，密钥与数据完全留在 <code>~/.wandesk/</code>。</sub></p>
   <br />
-  <sub>Electron 原生视觉操控（BYOK）：极光胶囊实时观察桌面并用虚拟 AI 光标直接点击操作应用。</sub>
+  <img src="docs/media/byok-and-vision.png" alt="极光视觉胶囊实机驱动电子表格与动态图表" width="880" />
+  <p><sub><b>Electron 原生视觉操控</b> —— 悬浮极光胶囊直接观察屏幕并注入像素级键鼠操作，在 <b>电子表格</b> 中自动填数、触发公式重算与动态图表更新。</sub></p>
+  <br />
+  <img src="docs/media/workspace-apps.png" alt="窗口级 AI 侧边栏在演示文稿中直接生成幻灯片" width="880" />
+  <p><sub><b>窗口级 AI 侧边栏</b> —— 通过各应用开放的结构化契约，在 <b>演示文稿</b> 窗口内一键生成并保存多栏排版幻灯片。</sub></p>
+  <br />
+  <img src="docs/media/source-hot-reload.png" alt="应用源码实时改写与免重启热重载" width="880" />
+  <p><sub><b>应用源码直改与实时热重载</b> —— 通过 <code>app_source</code> 直接修改 <code>~/.wandesk/apps/tasks</code> 本地源码并原位重新构建，免重启窗口即时挂载番茄钟组件。</sub></p>
 </div>
 
 ---

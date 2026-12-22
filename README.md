@@ -31,14 +31,18 @@
 
 ## Screenshots
 
-| Full Desktop (16 Built-in Apps & 10 Languages) | Window AI Sidebar Operating Apps Live |
-| :---: | :---: |
-| <img src="docs/media/desktop.png" alt="Wandesk Desktop" width="440" /> | <img src="docs/media/workspace-apps.png" alt="Window AI Sidebar in Action" width="440" /> |
-
 <div align="center">
-  <img src="docs/media/byok-and-vision.png" alt="Aurora Vision Operator in Action" width="760" />
+  <img src="docs/media/desktop.png" alt="Full Local Desktop & Pure BYOK Model Configuration" width="880" />
+  <p><sub><b>Full Desktop & Pure BYOK</b> — 16 editable local apps + system tools (10 languages) with OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, and local Ollama presets stored in <code>~/.wandesk/</code>.</sub></p>
   <br />
-  <sub>Electron Native Vision Operator observing the desktop and driving apps with a live AI cursor via BYOK.</sub>
+  <img src="docs/media/byok-and-vision.png" alt="Aurora Vision Operator Driving Spreadsheet Live" width="880" />
+  <p><sub><b>Electron Native Vision Operator</b> — The floating Aurora Capsule observes the screen and drives <b>Spreadsheet</b> formulas and live charts directly via pixel-accurate desktop input.</sub></p>
+  <br />
+  <img src="docs/media/workspace-apps.png" alt="Window AI Sidebar Building Slide Decks in Presentation" width="880" />
+  <p><sub><b>Window AI Sidebar</b> — Structured in-app execution building and saving a multi-column deck inside <b>Presentation</b> via each app's exposed contract.</sub></p>
+  <br />
+  <img src="docs/media/source-hot-reload.png" alt="Live Source Editing and Hot Reload in Tasks" width="880" />
+  <p><sub><b>Editable App Source & Live Hot-Reload</b> — Inspecting and patching <code>~/.wandesk/apps/tasks</code> via <code>app_source</code> to add a Pomodoro timer and rebuild in place without restarting the window.</sub></p>
 </div>
 
 ---
