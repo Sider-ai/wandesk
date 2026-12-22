@@ -11,7 +11,6 @@ import {
   root,
   safe,
   settings,
-  flow,
   activities,
   keyValue,
   schedules,
@@ -21,7 +20,6 @@ import { database } from "./apps/database.js";
 import { seed, updateApp } from "./apps/source.js";
 import * as proc from "./apps/proc.js";
 import { service, chat, activity, infer } from "./ai/model.js";
-import { vision } from "./ai/vision.js";
 import { connect, broadcast, sessionRoute } from "./ai/sessions.js";
 seed();
 const user = { id: "local", name: "Local", email: "local@localhost" };
@@ -235,50 +233,6 @@ async function api(
         default_content: "",
         updated_at: null,
       };
-    case "vision-operator":
-      return vision(b);
-    case "assistant-flow": {
-      if (del) {
-        for (const r of flow.all()) if (!id || r.id === id) flow.del(r.id);
-        return { ok: true };
-      }
-      if (get)
-        return id
-          ? { item: flow.get(id) }
-          : {
-              items: flow
-                .all()
-                .sort(latest)
-                .slice(0, +b.limit || 60),
-            };
-      const old = id
-        ? flow.get(id)
-        : {
-            id: crypto.randomUUID(),
-            task: String(b.task || "").slice(0, 2000),
-            model: b.model || "",
-            state: "running",
-            apps: [],
-            steps: [],
-            reply: "",
-            step_count: 0,
-            credits: 0,
-            seconds: 0,
-            created_at: Date.now(),
-          };
-      if (!old || !old.task) fail(400, "Unknown or empty task");
-      if (id)
-        for (const k of [
-          "state",
-          "reply",
-          "apps",
-          "steps",
-          "step_count",
-          "seconds",
-        ])
-          if (k in b) old[k] = b[k];
-      return { item: flow.put(old.id, old) };
-    }
     case "tasks": {
       if (del) {
         for (const r of activities.all())

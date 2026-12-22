@@ -16,6 +16,8 @@ export function stepLabel(name: string | undefined, lang: Language) {
     app_help: translate(lang, 'uiReadAppManual'),
     app_run: msg.asUseApp,
     app_screenshot: translate(lang, 'uiInspectAppScreen'),
+    desktop_screenshot: msg.visionActInspect,
+    desktop_actions: msg.asUseDesktop,
     db_list: translate(lang, 'uiListDatabases'),
     db_sql: translate(lang, 'uiAccessDatabase'),
     kv: translate(lang, 'uiAppStorage'),

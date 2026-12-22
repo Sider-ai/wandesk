@@ -660,6 +660,28 @@ export function DesktopShell({
     }
   }, [])
 
+  const [visionHudActive, setVisionHudActive] = useState(false)
+  const [visionCursor, setVisionCursor] = useState<{ visible: boolean; x: number; y: number; tag: string }>({
+    visible: false,
+    x: 0,
+    y: 0,
+    tag: '',
+  })
+  const [visionRipples, setVisionRipples] = useState<Array<{ id: number; x: number; y: number }>>([])
+  const visionCursorApi = useRef({
+    moveTo: (x: number, y: number) => setVisionCursor((c) => ({ ...c, visible: true, x, y })),
+    rippleAt: (x: number, y: number) => {
+      setVisionCursor((c) => ({ ...c, visible: true, x, y }))
+      const id = Date.now() + Math.random()
+      setVisionRipples((prev) => [...prev, { id, x, y }])
+      window.setTimeout(() => setVisionRipples((prev) => prev.filter((r) => r.id !== id)), 520)
+    },
+  })
+  const handleVisionActive = useCallback((active: boolean) => {
+    setVisionHudActive(active)
+    if (!active) setVisionCursor((c) => ({ ...c, visible: false }))
+  }, [])
+
   // DesktopRunner 实例（管理 desktop_app_run 的原地执行和 iframe 派发）
   const runnerRef = useRef<DesktopRunner>(
     new DesktopRunner({
@@ -670,6 +692,8 @@ export function DesktopShell({
       focusWindow: (winId) => focusWindow(winId),
       getIframe: (winId) => iframeRefs.current.get(winId) || null,
       onActivity: handleAiWindowActivity,
+      onVisionCursor: visionCursorApi.current,
+      onVisionActive: handleVisionActive,
     }),
   )
   runnerRef.current.updateHost({
@@ -680,6 +704,8 @@ export function DesktopShell({
     focusWindow: (winId) => focusWindow(winId),
     getIframe: (winId) => iframeRefs.current.get(winId) || null,
     onActivity: handleAiWindowActivity,
+    onVisionCursor: visionCursorApi.current,
+    onVisionActive: handleVisionActive,
   })
 
   const [connection] = useState(
@@ -1522,11 +1548,43 @@ export function DesktopShell({
             }}
           />
 
+          <div
+            className={`vision-desk-glow ${visionHudActive || visionRunning ? 'active' : ''}`}
+            data-vision-hud="1"
+            aria-hidden="true"
+          >
+            <div className="vision-desk-glow-blur" />
+          </div>
+
+          {visionCursor.visible && (
+            <div
+              className="vcur"
+              data-vision-hud="1"
+              style={{ transform: `translate(${visionCursor.x}px, ${visionCursor.y}px)` }}
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path
+                  d="M4.5 3.5 19 11.2l-6.6 1.9-2.8 6.4L4.5 3.5Z"
+                  fill="#17181c"
+                  stroke="#ffffff"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="vtag">{visionCursor.tag}</span>
+            </div>
+          )}
+
+          {visionRipples.map((r) => (
+            <span key={r.id} className="vision-ripple" data-vision-hud="1" style={{ left: r.x, top: r.y }} />
+          ))}
+
           <VisionOperator
             open={visionOpen}
             onClose={() => setVisionOpen(false)}
             onRunningChange={setVisionRunning}
             onOpenSettings={() => openSettings('account')}
+            connection={connection}
             lang={lang}
           />
 

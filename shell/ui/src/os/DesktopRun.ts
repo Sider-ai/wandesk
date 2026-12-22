@@ -1,6 +1,9 @@
 // 桌面操作由结构化命令调度，编辑器代码仅在对应应用的 iframe 中运行。
 import type { DesktopRunRequest, DesktopRunResult, OpenWindow } from '../lib/types'
 import { appOrigin } from '@wandesk/shared/apps/origin'
+import type { VisionAction } from '@wandesk/shared/vision'
+import type { CursorFeedback } from './vision/executeAction'
+import { runDesktopVisionActions, runDesktopVisionScreenshot } from './vision/visionRunner'
 
 export interface DesktopRunHost {
   getInstalledApps: () => string[]
@@ -10,6 +13,8 @@ export interface DesktopRunHost {
   focusWindow: (winId: string) => void
   getIframe: (winId: string) => HTMLIFrameElement | null
   onActivity?: (winId: string, active: boolean) => void
+  onVisionCursor?: CursorFeedback
+  onVisionActive?: (active: boolean) => void
 }
 
 interface PendingRun {
@@ -32,6 +37,7 @@ export class DesktopRunner {
     Array<{ callId: string; targetFrame?: () => HTMLIFrameElement | null; onReady: (win: Window) => void; onCancel: () => void }>
   >()
   private pendingRuns = new Map<string, PendingRun>()
+  private desktopAborts = new Map<string, AbortController>()
   private cancelledCalls = new Set<string>()
 
   constructor(host: DesktopRunHost) {
@@ -141,6 +147,11 @@ export class DesktopRunner {
   }
 
   private cancelPending(callId: string) {
+    const abort = this.desktopAborts.get(callId)
+    if (abort) {
+      this.desktopAborts.delete(callId)
+      abort.abort()
+    }
     const pending = this.pendingRuns.get(callId)
     if (pending) {
       clearTimeout(pending.timer)
@@ -271,6 +282,35 @@ export class DesktopRunner {
 
     if (app_id === 'desktop') {
       const started = Date.now()
+      if (req.action === 'vision_screenshot' || req.action === 'vision_actions') {
+        const controller = new AbortController()
+        this.desktopAborts.set(call_id, controller)
+        this.host.onVisionActive?.(true)
+        try {
+          const result =
+            req.action === 'vision_screenshot'
+              ? await runDesktopVisionScreenshot(controller.signal)
+              : await runDesktopVisionActions(
+                  Array.isArray(args?.actions) ? (args.actions as VisionAction[]) : [],
+                  controller.signal,
+                  this.host.onVisionCursor,
+                )
+          return { ok: true, result, logs: [], ms: Date.now() - started }
+        } catch (err) {
+          return {
+            ok: false,
+            error: {
+              name: String((err as Error)?.name || 'Error'),
+              message: String((err as Error)?.message || err),
+            },
+            logs: [],
+            ms: Date.now() - started,
+          }
+        } finally {
+          this.desktopAborts.delete(call_id)
+          this.host.onVisionActive?.(false)
+        }
+      }
       try {
         return {ok:true, result:this.desktopAction(req.action, args, source_window_id), logs:[], ms:Date.now()-started}
       } catch (err) {
