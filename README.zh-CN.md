@@ -2,7 +2,7 @@
 
 # Wandesk 2.0 开源本地版
 
-**开源、本地优先的 AI 个人桌面 OS —— Electron + Node 22 + `node:sqlite`，21 款可改源码应用与原生视觉操控。**
+**开源、本地优先的 AI 个人桌面 OS —— Electron + Node 22 + `node:sqlite`，16 款可改源码应用与原生视觉操控。**
 
 [English](README.md) · [下载 macOS 安装包 (v2.1.0)](https://github.com/Sider-ai/wandesk/releases/tag/v2.1.0) · [云端版本 (wandesk.ai)](https://wandesk.ai) · [应用与接口契约](CONTRACT.md)
 
@@ -23,7 +23,7 @@
 - **100% 本地优先与数据自主**：所有文件、各应用独立的 `node:sqlite` 数据库、对话记录与模型配置均保存在本机 `~/.wandesk/`，无云端绑定。
 - **纯 Node 22 本地内核（彻底移除 `workerd`）**：单运行时轻量架构，基于 Node 22 原生 `node:sqlite` 与独立应用 Origin（`<app_id>.localhost`）隔离运行。
 - **Electron 原生视觉操控**：内置像素级 `capturePage` 截屏与内核级可信 `sendInputEvent` 键鼠注入，搭配右下角**极光胶囊与事项流**——开箱即用，无需手动开启 macOS 录屏或辅助功能权限。
-- **21 款可改源码内置应用**：随包自带即开即用的 `web/` 产物与完整 `src/` 源码，且不打包臃肿的构建期 `node_modules`（安装包瘦身至 ~311 MB）。
+- **16 款可改源码内置应用**：随包自带即开即用的 `web/` 产物与完整 `src/` 源码，且不打包臃肿的构建期 `node_modules`（安装包瘦身至 ~311 MB）。
 - **任意语言本地后端框架**：在 `apps/<id>/app.json` 声明 `server` 即可托管 Python / Node / Go / Rust 等任意语言后端，自动分配端口、`/api/*` 反代、崩溃隔离，并通过鉴权回调复用宿主 AI 能力。
 - **纯 BYOK 自由接入模型**：内置 OpenAI（GPT-6）、Anthropic、Gemini、DeepSeek、OpenRouter 与本地 Ollama 预设。
 
@@ -31,14 +31,14 @@
 
 ## 实机截图
 
-| 完整桌面（21 款内置应用 · 支持 10 种语言） | 多窗口办公与窗口级 AI 侧边栏 |
+| 完整桌面（16 款内置应用 · 支持 10 种语言） | 窗口级 AI 侧边栏实机调用应用 |
 | :---: | :---: |
-| <img src="docs/media/desktop.png" alt="Wandesk 桌面" width="440" /> | <img src="docs/media/workspace-apps.png" alt="多窗口工作区" width="440" /> |
+| <img src="docs/media/desktop.png" alt="Wandesk 桌面" width="440" /> | <img src="docs/media/workspace-apps.png" alt="窗口 AI 侧边栏实机操作" width="440" /> |
 
 <div align="center">
-  <img src="docs/media/byok-and-vision.png" alt="极光视觉胶囊与 BYOK 引导" width="760" />
+  <img src="docs/media/byok-and-vision.png" alt="极光视觉胶囊实机操控" width="760" />
   <br />
-  <sub>右下角极光视觉胶囊：一键试跑桌面视觉任务与本地 BYOK 模型配置。</sub>
+  <sub>Electron 原生视觉操控（BYOK）：极光胶囊实时观察桌面并用虚拟 AI 光标直接点击操作应用。</sub>
 </div>
 
 ---
@@ -73,14 +73,14 @@ npm start
 
 ---
 
-## 内置 21 款应用一览
+## 内置 16 款应用一览
 
 | 分类 | 应用列表 |
 |---|---|
 | **办公与效率** | 文档（Documents）、表格（Spreadsheet）、演示（Presentation）、PDF、笔记（Notes）、待办（Tasks）、日历（Calendar）、通讯录（Contacts）、记账（Expenses）、项目看板（Projects）、知识库（Wiki）、天气（Weather） |
-| **创意与媒体** | 照片工作室（Photo Studio）、矢量工作室（Vector Studio）、白板（Whiteboard）、画板（Paint）、音乐工作室（Music Studio） |
-| **开发与本地后端** | 代码编辑器（Code Editor）、Markdown、计算器（Calculator）、**Python 工作台**（`apps/py-workbench/` 全栈 Python 后端示例） |
+| **创意与媒体** | 照片工作室（Photo Studio）、矢量工作室（Vector Studio）、白板（Whiteboard）、音乐工作室（Music Studio） |
 | **系统内置** | 独立对话（Chat）、窗口 AI 侧边栏、文件管理（Files）、应用商店（App Store）、任务管理器（Task Manager）、设置（Settings） |
+| **本地后端示例** | `examples/py-workbench/`（Python 全栈后端 + 宿主 AI 回调示例）、`examples/clock/` |
 
 ---
 

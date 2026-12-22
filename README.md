@@ -2,7 +2,7 @@
 
 # Wandesk 2.0 Local
 
-**Open-source, local-first AI desktop OS — Electron + Node 22 + `node:sqlite`, 21 editable apps, and native visual desktop control.**
+**Open-source, local-first AI desktop OS — Electron + Node 22 + `node:sqlite`, 16 editable apps, and native visual desktop control.**
 
 [简体中文](README.zh-CN.md) · [Download macOS (v2.1.0)](https://github.com/Sider-ai/wandesk/releases/tag/v2.1.0) · [Cloud Version (wandesk.ai)](https://wandesk.ai) · [API & App Contract](CONTRACT.md)
 
@@ -23,7 +23,7 @@
 - **100% Local-First & Private**: All files, per-app `node:sqlite` databases, conversations, and model settings stay on your machine under `~/.wandesk/`—no cloud dependency or account lock-in.
 - **Pure Node 22 Kernel (No `workerd`)**: Single-runtime local kernel using built-in `node:sqlite`, HTTP + WebSocket APIs, and isolated per-app origins (`<app_id>.localhost`).
 - **Electron Native Vision Operator**: Pixel-accurate `capturePage` + trusted `sendInputEvent` control with the floating **Aurora Capsule** and task timeline—works out of the box with no macOS Screen Recording or Accessibility permissions required.
-- **21 Editable-Source Apps**: Ships ready-to-run prebuilt apps (`web/`) alongside clean editable source code (`src/`), without bloating the installer with heavy build-time `node_modules`.
+- **16 Editable-Source Apps**: Ships ready-to-run prebuilt apps (`web/`) alongside clean editable source code (`src/`), without bloating the installer with heavy build-time `node_modules`.
 - **Any-Language Local App Backends**: Declare a `server` process in `apps/<id>/app.json` (Python, Node, Go, Rust, or any binary) with automatic port allocation, `/api/*` reverse proxy, crash recovery, and authenticated host AI syscalls.
 - **Pure BYOK (Bring Your Own Key)**: Built-in presets for OpenAI (GPT-6), Anthropic, Gemini, DeepSeek, OpenRouter, and local Ollama.
 
@@ -31,14 +31,14 @@
 
 ## Screenshots
 
-| Full Desktop (21 Built-in Apps & 10 Languages) | Multi-Window Workspace & In-App AI |
+| Full Desktop (16 Built-in Apps & 10 Languages) | Window AI Sidebar Operating Apps Live |
 | :---: | :---: |
-| <img src="docs/media/desktop.png" alt="Wandesk Desktop" width="440" /> | <img src="docs/media/workspace-apps.png" alt="Multi-Window Workspace" width="440" /> |
+| <img src="docs/media/desktop.png" alt="Wandesk Desktop" width="440" /> | <img src="docs/media/workspace-apps.png" alt="Window AI Sidebar in Action" width="440" /> |
 
 <div align="center">
-  <img src="docs/media/byok-and-vision.png" alt="Aurora Vision Capsule & BYOK" width="760" />
+  <img src="docs/media/byok-and-vision.png" alt="Aurora Vision Operator in Action" width="760" />
   <br />
-  <sub>Floating Aurora Vision Capsule with one-click live tasks and local BYOK model setup.</sub>
+  <sub>Electron Native Vision Operator observing the desktop and driving apps with a live AI cursor via BYOK.</sub>
 </div>
 
 ---
@@ -73,14 +73,14 @@ Open **Settings → BYOK**, choose a preset (OpenAI, Anthropic, Gemini, DeepSeek
 
 ---
 
-## Built-in Apps (21)
+## Built-in Apps (16)
 
 | Category | Apps |
 |---|---|
 | **Office & Productivity** | Documents, Spreadsheet, Presentation, PDF, Notes, Tasks, Calendar, Contacts, Expenses, Projects, Wiki, Weather |
-| **Creative & Media** | Photo Studio, Vector Studio, Whiteboard, Paint, Music Studio |
-| **Developer & Local Backends** | Code Editor, Markdown, Calculator, **Python Workbench** (`apps/py-workbench/` full-stack Python backend example) |
+| **Creative & Media** | Photo Studio, Vector Studio, Whiteboard, Music Studio |
 | **System Built-ins** | Chat, Window AI Sidebar, Files, App Store, Task Manager, Settings |
+| **Local Backend Examples** | `examples/py-workbench/` (Python full-stack backend + host AI syscall), `examples/clock/` |
 
 ---
 

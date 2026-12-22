@@ -71,7 +71,7 @@ const desktop = (p, b) => request("/api/desktop/" + p, b);
 test("local catalog and isolated prebuilt entries", async () => {
   const me = (await desktop("me")).json();
   assert.equal(me.user.id, "local");
-  assert.equal(me.hosted_apps.length, 21);
+  assert.equal(me.hosted_apps.length, 16);
   for (const { id } of me.hosted_apps) {
     const r = await request("/apps/" + id + "/", undefined, id);
     assert.equal(r.status, 200, id);
@@ -88,30 +88,31 @@ test("local catalog and isolated prebuilt entries", async () => {
   }
 });
 test("restart preserves edits and does not restore deleted files", async () => {
-  const file = app("calculator", "src/index.html");
-  fs.writeFileSync(file, "<h1>edited</h1>");
-  fs.unlinkSync(app("calculator", "APP.md"));
+  const file = app("weather", "index.html");
+  const orig = fs.readFileSync(file, "utf8");
+  fs.writeFileSync(file, orig.replace("</title>", " edited</title>"));
+  fs.unlinkSync(app("weather", "APP.md"));
   await stop();
   await start();
-  assert.equal(fs.readFileSync(file, "utf8"), "<h1>edited</h1>");
-  assert.ok(!fs.existsSync(app("calculator", "APP.md")));
+  assert.match(fs.readFileSync(file, "utf8"), /edited<\/title>/);
+  assert.ok(!fs.existsSync(app("weather", "APP.md")));
 });
 test("publish, failed compilation, corrupt manifest isolation and reset", async () => {
-  const url = "apps/calculator/";
+  const url = "apps/weather/";
   assert.equal((await desktop(url + "rebuild")).status, 405);
   assert.equal((await desktop(url + "rebuild", {})).status, 200);
-  const page = () => request("/", undefined, "calculator");
-  assert.match((await page()).text, /edited/);
-  fs.writeFileSync(
-    app("calculator", "src/index.html"),
-    "<script>const =</script>",
-  );
+  const page = () => request("/", undefined, "weather");
+  assert.match((await page()).text, /edited<\/title>/);
+  const broken = app("weather", "src/main.tsx");
+  const origMain = fs.readFileSync(broken, "utf8");
+  fs.writeFileSync(broken, "const =");
   assert.equal((await desktop(url + "rebuild", {})).status, 400);
-  assert.match((await page()).text, /edited/);
-  fs.writeFileSync(app("calculator", "app.json"), "{");
-  assert.equal((await desktop("me")).json().hosted_apps.length, 20);
+  assert.match((await page()).text, /edited<\/title>/);
+  fs.writeFileSync(broken, origMain);
+  fs.writeFileSync(app("weather", "app.json"), "{");
+  assert.equal((await desktop("me")).json().hosted_apps.length, 15);
   assert.equal((await desktop(url + "reset", {})).status, 200);
-  assert.doesNotMatch((await page()).text, /edited/);
+  assert.doesNotMatch((await page()).text, /edited<\/title>/);
 });
 test("app origins, token and SQLite boundaries", async () => {
   assert.equal((await request("/api/syscall/activity", {})).status, 401);
@@ -136,6 +137,9 @@ test("app origins, token and SQLite boundaries", async () => {
   assert.equal((await sql("notes", "ATTACH DATABASE ? AS other")).status, 400);
 });
 test("Python proxy, authenticated callback, crash restart and persistence", async () => {
+  fs.cpSync("examples/py-workbench", path.join(home, "apps", "py-workbench"), {
+    recursive: true,
+  });
   const py = (p, b) => request("/api/" + p, b, "py-workbench");
   const [a, b] = await Promise.all([py("health"), py("health")]);
   const pid = a.json().pid;
@@ -225,7 +229,7 @@ test("assistant discovers the profile, edits and rebuilds an app through its too
             ? {
                 type: "function_call",
                 name: "app_source",
-                arguments: JSON.stringify({ ...next, app_id: "paint" }),
+                arguments: JSON.stringify({ ...next, app_id: "py-workbench" }),
               }
             : { type: "message", content: [{ text: "done" }] },
         ],
@@ -243,7 +247,7 @@ test("assistant discovers the profile, edits and rebuilds an app through its too
     });
     const { session } = (await desktop("sessions", { title: "edit" })).json();
     const route = "sessions/" + session.id + "/messages";
-    await desktop(route, { text: "Edit paint and rebuild it" });
+    await desktop(route, { text: "Edit py-workbench and rebuild it" });
     for (let n = 0; n < 100; n++) {
       if ((await desktop(route)).json().snapshot.status === "idle") break;
       await sleep(50);
@@ -251,7 +255,7 @@ test("assistant discovers the profile, edits and rebuilds an app through its too
     assert.equal(requests.length, 4);
     assert.ok(requests[0].instructions.includes(path.join(home, "apps")));
     assert.ok(requests[0].tools.some((t) => t.name === "app_source"));
-    assert.match((await request("/", undefined, "paint")).text, /New version/);
+    assert.match((await request("/", undefined, "py-workbench")).text, /New version/);
   } finally {
     provider.close();
   }
