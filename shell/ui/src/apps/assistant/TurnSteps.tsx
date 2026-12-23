@@ -39,10 +39,41 @@ function formatDuration(ms: number, lang: Language): string {
   return s > 0 ? translate(lang, 'uiMS', { v0: m, v1: s }) : translate(lang, 'uiM', { v0: m })
 }
 
+function formatStepText(v: unknown): string {
+  if (v == null) return ''
+  if (typeof v === 'string') return v
+  if (Array.isArray(v)) {
+    return v
+      .map((b: any) => {
+        if (typeof b === 'string') return b
+        if (b && typeof b === 'object') {
+          if (b.type === 'input_text' || b.type === 'output_text' || b.type === 'text') {
+            return typeof b.text === 'string' ? b.text : ''
+          }
+          if (b.type === 'input_image' || b.type === 'image') return '[Image]'
+        }
+        try {
+          return JSON.stringify(b, null, 2)
+        } catch {
+          return String(b)
+        }
+      })
+      .filter(Boolean)
+      .join('\n')
+  }
+  try {
+    return JSON.stringify(v, null, 2)
+  } catch {
+    return String(v)
+  }
+}
+
 function StepDetailRow({ step, lang }: { step: StepEntry; lang: Language }) {
   const [expanded, setExpanded] = useState(false)
   const msg = MESSAGES[lang]
-  const hasDetail = Boolean(step.input || step.output || step.error)
+  const inputText = formatStepText(step.input)
+  const outputText = formatStepText(step.output || step.error)
+  const hasDetail = Boolean(inputText || outputText)
 
   return (
     <li className={step.failed ? 'failed' : ''}>
@@ -66,16 +97,16 @@ function StepDetailRow({ step, lang }: { step: StepEntry; lang: Language }) {
       </button>
       {expanded && hasDetail && (
         <div className="as-step-detail">
-          {step.input && (
+          {inputText && (
             <div className="as-step-io">
               <div className="as-step-io-label">{translate(lang, 'uiInput')}</div>
-              <pre>{step.input}</pre>
+              <pre>{inputText}</pre>
             </div>
           )}
-          {(step.output || step.error) && (
+          {outputText && (
             <div className="as-step-io">
               <div className="as-step-io-label">{translate(lang, 'uiOutput')}</div>
-              <pre className={step.failed ? 'is-err' : ''}>{step.output || step.error}</pre>
+              <pre className={step.failed ? 'is-err' : ''}>{outputText}</pre>
             </div>
           )}
         </div>
