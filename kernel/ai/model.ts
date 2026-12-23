@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { settings, fail, activities } from "../storage.js";
 
 function originOf(raw: string): string {
@@ -172,17 +173,162 @@ export async function service(method: string, b: any, test: boolean) {
   };
 }
 
+export function activeContextWindow(): number {
+  return config().context_window || 128000;
+}
+
 type Delta = (text: string) => void;
 
-export async function infer(
-  prompt: string,
+export type ContentBlock =
+  | { type: "input_text"; text: string }
+  | { type: "output_text"; text: string }
+  | { type: "input_image"; image_url: string };
+
+export type HistoryItem =
+  | { type: "message"; role: "user" | "assistant"; content: string | ContentBlock[] }
+  | { type: "function_call"; call_id: string; name: string; arguments: string }
+  | { type: "function_call_output"; call_id: string; output: string | ContentBlock[] };
+
+export interface InferUsage {
+  input_tokens: number;
+  cached_tokens: number;
+  output_tokens: number;
+  total_tokens: number;
+}
+
+function toChatMessages(items: HistoryItem[], system: string) {
+  const out: any[] = [];
+  if (system) out.push({ role: "system", content: system });
+  for (const item of items) {
+    if (item.type === "message") {
+      if (typeof item.content === "string") {
+        out.push({ role: item.role, content: item.content });
+      } else {
+        const parts = item.content.map((p) =>
+          p.type === "input_image"
+            ? { type: "image_url", image_url: { url: p.image_url } }
+            : { type: "text", text: p.text },
+        );
+        out.push({ role: item.role, content: parts });
+      }
+    } else if (item.type === "function_call") {
+      const prev = out[out.length - 1];
+      const tc = {
+        id: item.call_id,
+        type: "function",
+        function: { name: item.name, arguments: item.arguments },
+      };
+      if (prev && prev.role === "assistant" && Array.isArray(prev.tool_calls)) {
+        prev.tool_calls.push(tc);
+      } else if (prev && prev.role === "assistant" && typeof prev.content === "string") {
+        prev.tool_calls = [tc];
+      } else {
+        out.push({ role: "assistant", content: null, tool_calls: [tc] });
+      }
+    } else if (item.type === "function_call_output") {
+      const text =
+        typeof item.output === "string"
+          ? item.output
+          : item.output
+              .map((p) => (p.type === "input_image" ? "[image attached]" : p.text))
+              .join("\n");
+      out.push({ role: "tool", tool_call_id: item.call_id, content: text });
+      if (Array.isArray(item.output)) {
+        const imgs = item.output.filter((p) => p.type === "input_image");
+        if (imgs.length) {
+          out.push({
+            role: "user",
+            content: [
+              { type: "text", text: "Screenshot from tool output:" },
+              ...imgs.map((p) => ({ type: "image_url", image_url: { url: p.image_url } })),
+            ],
+          });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function toAnthropicMessages(items: HistoryItem[]) {
+  const out: any[] = [];
+  const pushRole = (role: "user" | "assistant", blocks: any[]) => {
+    const prev = out[out.length - 1];
+    if (prev && prev.role === role && Array.isArray(prev.content)) {
+      prev.content.push(...blocks);
+    } else {
+      out.push({ role, content: blocks });
+    }
+  };
+  for (const item of items) {
+    if (item.type === "message") {
+      const blocks =
+        typeof item.content === "string"
+          ? [{ type: "text", text: item.content }]
+          : item.content.map((p) =>
+              p.type === "input_image"
+                ? {
+                    type: "image",
+                    source: {
+                      type: "base64",
+                      media_type: p.image_url.split(";")[0].slice(5),
+                      data: p.image_url.split(",")[1] || "",
+                    },
+                  }
+                : { type: "text", text: p.text },
+            );
+      pushRole(item.role, blocks);
+    } else if (item.type === "function_call") {
+      let input: any = {};
+      try {
+        input = JSON.parse(item.arguments || "{}");
+      } catch {}
+      pushRole("assistant", [
+        { type: "tool_use", id: item.call_id, name: item.name, input },
+      ]);
+    } else if (item.type === "function_call_output") {
+      const content =
+        typeof item.output === "string"
+          ? item.output
+          : item.output.map((p) =>
+              p.type === "input_image"
+                ? {
+                    type: "image",
+                    source: {
+                      type: "base64",
+                      media_type: p.image_url.split(";")[0].slice(5),
+                      data: p.image_url.split(",")[1] || "",
+                    },
+                  }
+                : { type: "text", text: p.text },
+            );
+      pushRole("user", [
+        { type: "tool_result", tool_use_id: item.call_id, content },
+      ]);
+    }
+  }
+  return out;
+}
+
+function hasAnyImages(items: HistoryItem[]): boolean {
+  for (const item of items) {
+    if (item.type === "message" && Array.isArray(item.content)) {
+      if (item.content.some((p) => p.type === "input_image")) return true;
+    } else if (item.type === "function_call_output" && Array.isArray(item.output)) {
+      if (item.output.some((p) => p.type === "input_image")) return true;
+    }
+  }
+  return false;
+}
+
+export async function inferInput(
+  items: HistoryItem[],
   system = "",
   tools: any[] = [],
-  images: string[] = [],
-  c = config(),
-  delta?: Delta,
-  signal?: AbortSignal,
+  opts: { config?: any; delta?: Delta; signal?: AbortSignal; sessionId?: string; turnId?: string } = {},
 ) {
+  const c = opts.config || config();
+  const { delta, signal } = opts;
   const local = isLocalEndpoint(c.url);
   if (!c.api_key && !local) fail(400, guidance, "missing_key");
   const claude = /anthropic|claude/i.test(c.protocol),
@@ -202,47 +348,31 @@ export async function infer(
   }
 
   const body: any = { model: c.model, stream: !!delta };
-  if (chat || claude) {
-    const content: any[] = [{ type: "text", text: prompt }];
-    for (const img of images)
-      content.push(
-        claude
-          ? {
-              type: "image",
-              source: {
-                type: "base64",
-                media_type: img.split(";")[0].slice(5),
-                data: img.split(",")[1],
-              },
-            }
-          : { type: "image_url", image_url: { url: img } },
-      );
-    body.messages = [{ role: "user", content }];
-    if (claude) {
-      body.max_tokens = c.max_output_tokens;
-      if (system) body.system = system;
-    } else if (system) body.messages.unshift({ role: "system", content: system });
+  if (chat) {
+    body.messages = toChatMessages(items, system);
     if (tools.length)
-      body.tools = tools.map(({ name, description, parameters }) =>
-        claude
-          ? { name, description, input_schema: parameters }
-          : { type: "function", function: { name, description, parameters } },
-      );
+      body.tools = tools.map(({ name, description, parameters }) => ({
+        type: "function",
+        function: { name, description, parameters },
+      }));
+  } else if (claude) {
+    body.messages = toAnthropicMessages(items);
+    body.max_tokens = c.max_output_tokens;
+    if (system) body.system = system;
+    if (tools.length)
+      body.tools = tools.map(({ name, description, parameters }) => ({
+        name,
+        description,
+        input_schema: parameters,
+      }));
   } else {
     body.instructions = system;
     body.max_output_tokens = c.max_output_tokens;
-    body.tools = tools;
-    body.input = [
-      {
-        role: "user",
-        content: [
-          { type: "input_text", text: prompt },
-          ...images.map((image_url) => ({ type: "input_image", image_url })),
-        ],
-      },
-    ];
+    if (tools.length) body.tools = tools;
+    body.input = items;
   }
 
+  const withImages = hasAnyImages(items);
   const timeout = AbortSignal.timeout(120000);
   let res: Response;
   try {
@@ -274,23 +404,40 @@ export async function infer(
     } catch {
       rawMsg = rawBody.slice(0, 200);
     }
-    const classified = classifyProviderError(res.status, rawMsg, images.length > 0);
+    const classified = classifyProviderError(res.status, rawMsg, withImages);
     fail(classified.status, `[${classified.code}] ${classified.message}`, classified.code);
   }
 
   let text = "",
     id = "",
     calls: any[] = [];
+  let usage: InferUsage | null = null;
   const add = (s: string) => {
     if (s) {
       text += s;
       delta?.(s);
     }
   };
+  function captureUsage(u: any) {
+    if (!u || typeof u !== "object") return;
+    const input = Number(u.input_tokens ?? u.prompt_tokens ?? 0) || 0;
+    const output = Number(u.output_tokens ?? u.completion_tokens ?? 0) || 0;
+    const cached =
+      Number(
+        u.input_tokens_details?.cached_tokens ??
+          u.prompt_tokens_details?.cached_tokens ??
+          u.cache_read_input_tokens ??
+          0,
+      ) || 0;
+    const total = Number(u.total_tokens ?? input + output) || input + output;
+    if (input || output || total) {
+      usage = { input_tokens: input, cached_tokens: cached, output_tokens: output, total_tokens: total };
+    }
+  }
   function parse(d: any) {
     if (d.error || d.type === "response.failed") {
       const errMsg = d.error?.message || d.response?.error?.message || "Provider error";
-      const classified = classifyProviderError(502, errMsg, images.length > 0);
+      const classified = classifyProviderError(502, errMsg, withImages);
       fail(classified.status, `[${classified.code}] ${classified.message}`, classified.code);
     }
     const m = d.choices?.[0]?.delta || d.choices?.[0]?.message;
@@ -298,9 +445,10 @@ export async function infer(
       add(m.content);
       for (const [i, t] of (m.tool_calls || []).entries()) {
         const k = t.index ?? i;
-        const call = (calls[k] ??= { arguments: "" });
-        call.name = t.function.name || call.name;
-        call.arguments += t.function.arguments || "";
+        const call = (calls[k] ??= { call_id: "", name: "", arguments: "" });
+        if (t.id) call.call_id = t.id;
+        call.name = t.function?.name || call.name;
+        call.arguments += t.function?.arguments || "";
       }
     }
     if (d.type === "response.output_text.delta") add(d.delta);
@@ -308,15 +456,32 @@ export async function infer(
       d = d.response;
       calls = [];
     }
+    if (d?.usage) captureUsage(d.usage);
     if (d.id) id = d.id;
     if (d.type === "content_block_start" && d.content_block.type === "tool_use")
-      calls[d.index] = { name: d.content_block.name, arguments: "" };
+      calls[d.index] = {
+        call_id: d.content_block.id || randomUUID(),
+        name: d.content_block.name,
+        arguments: "",
+      };
     if (d.delta?.partial_json) calls[d.index].arguments += d.delta.partial_json;
     if (d.delta?.text) add(d.delta.text);
     const read = !text;
     for (const o of d.output || d.content || []) {
-      if (o.type === "function_call") calls.push(o);
-      if (o.type === "tool_use") calls.push({ name: o.name, arguments: JSON.stringify(o.input) });
+      if (o.type === "function_call") {
+        calls.push({
+          call_id: o.call_id || o.id || randomUUID(),
+          name: o.name,
+          arguments: typeof o.arguments === "string" ? o.arguments : JSON.stringify(o.arguments || {}),
+        });
+      }
+      if (o.type === "tool_use") {
+        calls.push({
+          call_id: o.id || randomUUID(),
+          name: o.name,
+          arguments: JSON.stringify(o.input || {}),
+        });
+      }
       if (o.type === "text") add(o.text);
       if (read && o.type === "message") for (const part of o.content) if (part.text) add(part.text);
     }
@@ -333,9 +498,33 @@ export async function infer(
           parse(JSON.parse(line.slice(5)));
     }
   } else parse(await res.json());
-  calls = calls.filter(Boolean);
+  calls = calls.filter(Boolean).map((one) => ({
+    call_id: one.call_id || randomUUID(),
+    name: one.name,
+    arguments: one.arguments || "{}",
+  }));
   if (!text && !calls.length) fail(502, "Empty model response", "provider_error");
-  return { text, calls, id };
+  return { text, calls, id, usage: usage as InferUsage | null };
+}
+
+export async function infer(
+  prompt: string,
+  system = "",
+  tools: any[] = [],
+  images: string[] = [],
+  c = config(),
+  delta?: Delta,
+  signal?: AbortSignal,
+) {
+  const content: ContentBlock[] = [
+    { type: "input_text", text: prompt },
+    ...images.map((image_url): ContentBlock => ({ type: "input_image", image_url })),
+  ];
+  return inferInput([{ type: "message", role: "user", content }], system, tools, {
+    config: c,
+    delta,
+    signal,
+  });
 }
 
 export async function activity(

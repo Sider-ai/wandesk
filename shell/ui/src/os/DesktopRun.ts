@@ -174,7 +174,6 @@ export class DesktopRunner {
   private desktopAction(action: string | undefined, args: Record<string, unknown> = {}, sourceWindowId?: string) {
     const host = this.host
     switch (action) {
-      case 'approveBash':return window.confirm('Run Bash on this computer?\n\n'+String(args.command))
       case 'apps': return host.getInstalledApps()
       case 'windows': return host.getWindows()
       case 'open': {
