@@ -157,7 +157,7 @@ function desktop(sid: string, b: any, args: any) {
     const timer = setTimeout(() => {
       waiting.delete(key);
       reject(Error("Desktop timed out"));
-    }, 60000);
+    }, 300000);
     waiting.set(key, (r) => {
       clearTimeout(timer);
       waiting.delete(key);
@@ -331,7 +331,7 @@ async function tool(sid: string, b: any, t: any, signal: AbortSignal) {
     case "bash": {
       return promisify(execFile)("bash", ["-c", a.command], {
         cwd: files,
-        timeout: 30000,
+        timeout: 300000,
         signal,
       });
     }
@@ -429,24 +429,28 @@ class Run {
           let sessionMeta = sessions.get(sid) || {};
           let history = rowsToHistory(messages.get(sid, []));
 
-          // Threshold-based one-shot prefix compaction (only when usage exceeds 80% of context window).
-          const lastTokens = Number(sessionMeta.last_total_tokens) || 0;
-          if (lastTokens >= Math.round(contextWindow * COMPACT_RATIO) && history.length > 6) {
-            const latestUser = history[history.length - 1];
-            const prefix = history.slice(0, -1);
-            const compactOut = await inferInput(
-              [...prefix, { type: "message", role: "user", content: COMPACT_PROMPT }],
-              system,
-              tools,
-              { signal, sessionId: sid, turnId },
-            );
-            const summaryText = `[Previous conversation summary]\n${compactOut.text}`;
-            this.append("summary", { type: "message", role: "user", content: summaryText });
-            sessionMeta = sessions.put(sid, { ...sessionMeta, last_total_tokens: 0 });
-            history = [{ type: "message", role: "user", content: summaryText }, latestUser];
-          }
+          const maybeCompact = async (midTurn: boolean) => {
+            const lastTokens = Number(sessionMeta.last_total_tokens) || 0;
+            if (lastTokens >= Math.round(contextWindow * COMPACT_RATIO) && history.length > 6) {
+              const keepTail = !midTurn && history[history.length - 1]?.type === "message";
+              const prefix = keepTail ? history.slice(0, -1) : history;
+              const compactOut = await inferInput(
+                [...prefix, { type: "message", role: "user", content: COMPACT_PROMPT }],
+                system,
+                tools,
+                { signal, sessionId: sid, turnId },
+              );
+              const summaryText = `[Previous conversation summary]\n${compactOut.text}`;
+              this.append("summary", { type: "message", role: "user", content: summaryText });
+              sessionMeta = sessions.put(sid, { ...sessionMeta, last_total_tokens: 0 });
+              history = keepTail
+                ? [{ type: "message", role: "user", content: summaryText }, history[history.length - 1]]
+                : [{ type: "message", role: "user", content: `${summaryText}\n\nContinue completing the user's request.` }];
+            }
+          };
 
-          for (let step = 0; step < 16; step++) {
+          for (let step = 0; step < 300; step++) {
+            await maybeCompact(step > 0);
             const out = await inferInput(history, system, tools, {
               delta: (delta) => {
                 this.stream += delta;
@@ -532,8 +536,13 @@ class Run {
         },
       );
       this.append("assistant", { type: "message", ...answer.message });
-    } catch (e) {
-      this.append("status", {}, { display: { text: String(e) } });
+    } catch (e: any) {
+      const raw = e instanceof Error ? e.message : String(e);
+      const isAborted = signal.aborted || e?.name === "AbortError";
+      const isCredits =
+        e?.status === 402 || /credit|quota|balance|insufficient|额度|积分/i.test(raw);
+      const code = isAborted ? "stopped" : isCredits ? "credits_exhausted" : "error";
+      this.append("status", { code }, { display: { text: raw || String(e) } });
     } finally {
       this.stream = "";
       this.controller = undefined;

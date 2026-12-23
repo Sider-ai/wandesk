@@ -939,7 +939,7 @@ export default function AssistantApp({
                 ? msg.asStopped
                 : r.item?.code === 'credits_exhausted'
                   ? msg.asNoCredits
-                  : msg.asIncomplete,
+                  : r.display.text || msg.asIncomplete,
         })
       }
     }
