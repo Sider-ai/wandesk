@@ -851,9 +851,16 @@ export default function AssistantApp({
         const cid = r.item.call_id || ''
         const output = cid ? outputsByCallId.get(cid) : undefined
         const waiting = !output && ACTIVE_STATES.has(status) && r.id > lastUserId
+        let argSummary = ''
+        if (!r.item.summary && typeof r.item.arguments === 'string') {
+          try {
+            const parsed = JSON.parse(r.item.arguments)
+            if (typeof parsed?.summary === 'string') argSummary = parsed.summary.trim()
+          } catch {}
+        }
         const entry: StepEntry = {
           key: `t-${r.id}`,
-          label: r.item.summary || stepLabel(r.item.name, lang),
+          label: r.item.summary || argSummary || stepLabel(r.item.name, lang),
           toolName: r.item.name,
           input: r.item.arguments,
           output: output?.output,

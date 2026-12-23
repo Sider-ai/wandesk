@@ -180,6 +180,22 @@ function desktop(sid: string, b: any, args: any) {
 }
 const TASKBAR_SESSION_ID = "taskbar";
 
+const summaryParam = {
+  type: "string",
+  description:
+    "One short line describing this action, shown to the user, in the language you reply in.",
+};
+
+function parseToolSummary(rawArgs: string): string | undefined {
+  try {
+    const parsed = JSON.parse(rawArgs);
+    const s = typeof parsed?.summary === "string" ? parsed.summary.trim() : "";
+    return s || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const visionTools = [
   {
     type: "function",
@@ -189,8 +205,9 @@ const visionTools = [
     parameters: {
       type: "object",
       properties: {
-        summary: { type: "string", description: "Short human-readable status in the user's language." },
+        summary: summaryParam,
       },
+      required: ["summary"],
     },
   },
   {
@@ -201,7 +218,7 @@ const visionTools = [
     parameters: {
       type: "object",
       properties: {
-        summary: { type: "string", description: "Short human-readable status in the user's language." },
+        summary: summaryParam,
         actions: {
           type: "array",
           items: {
@@ -232,7 +249,7 @@ const visionTools = [
           },
         },
       },
-      required: ["actions"],
+      required: ["actions", "summary"],
     },
   },
 ];
@@ -263,11 +280,15 @@ const tools = [
     description,
     parameters: {
       type: "object",
-      properties: Object.fromEntries(
-        fields
-          .split(" ")
-          .map((k) => [k, { type: k === "args" ? "object" : "string" }]),
-      ),
+      properties: {
+        ...Object.fromEntries(
+          fields
+            .split(" ")
+            .map((k) => [k, { type: k === "args" ? "object" : "string" }]),
+        ),
+        summary: summaryParam,
+      },
+      required: ["summary"],
     },
   })),
   ...visionTools,
@@ -451,7 +472,8 @@ class Run {
                 name: t.name,
                 arguments: t.arguments,
               };
-              this.append("tool", callItem);
+              const callSummary = parseToolSummary(t.arguments);
+              this.append("tool", callSummary ? { ...callItem, summary: callSummary } : callItem);
               history.push(callItem);
 
               let storedOutput: string | ContentBlock[];
