@@ -148,18 +148,20 @@ export function broadcast(b: any) {
   for (const ws of clients.values())
     if (ws.readyState === 1) ws.send(JSON.stringify(b));
 }
-function desktop(sid: string, b: any, args: any) {
+function desktop(sid: string, b: any, args: any, signal?: AbortSignal) {
   const ws = clients.get(b.client_id);
   if (!ws) fail(409, "Desktop disconnected");
   const call_id = crypto.randomUUID(),
     key = b.client_id + call_id;
   return new Promise<any>((resolve, reject) => {
-    const timer = setTimeout(() => {
+    const onAbort = () => {
       waiting.delete(key);
-      reject(Error("Desktop timed out"));
-    }, 300000);
+      reject(signal?.reason || new DOMException("Aborted", "AbortError"));
+    };
+    if (signal?.aborted) return onAbort();
+    signal?.addEventListener("abort", onAbort, { once: true });
     waiting.set(key, (r) => {
-      clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
       waiting.delete(key);
       resolve(r);
     });
@@ -310,15 +312,15 @@ async function tool(sid: string, b: any, t: any, signal: AbortSignal) {
     case "db":
       return database(a.app_id, a);
     case "app_run":
-      return desktop(sid, b, a);
+      return desktop(sid, b, a, signal);
     case "desktop":
-      return desktop(sid, b, { ...a, app_id: "desktop" });
+      return desktop(sid, b, { ...a, app_id: "desktop" }, signal);
     case "desktop_screenshot":
       return desktop(sid, b, {
         app_id: "desktop",
         action: "vision_screenshot",
         args: { summary: a.summary || "" },
-      });
+      }, signal);
     case "desktop_actions":
       if (!Array.isArray(a.actions) || !a.actions.length) {
         fail(400, "actions must be a non-empty array");
@@ -327,11 +329,11 @@ async function tool(sid: string, b: any, t: any, signal: AbortSignal) {
         app_id: "desktop",
         action: "vision_actions",
         args: { summary: a.summary || "", actions: a.actions },
-      });
+      }, signal);
     case "bash": {
       return promisify(execFile)("bash", ["-c", a.command], {
         cwd: files,
-        timeout: 300000,
+        maxBuffer: 64 * 1024 * 1024,
         signal,
       });
     }
@@ -392,7 +394,7 @@ class Run {
         const dataUrl = "data:" + f.mime + ";base64," + f.bytes.toString("base64");
         attachedImages.push({ type: "input_image", image_url: storeDataUrl(dataUrl) });
       } else {
-        contextLines.push(`\n[File: ${filePath}]\n${f.bytes.toString().slice(0, 40000)}`);
+        contextLines.push(`\n[File: ${filePath}]\n${f.bytes.toString().slice(0, 200000)}`);
       }
     }
     userBlocks.push({ type: "input_text", text: contextLines.join("\n") }, ...attachedImages);
@@ -449,7 +451,8 @@ class Run {
             }
           };
 
-          for (let step = 0; step < 300; step++) {
+          for (let step = 0; ; step++) {
+            signal.throwIfAborted();
             await maybeCompact(step > 0);
             const out = await inferInput(history, system, tools, {
               delta: (delta) => {
@@ -499,7 +502,7 @@ class Run {
                   payload.dataUrl.startsWith("data:image/")
                 ) {
                   const { dataUrl, ...meta } = payload;
-                  const metaText = JSON.stringify({ ...rawRes, result: meta }).slice(0, 40000);
+                  const metaText = JSON.stringify({ ...rawRes, result: meta }).slice(0, 200000);
                   const imgRef = storeDataUrl(dataUrl);
                   storedOutput = [
                     { type: "input_text", text: metaText },
@@ -510,7 +513,7 @@ class Run {
                     { type: "input_image", image_url: dataUrl },
                   ];
                 } else {
-                  const serialized = JSON.stringify(rawRes).slice(0, 40000);
+                  const serialized = JSON.stringify(rawRes).slice(0, 200000);
                   storedOutput = serialized;
                   liveOutput = serialized;
                 }
@@ -532,7 +535,6 @@ class Run {
               });
             }
           }
-          throw Error("Tool limit reached");
         },
       );
       this.append("assistant", { type: "message", ...answer.message });

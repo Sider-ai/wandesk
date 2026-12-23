@@ -373,21 +373,17 @@ export async function inferInput(
   }
 
   const withImages = hasAnyImages(items);
-  const timeout = AbortSignal.timeout(120000);
   let res: Response;
   try {
     res = await fetch(url, {
       method: "POST",
       headers,
       body: JSON.stringify(body),
-      signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
+      signal,
       redirect: "error",
     });
   } catch (err: any) {
     if (signal?.aborted) throw err;
-    if (err?.name === "TimeoutError" || timeout.aborted) {
-      fail(504, "模型服务响应超时（120s），请检查网络或稍后重试。", "timeout");
-    }
     const reason = err?.cause?.code || err?.message || "Network error";
     fail(502, `无法连接模型服务（${reason}），请检查网络、代理或 URL 是否正确。`, "network_error");
   }
